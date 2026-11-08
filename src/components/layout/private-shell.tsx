@@ -13,6 +13,7 @@ import {
   PieChart,
   History,
   Radar,
+  Calculator,
   BookOpen,
   Users,
   ShieldCheck,
@@ -53,6 +54,7 @@ const NAV_ITEMS = [
   { href: '/renda-passiva', label: 'Renda Passiva', icon: Coins },
   { href: '/resumo', label: 'Resumo', icon: PieChart },
   { href: '/radar', label: 'Radar de Ativos', icon: Radar },
+  { href: '/valuation', label: 'Valuation & Preço Teto', icon: Calculator },
   { href: '/historico', label: 'Histórico', icon: History },
   { href: '/tutorial', label: 'Tutorial & Método', icon: BookOpen }
 ];

@@ -5,6 +5,7 @@ export type AiUserIntent =
   | 'WHERE_TO_INVEST'
   | 'OBJECTIVES_ALLOCATION'
   | 'RADAR_FILTERS'
+  | 'VALUATION_MODELS'
   | 'EMERGENCY_RESERVE'
   | 'PASSIVE_INCOME_DIVIDENDS'
   | 'TRANSACTIONS_HISTORY'
@@ -74,6 +75,15 @@ export function detectAiIntent(rawMessage: string): AiUserIntent {
     )
   ) {
     return 'OBJECTIVES_ALLOCATION';
+  }
+
+  // 3.5 Valuation, Preço Teto, Damodaran, Gordon, Bazin, Graham, Quando Aportar
+  if (
+    /valuation|preco teto|preco justo|valor intrinseco|damodaran|gordon|ddm\b|fcff\b|fcd\b|fluxo de caixa descontado|wacc\b|nopat\b|bazin|graham|cara ou barata|esta cara|esta barata|quando aportar/.test(
+      text
+    )
+  ) {
+    return 'VALUATION_MODELS';
   }
 
   // 4. Radar de Ativos, Filtros Fundamentalistas, Indicadores, Fundamentus, Status Invest
@@ -208,6 +218,18 @@ export function generateLocalAiResponse(
         '• **4º Nível (Exterior)**: Stocks (%) vs REITs (%) = soma 100%.',
         '',
         'O sistema calcula os pesos finais na carteira total automaticamente. Você também pode escolher seus ativos favoritos no **Radar de Ativos** para compor cada grupo.'
+      ].join('\n');
+
+    case 'VALUATION_MODELS':
+      return [
+        'A aba **Valuation & Preço Teto** fica no menu lateral esquerdo na rota `/valuation` (logo abaixo de Radar de Ativos).',
+        '',
+        '**As 4 Réguas de Valuation Integradas (Quando Aportar):**',
+        '• **1. Modelo DDM de Gordon (2 Estágios)**: ideal para Bancos, Seguradoras e Setores BEST (ex: `ITSA3`, `BBAS3`, `TAEE11`). Usa a média de 5 anos do Lucro Líquido, ROE, Payout e desconta pela Taxa IPCA+ 10 Anos + Prêmio de Risco;',
+        '• **2. Modelo FCFF de Damodaran (Firma & WACC)**: ideal para empresas industriais e operacionais. Calcula NOPAT, Depreciação, CAPEX, Capital de Giro e desconta pelo WACC (Selic + Beta × Risco Brasil);',
+        '• **3. Preço Teto de Décio Bazin (6% a.a.)** e **4. Fórmula de Benjamin Graham**: referências rápidas de margem de segurança.',
+        '',
+        '🚦 **Semáforo Integrado ao Onde Aportar:** se uma ação estiver no **Cenário 3 (🔴 Acima do Preço Justo)**, ela rende proporcionalmente menos que o Tesouro Direto. Você pode ativar o botão **"Pular Ativos Caros (🔴)"** no simulador Onde Aportar para redirecionar seu aporte automaticamente!'
       ].join('\n');
 
     case 'RADAR_FILTERS':

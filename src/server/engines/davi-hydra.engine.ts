@@ -88,6 +88,11 @@ export interface InvestmentSuggestionDTO {
   daviWarning?: string;
   mfsWarning?: string;
   magicNumberText?: string;
+  valuationSignal?: 'DESCONTADA' | 'PRECO_JUSTO' | 'ESTICADA';
+  valuationFairPrice?: number;
+  valuationCeilingPrice?: number;
+  valuationLabel?: string;
+  valuationWarning?: string;
 }
 
 export interface MagicNumberRowDTO {

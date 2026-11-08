@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowUpDown,
+  Calculator,
   Check,
   Filter,
   Plus,
@@ -935,28 +936,40 @@ export default function RadarAtivosPage() {
                             })()}
                           </td>
 
-                          {/* Botão Minha Meta */}
+                          {/* Botão Valuation + Minha Meta */}
                           <td className="px-3 py-2 text-right whitespace-nowrap">
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant={inMeta ? 'emerald' : 'outline'}
-                              disabled={isBusy}
-                              onClick={() => handleToggleTarget(item)}
-                              className="h-7 px-2.5 text-xs font-bold whitespace-nowrap"
-                            >
-                              {inMeta ? (
-                                <>
-                                  <Check className="h-3.5 w-3.5 mr-1" />
-                                  Na Meta
-                                </>
-                              ) : (
-                                <>
-                                  <Plus className="h-3.5 w-3.5 mr-1" />
-                                  + Meta
-                                </>
+                            <div className="inline-flex items-center justify-end gap-1.5">
+                              {!isFixed && (
+                                <Link
+                                  href={`/valuation?ticker=${encodeURIComponent(item.code)}`}
+                                  title={`Calcular Valuation e Preço Teto de ${item.code} (DDM Gordon & FCFF Damodaran)`}
+                                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-gold-500/40 bg-gold-500/10 px-2 text-[11px] font-bold text-gold-300 transition hover:bg-gold-500/20 hover:text-white"
+                                >
+                                  <Calculator className="h-3 w-3 text-gold-400" />
+                                  <span>Valuation</span>
+                                </Link>
                               )}
-                            </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant={inMeta ? 'emerald' : 'outline'}
+                                disabled={isBusy}
+                                onClick={() => handleToggleTarget(item)}
+                                className="h-7 px-2.5 text-xs font-bold whitespace-nowrap"
+                              >
+                                {inMeta ? (
+                                  <>
+                                    <Check className="h-3.5 w-3.5 mr-1" />
+                                    Na Meta
+                                  </>
+                                ) : (
+                                  <>
+                                    <Plus className="h-3.5 w-3.5 mr-1" />
+                                    + Meta
+                                  </>
+                                )}
+                              </Button>
+                            </div>
                           </td>
                         </tr>
                       );

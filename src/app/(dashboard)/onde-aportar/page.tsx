@@ -39,6 +39,8 @@ export default function OndeAportarPage() {
   const [numAssets, setNumAssets] = useState('3');
   const [reserveStrategy, setReserveStrategy] = useState<ReserveAporteStrategy>('hybrid_70_30');
   const [strategyInitialized, setStrategyInitialized] = useState(false);
+  const [skipOvervaluedAssets, setSkipOvervaluedAssets] = useState(false);
+  const [skippedOvervaluedTickers, setSkippedOvervaluedTickers] = useState<string[]>([]);
 
   const [suggestions, setSuggestions] = useState<InvestmentSuggestionDTO[]>([]);
   const [totalSuggestedBrl, setTotalSuggestedBrl] = useState(0);
@@ -59,6 +61,7 @@ export default function OndeAportarPage() {
     amountBrl: number;
     targetNumAssets: number;
     targetStrategy: ReserveAporteStrategy;
+    targetSkipOvervalued?: boolean;
   }) => {
     setErrorMsg('');
     setEmptyReason('');
@@ -78,7 +81,8 @@ export default function OndeAportarPage() {
         body: JSON.stringify({
           availableAmountBrl: params.amountBrl,
           numAssets: params.targetNumAssets,
-          reserveStrategy: params.targetStrategy
+          reserveStrategy: params.targetStrategy,
+          skipOvervaluedAssets: params.targetSkipOvervalued ?? skipOvervaluedAssets
         })
       });
       const json = await res.json();
@@ -91,6 +95,7 @@ export default function OndeAportarPage() {
       setTotalSuggestedBrl(json.totalSuggestedBrl || 0);
       setWhatsappText(json.whatsappSummary || '');
       setEmptyReason(json.emptyReason || '');
+      setSkippedOvervaluedTickers(json.skippedOvervaluedTickers || []);
     } finally {
       setLoading(false);
     }
@@ -341,6 +346,56 @@ export default function OndeAportarPage() {
             onChangeStrategy={handleChangeStrategy}
           />
 
+          {/* Chave Seletora (Toggle) de Timing Valuation (Damodaran & Gordon) */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold-500/35 bg-obsidian-950/90 p-3.5">
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-gold-300">
+                   Filtro de Timing Valuation (Damodaran &amp; Gordon)
+                </span>
+                <Badge tone={skipOvervaluedAssets ? 'emerald' : 'slate'} className="text-[10px]">
+                  {skipOvervaluedAssets ? 'Ativo' : 'Opcional'}
+                </Badge>
+              </div>
+              <p className="text-xs text-slate-300">
+                Pula automaticamente ações esticadas (🔴 Acima do Preço Justo) e redireciona o aporte para descontadas (🟢) ou Tesouro Direto.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={async () => {
+                const nextVal = !skipOvervaluedAssets;
+                setSkipOvervaluedAssets(nextVal);
+                const numericAmount = parseNumericAmount(amountInput);
+                if (numericAmount > 0) {
+                  await executeSimulation({
+                    amountBrl: numericAmount,
+                    targetNumAssets: Number(numAssets),
+                    targetStrategy: reserveStrategy,
+                    targetSkipOvervalued: nextVal
+                  });
+                }
+              }}
+              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-extrabold transition-all ${
+                skipOvervaluedAssets
+                  ? 'border-emerald-500 bg-emerald-500/20 text-emerald-200 shadow-sm'
+                  : 'border-slate-700 bg-obsidian-900 text-slate-300 hover:border-gold-500/50 hover:text-white'
+              }`}
+            >
+              <span>{skipOvervaluedAssets ? '✓ Pulando Ativos Caros (🔴)' : 'Pular Ativos Caros (🔴)'}</span>
+            </button>
+          </div>
+
+          {skippedOvervaluedTickers.length > 0 && (
+            <div className="rounded-xl border border-emerald-500/40 bg-[#071f17] p-3.5 text-xs leading-relaxed text-emerald-100 sm:text-sm">
+              <strong className="text-emerald-300">🛡️ Proteção de Valuation Ativa:</strong> Os ativos{' '}
+              <strong className="text-white">{skippedOvervaluedTickers.join(', ')}</strong> estão
+              atualmente acima do Preço Justo (🔴 Esticados) e foram pulados neste aporte,
+              redirecionando seu capital para ativos com Margem de Segurança positiva ou Risco Soberano.
+            </div>
+          )}
+
           {/* Formulário de Entrada com Controles Amplos e Recálculo Automático */}
           <form onSubmit={handleCalculateSubmit} className="grid items-end gap-3.5 sm:grid-cols-12">
             <div className="sm:col-span-5">
@@ -493,11 +548,37 @@ export default function OndeAportarPage() {
                                   🛡️ Reserva
                                 </Badge>
                               )}
+                              {s.valuationLabel && !s.isEmergencyReserve && (
+                                <Link
+                                  href={`/valuation?ticker=${encodeURIComponent(s.ticker)}`}
+                                  title="Abrir análise completa de Valuation & Preço Teto"
+                                  className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-extrabold transition ${
+                                    s.valuationSignal === 'DESCONTADA'
+                                      ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
+                                      : s.valuationSignal === 'PRECO_JUSTO'
+                                        ? 'border-amber-400/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
+                                        : 'border-rose-500/50 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25'
+                                  }`}
+                                >
+                                  <span>{s.valuationLabel}</span>
+                                  {s.valuationFairPrice && (
+                                    <span className="opacity-85">
+                                      (Justo: {formatBRL(s.valuationFairPrice)})
+                                    </span>
+                                  )}
+                                </Link>
+                              )}
                             </div>
                             {showDistinctName && (
                               <span className="mt-0.5 block text-xs font-medium text-slate-200 sm:text-sm">
                                 {s.assetName}
                               </span>
+                            )}
+                            {s.valuationWarning && (
+                              <div className="mt-2 flex items-start gap-2 rounded-lg border border-rose-500/55 bg-[#220911] px-3 py-2 text-xs leading-relaxed text-rose-100 sm:text-sm">
+                                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                                <span>{s.valuationWarning}</span>
+                              </div>
                             )}
                             {(s.mfsWarning || s.daviWarning) && (
                               <div className="mt-2 flex items-start gap-2 rounded-lg border border-amber-400/55 bg-[#191407] px-3 py-2 text-xs leading-relaxed text-amber-100 sm:text-sm">

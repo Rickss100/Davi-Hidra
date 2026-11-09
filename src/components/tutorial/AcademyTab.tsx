@@ -203,7 +203,7 @@ export function AcademyTab() {
             🎓 Certificado de Formação: Investidor MANTFRAI (Método Antifrágil de Investimento)
           </h2>
           <p className="max-w-xl mx-auto text-xs sm:text-sm text-slate-200 leading-relaxed">
-            Parabéns! Você concluiu as 30 aulas da metodologia e dominou a Tríade de Riqueza, a blindagem da Reserva de Emergência, os setores perenes BEST, a diversificação global e o motor de alocação Motor RDM.
+            Parabéns! Você concluiu todas as {TOTAL_LESSONS} aulas da metodologia e dominou a Tríade de Riqueza, a blindagem da Reserva de Emergência, os setores perenes BEST, a diversificação global e o motor de alocação Motor RDM.
           </p>
           <div className="pt-2">
             <button

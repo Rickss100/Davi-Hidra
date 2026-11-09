@@ -62,6 +62,13 @@ module_meta = {
         'descricao': 'Declarar vs pagar imposto, a isenção de R$ 20k, a declaração pré-preenchida do gov.br e o mapa das fichas de bens e dividendos.',
         'icone': 'FileCheck2'
     },
+    'modulo-9': {
+        'numero': 9,
+        'titulo': 'Módulo 9: Valuation & Preço Teto — A Ciência de Quando Aportar',
+        'subtitulo': 'A Ciência de Avaliar Ativos & As 4 Réguas de Decisão',
+        'descricao': 'Aprenda a calcular o Preço Teto e o Preço Justo de ações e FIIs. Confronte o DDM (Gordon), o FCFF (Damodaran & WACC), as réguas clássicas (Bazin e Graham) e saiba exatamente quando aportar ou pular ativos esticados.',
+        'icone': 'Calculator'
+    }
 }
 
 modules = {}

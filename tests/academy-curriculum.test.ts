@@ -7,12 +7,12 @@ import {
 } from '../src/data/academy/curriculum';
 
 describe('Academia MANTFRAI — Currículo & Aulas do Método Antifrágil de Investimento', () => {
-  it('deve conter exatamente 8 módulos estruturados', () => {
-    expect(ACADEMY_CURRICULUM).toHaveLength(8);
+  it('deve conter exatamente 9 módulos estruturados', () => {
+    expect(ACADEMY_CURRICULUM).toHaveLength(9);
   });
 
-  it('deve conter um total de 30 aulas completas', () => {
-    expect(TOTAL_LESSONS).toBe(30);
+  it('deve conter um total de 35 aulas completas', () => {
+    expect(TOTAL_LESSONS).toBe(35);
   });
 
   it('cada módulo deve possuir metadados válidos e pelo menos 2 aulas', () => {
@@ -48,12 +48,21 @@ describe('Academia MANTFRAI — Currículo & Aulas do Método Antifrágil de Inv
     const aulaDavi = getLessonById('mod-4-aula-5');
     expect(aulaDavi).toBeDefined();
     expect(aulaDavi?.titulo).toContain('Escultura de Michelangelo');
+
+    const aulaValuation = getLessonById('mod-9-aula-1');
+    expect(aulaValuation).toBeDefined();
+    expect(aulaValuation?.titulo).toContain('Dilema de Quando Comprar');
   });
 
-  it('deve buscar corretamente um módulo por ID', () => {
+  it('deve buscar corretamente os módulos por ID', () => {
     const mod4 = getModuleById('modulo-4');
     expect(mod4).toBeDefined();
     expect(mod4?.titulo).toContain('Filtro MFS');
     expect(mod4?.aulas).toHaveLength(6);
+
+    const mod9 = getModuleById('modulo-9');
+    expect(mod9).toBeDefined();
+    expect(mod9?.titulo).toContain('Valuation & Preço Teto');
+    expect(mod9?.aulas).toHaveLength(5);
   });
 });

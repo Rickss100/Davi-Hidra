@@ -56,6 +56,8 @@ O *Magic Number* é o momento matemático em que os dividendos mensais pagos por
 2. **Onde Aportar (/onde-aportar):**
    - Motor matemático do motor RDM.
    - Digite o valor do aporte mensal e receba a sugestão exata de compra calculada centavo a centavo.
+   - **Selo Visual de Valuation:** Exibe o semáforo em tempo real ao lado de cada ativo sugerido (🟢 Descontado, 🟡 Neutro, 🔴 Caro).
+   - **Chave Seletora "Pular Ativos Caros (🔴)":** Permite desviar automaticamente aportes de ativos que estejam cotados acima do Preço Teto, redirecionando o capital para o próximo ativo com desconto ou para o Tesouro IPCA+.
 
 3. **Definir Objetivos (/definir-objetivos):**
    - Calibração de percentuais macro da carteira e notas fundamentais por ativo.
@@ -72,6 +74,7 @@ O *Magic Number* é o momento matemático em que os dividendos mensais pagos por
 6. **Radar de Ativos (/radar):**
    - Filtro fundamentalista com múltiplos completos do Filtro MFS (P/L, P/VP, Dividend Yield, ROE, Margem Líquida, Dívida Líquida/EBITDA).
    - Eliminação automática de empresas sem lucro ou alavancadas.
+   - **Atalho Direto para Valuation:** Botão em cada linha da tabela para abrir a análise de Preço Teto e Valor Intrínseco do papel instantaneamente.
 
 7. **Histórico (/historico):**
    - Livro-razão contábil e imutável de todas as ordens de compra e venda.
@@ -81,6 +84,13 @@ O *Magic Number* é o momento matemático em que os dividendos mensais pagos por
    - Comparativo de performance da carteira contra CDI, IPCA, Ibovespa, IFIX e S&P 500 (em R$).
    - Rentabilidade ponderada no tempo (Modified Dietz) com zero distorção por novos aportes.
 
+9. **Valuation & Preço Teto (/valuation):**
+   - Avaliação intrínseca e determinação matemática do limite de preço aceitável para aportes.
+   - **Modelo de Desconto de Dividendos (Gordon / DDM):** Métrica padrão-ouro para bancos, seguradoras e empresas do setor financeiro/BEST (como ITSA3, BBAS3 e TAEE11).
+   - **Fluxo de Caixa Livre da Firma (FCFF Damodaran & WACC):** Modelo científico para empresas industriais, utilidades públicas e negócios com ativos reais (como WEGE3, EGIE3 e VALE3).
+   - **Comparativo Rápido das 4 Réguas:** Visão unificada confrontando Décio Bazin (Preço Teto 6%), Benjamin Graham (Preço Justo por Múltiplos), Gordon (DDM) e Damodaran (FCFF).
+   - **Semáforo Triplo e Margem de Segurança:** Diagnóstico visual objetivo (🟢 Descontado, 🟡 Neutro, 🔴 Caro) para orientar se a compra traz assimetria positiva de retorno frente ao Tesouro Direto.
+
 ---
 
 ### PARTE 3: GUIA PARA GERAR PODCAST NO GOOGLE NOTEBOOKLM
@@ -89,7 +99,7 @@ O *Magic Number* é o momento matemático em que os dividendos mensais pagos por
 2. Crie um novo caderno com o título "MANTFRAI (Método Antifrágil de Investimento) — MANTFRAI".
 3. Clique em "Adicionar Fonte" e selecione "Texto Copiado" (ou faça o upload deste arquivo).
 4. No painel direito "Studio de Áudio" (Audio Overview), clique no botão "Gerar".
-5. Em cerca de 3 a 5 minutos, a IA criará uma conversa em formato de podcast com dois apresentadores debatendo a filosofia de Michelangelo, a antifragilidade da Hydra e o rebalanceamento inteligente sem vender ativos!
+5. Em cerca de 3 a 5 minutos, a IA criará uma conversa em formato de podcast com dois apresentadores debatendo a filosofia de Michelangelo, a antifragilidade da Hydra, o rebalanceamento inteligente sem vender ativos e a ciência do Valuation & Preço Teto!
 `;
 
 export interface FaqItem {
@@ -125,6 +135,21 @@ export const FAQ_ITEMS: FaqItem[] = [
     a: 'Através da diversificação em quatro frentes antifrágeis: Reserva de Emergência para liquidez imediata, Renda Fixa Soberana IPCA+ para proteger o poder de compra real, Ações e FIIs que repassam a inflação nos lucros e aluguéis, e ativos internacionais dolarizados (Stocks e REITs) contra o risco-país.'
   },
   {
+    category: 'metodo',
+    q: 'Como funciona o Preço Teto e quando devo usar a aba de Valuation (/valuation)?',
+    a: 'O Preço Teto é o valor máximo que você aceita pagar por uma ação para garantir que o retorno esperado em proventos e valorização seja superior ao custo de oportunidade do Tesouro Direto. A aba /valuation reúne os modelos de Gordon (DDM) e Damodaran (FCFF), além do comparativo com Bazin e Graham, permitindo checar se um ativo sugerido para aporte está verde (descontado) ou esticado antes de executar a ordem.'
+  },
+  {
+    category: 'plataforma',
+    q: 'O que acontece quando ativo a chave "Pular Ativos Caros (🔴)" no simulador Onde Aportar?',
+    a: 'Ao ligar a chave "Pular Ativos Caros (🔴)", o algoritmo Motor RDM ignora temporariamente ativos cuja cotação esteja acima do Preço Teto estimado, redirecionando o capital do mês para o próximo papel descontado da sua carteira ou para a Renda Fixa Soberana (Tesouro IPCA+). Isso impede que você compre ativos esticados no pico de euforia.'
+  },
+  {
+    category: 'plataforma',
+    q: 'Qual modelo de Valuation devo priorizar para Bancos e Empresas Industriais?',
+    a: 'Para bancos, seguradoras e holdings (como ITSA3, BBAS3 e BBSE3), use sempre o Modelo de Gordon (DDM), pois o dinheiro é a matéria-prima do negócio e os dividendos são a medida real de retorno. Para empresas industriais, elétricas e de saneamento (como WEGE3 e EGIE3), priorize o modelo de Fluxo de Caixa Livre da Firma (FCFF de Damodaran com WACC).'
+  },
+  {
     category: 'plataforma',
     q: 'Meus dados e histórico financeiro ficam salvos com segurança?',
     a: 'Sim! A plataforma V2 Enterprise utiliza persistência segura em banco de dados relacional com arquitetura bancária Zero-Trust, criptografia ponta a ponta e cookies HttpOnly assinados. Seus lançamentos, metas e histórico ficam salvos de forma permanente e auditada.'
@@ -140,6 +165,13 @@ Destaque a metáfora de Michelangelo ("retirar tudo o que não presta em vez de 
 Mantenha o tom inspirador, bem-humorado, prático e focado na liberdade financeira proporcionada pela renda passiva e pelo Ponto Mágico da bola de neve.`
   },
   {
+    title: '🎙️ Prompt para Google NotebookLM (Valuation, Preço Teto & Quando Aportar)',
+    description: 'Use este prompt para um episódio focado em Valuation, Damodaran, Gordon e Preço Teto:',
+    prompt: `Apresentem uma discussão instigante e esclarecedora entre dois especialistas em valuation sobre a diferença fundamental entre Preço Justo e Preço Teto.
+Expliquem a frase clássica de Warren Buffett e Benjamin Graham sobre os riscos de pagar caro em empresas boas e debatam como o investidor comum pode usar o modelo DDM de Gordon (para bancos) e FCFF de Damodaran (para indústrias) sem depender de planilhas complexas.
+Destaquem a regra do Semáforo Triplo e a chave de 'Pular Ativos Caros' no MANTFRAI para rebalancear a carteira sem ansiedade e sem comprar no topo do mercado.`
+  },
+  {
     title: '🧠 Prompt para ChatGPT / Claude / Gemini (Tutor de Estudos & Quiz)',
     description: 'Cole este prompt no ChatGPT ou Claude junto com o manual para testar seus conhecimentos:',
     prompt: `Aja como o Professor MANTFRAI, um mentor rigoroso e experiente em alocação de ativos e filosofia fundamentalista.
@@ -152,7 +184,7 @@ Avalie minhas respostas, aponte onde cometi erros conceituais e me ensine a pens
     prompt: `Analise a estrutura conceitual da metodologia MANTFRAI:
 1. Reserva de Emergência de 6 a 12 meses em liquidez diária.
 2. Alocação macro: Ações Brasil (30%), FIIs (30%), Renda Fixa IPCA+ (20%) e Stocks Globais (20%).
-3. Rebalanceamento exclusivo pelo aporte Motor RDM.
+3. Rebalanceamento exclusivo pelo aporte Motor RDM e checagem de Preço Teto (/valuation).
 Diga quais são as três maiores vantagens matemáticas dessa estratégia contra a inflação brasileira e a desvalorização cambial ao longo de 20 anos.`
   }
 ];

@@ -77,7 +77,7 @@ export function PrivateAiDrawer() {
   const initialGreeting: ChatMessage = {
     role: 'assistant',
     content:
-      'Olá! Sou a **MANTFRAI AI**, sua estrategista inteligente no Método Antifrágil de Investimento. Posso orientar suas dúvidas sobre navegação (como achar configurações, temas e lupa), explicar a metodologia, simular aportes pelo Motor RDM ou diagnosticar sua carteira em tempo real.'
+      'Olá! Sou a **MAntifrAI**, sua estrategista inteligente no Método Antifrágil de Investimento. Posso orientar suas dúvidas sobre navegação (como achar configurações, temas e lupa), explicar a metodologia, simular aportes pelo Motor RDM ou diagnosticar sua carteira em tempo real.'
   };
 
   const [messages, setMessages] = useState<ChatMessage[]>([initialGreeting]);
@@ -152,7 +152,7 @@ export function PrivateAiDrawer() {
                 <Bot className="h-4 w-4" />
               </div>
               <div>
-                <span className="text-xs font-bold text-white tracking-wide">MANTFRAI AI</span>
+                <span className="text-xs font-black tracking-wide select-none"><span className="text-amber-500">M</span><span className="text-white">Antifr</span><span className="text-amber-500">AI</span> <span className="text-gold-400 font-medium text-[10px] ml-1 uppercase">Estrategista</span></span>
                 <span className="block text-[10px] text-emerald-400 font-medium">Online • Consultoria Ativa</span>
               </div>
             </div>

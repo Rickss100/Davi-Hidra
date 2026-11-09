@@ -16,13 +16,13 @@ export function BrandLogo({ size = 'md', centered = false, className }: BrandLog
 
   const titleSizes = {
     sm: 'text-base',
-    md: 'text-[18px]',
-    lg: 'text-2xl'
+    md: 'text-[19px]',
+    lg: 'text-2xl sm:text-3xl'
   };
 
   const subtitleSizes = {
-    sm: 'text-[9.5px]',
-    md: 'text-[10px]',
+    sm: 'text-[9px]',
+    md: 'text-[9.5px]',
     lg: 'text-[11px]'
   };
 
@@ -37,21 +37,24 @@ export function BrandLogo({ size = 'md', centered = false, className }: BrandLog
       {/* Arte Oficial MANTFRAI */}
       <img
         src="/icon.svg"
-        alt="MANTFRAI — Método Antifrágil de Investimento"
+        alt="MAntifrAI — Método Antifrágil de Investimento"
         className={cn('shrink-0 shadow-md', iconSizes[size])}
       />
       <div className="text-left leading-tight">
+        {/* Marca Bicolor MAntifrAI: M laranja + Antifr branco + AI laranja */}
         <span
           className={cn(
-            'block font-extrabold tracking-tight text-white',
+            'block font-black tracking-tight select-none',
             titleSizes[size]
           )}
         >
-          MANTFRAI
+          <span className="text-amber-500">M</span>
+          <span className="text-white">Antifr</span>
+          <span className="text-amber-500">AI</span>
         </span>
         <span
           className={cn(
-            'block font-medium uppercase tracking-[0.06em] text-slate-400',
+            'block font-bold uppercase tracking-[0.08em] text-slate-400',
             subtitleSizes[size]
           )}
         >

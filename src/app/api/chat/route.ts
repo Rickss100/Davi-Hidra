@@ -10,6 +10,18 @@ import {
   buildGeminiPrompt
 } from '@/server/engines/mantfrai-ai.engine';
 
+/**
+ * Executa uma Promise com timeout para garantir que o chat nunca fique travado
+ */
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) =>
+      setTimeout(() => reject(new Error(`Timeout de ${ms}ms excedido na chamada Gemini`)), ms)
+    )
+  ]);
+}
+
 export async function POST(request: Request) {
   const ctx = await getAuthorizedContextOrNull();
   if (!ctx) return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 });
@@ -45,22 +57,24 @@ export async function POST(request: Request) {
     selicRate: snapshot.selicRate
   };
 
-  if (env.GEMINI_API_KEY) {
+  // Se houver chave do Gemini configurada (formato AIza... ou equivalente)
+  if (env.GEMINI_API_KEY && env.GEMINI_API_KEY.startsWith('AIza')) {
     try {
       const genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY);
-      const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+      const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
       const prompt = buildGeminiPrompt(message, aiContext);
-      const result = await model.generateContent(prompt);
+      
+      const result = await withTimeout(model.generateContent(prompt), 4500);
       const reply = result.response.text();
       if (reply) {
         return NextResponse.json({ reply });
       }
     } catch (err) {
-      console.warn('⚠️ [Gemini Fallback Activated]:', err);
+      console.warn('⚠️ [MANTFRAI AI - Fallback Local Ativado]:', (err as Error)?.message || err);
     }
   }
 
-  // Motor determinístico local hiperespecializado (caso GEMINI_API_KEY não esteja configurada ou haja instabilidade de rede)
+  // Motor determinístico especializado de alta fidelidade com Base de Conhecimento Geral da Plataforma
   const localReply = generateLocalAiResponse(message, aiContext);
   return NextResponse.json({ reply: localReply });
 }

@@ -14,7 +14,8 @@ const QUICK_PROMPTS = [
   'Como funciona o Onde Aportar?',
   'Como está minha carteira hoje?',
   'O que são os Setores BEST?',
-  'Onde assistir às 30 aulas?'
+  'Como saber se uma ação está cara (/valuation)?',
+  'Onde assistir às 35 aulas?'
 ];
 
 /**

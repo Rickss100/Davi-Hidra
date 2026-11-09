@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { getDb } from '@/db';
 import { assets, cachedPrices, fundamentals } from '@/db/schema';
 import { resolveAssetDisplayName, resolveAssetSector } from '@/lib/asset-names';
+import { HISTORICAL_PRICES } from '@/lib/data/prices-seed';
 import { getAuthorizedContextOrNull } from '@/server/dal/auth-dal';
 import {
   buildDefaultValuationInputsForAsset,
@@ -98,6 +99,7 @@ export async function GET(request: Request) {
       const f = fundMap.get(code);
       const price =
         priceMap.get(code) ??
+        HISTORICAL_PRICES[code] ??
         (f?.marketCap && f?.peRatio ? 15 : code.startsWith('ITSA') ? 10.5 : 20);
       const displayName = resolveAssetDisplayName(code, a.name);
       const sector = resolveAssetSector(code, a.sector);

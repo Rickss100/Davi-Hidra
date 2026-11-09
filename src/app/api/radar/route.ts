@@ -4,6 +4,7 @@ import { getDb } from '@/db';
 import { assets, cachedPrices, fundamentals, userAssetNotes } from '@/db/schema';
 import { getAuthorizedContextOrNull } from '@/server/dal/auth-dal';
 import { resolveAssetDisplayName, resolveAssetSector } from '@/lib/asset-names';
+import { HISTORICAL_PRICES } from '@/lib/data/prices-seed';
 
 function normalizeCategory(type: string, market: string, code: string): string {
   const t = type.toLowerCase();
@@ -120,7 +121,7 @@ export async function GET(request: Request) {
       category,
       market: a.market,
       sector: resolveAssetSector(a.code, a.sector),
-      price: priceMap.get(upper) ?? 0,
+      price: priceMap.get(upper) ?? HISTORICAL_PRICES[upper] ?? 0,
       peRatio: f?.peRatio !== null && f?.peRatio !== undefined ? Number(f.peRatio) : null,
       pbRatio: f?.pbRatio !== null && f?.pbRatio !== undefined ? Number(f.pbRatio) : null,
       pVpa: f?.pVpa !== null && f?.pVpa !== undefined ? Number(f.pVpa) : null,

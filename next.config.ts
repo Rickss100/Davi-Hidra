@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   outputFileTracingRoot: path.resolve(__dirname),
   serverExternalPackages: ['@electric-sql/pglite', 'bcryptjs', 'xlsx'],
+  async redirects() {
+    return [
+      { source: '/perfil', destination: '/definir-objetivos', permanent: false },
+      { source: '/transacoes', destination: '/historico', permanent: false },
+      { source: '/academia', destination: '/tutorial', permanent: false },
+      { source: '/objetivos', destination: '/definir-objetivos', permanent: false }
+    ];
+  },
   async headers() {
     return [
       {

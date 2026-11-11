@@ -39,7 +39,7 @@ export default function OndeAportarPage() {
   const [numAssets, setNumAssets] = useState('3');
   const [reserveStrategy, setReserveStrategy] = useState<ReserveAporteStrategy>('hybrid_70_30');
   const [strategyInitialized, setStrategyInitialized] = useState(false);
-  const [skipOvervaluedAssets, setSkipOvervaluedAssets] = useState(false);
+  const [skipOvervaluedAssets, setSkipOvervaluedAssets] = useState(true);
   const [skippedOvervaluedTickers, setSkippedOvervaluedTickers] = useState<string[]>([]);
 
   const [suggestions, setSuggestions] = useState<InvestmentSuggestionDTO[]>([]);

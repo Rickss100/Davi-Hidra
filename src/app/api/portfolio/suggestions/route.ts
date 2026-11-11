@@ -16,7 +16,7 @@ const requestSchema = z.object({
     .enum(['focus_100', 'hybrid_70_30', 'hybrid_50_50', 'free'])
     .optional(),
   prioritizeEmergencyReserve: z.boolean().optional(),
-  skipOvervaluedAssets: z.boolean().optional().default(false)
+  skipOvervaluedAssets: z.boolean().optional().default(true)
 });
 
 export async function POST(request: Request) {

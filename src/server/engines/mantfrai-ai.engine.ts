@@ -8,6 +8,7 @@ export type AiUserIntent =
   | 'VALUATION_MODELS'
   | 'EMERGENCY_RESERVE'
   | 'PASSIVE_INCOME_DIVIDENDS'
+  | 'MAGIC_POINT'
   | 'TRANSACTIONS_HISTORY'
   | 'PORTFOLIO_ANALYSIS'
   | 'METHODOLOGY_PHILOSOPHY'
@@ -207,9 +208,14 @@ export function detectAiIntent(rawMessage: string): AiUserIntent {
     return 'EMERGENCY_RESERVE';
   }
 
-  // 11. Renda Passiva, Dividendos, Proventos, JCP, Yield on Cost
+  // 11. Ponto Mágico, Número Mágico, Efeito Bola de Neve
+  if (/ponto magico|numero magico|bola de neve|se pagar sozinh|comprar cotas sozinh|magico\b/.test(text)) {
+    return 'MAGIC_POINT';
+  }
+
+  // 12. Renda Passiva, Dividendos, Proventos, JCP, Yield on Cost
   if (
-    /renda passiva|provento(s)?|dividendo(s)?|jcp|yield on cost|yoc\b|calendario de dividendos|bola de neve|viver de renda/.test(
+    /renda passiva|provento(s)?|dividendo(s)?|jcp|yield on cost|yoc\b|calendario de dividendos|viver de renda/.test(
       text
     )
   ) {
@@ -428,6 +434,25 @@ export function generateLocalAiResponse(
         `• **Yield on Cost (YoC)**: ${yoc} sobre o valor que você efetivamente investiu.`,
         '',
         'Nessa página você acompanha o gráfico mensal de dividendos, o calendário de pagamentos previstos e o **Simulador de Ponto Mágico** (o momento em que os proventos pagam uma nova cota de forma 100% autônoma).'
+      ].join('\n');
+    }
+
+    case 'MAGIC_POINT': {
+      return [
+        '✨ **O que é e Como Funciona o Ponto Mágico (Número Mágico) no MAntifrAI?**',
+        '',
+        'O **Ponto Mágico** é o marco supremo da liberdade financeira: é o momento em que os **dividendos mensais pagos por um ativo são suficientes para comprar 1 nova cota dele mesmo, sem você tirar nenhum centavo do bolso!**',
+        '',
+        '**A Matemática do Efeito Bola de Neve:**',
+        '$$\\text{Cotas para o Ponto Mágico} = \\frac{\\text{Cotação Atual do Ativo}}{\\text{Dividendo Médio Mensal por Cota}}$$',
+        '',
+        '• **Exemplo Real (FII):** Se uma cota custa R$ 10,00 e paga R$ 0,10 ao mês, ao atingir **100 cotas**, você recebe R$ 10,00 todo mês. A partir daí, o fundo compra 1 nova cota sozinho todos os meses!',
+        '',
+        '📍 **Onde Acompanhar e Simular no App:**',
+        '1. Acesse o menu lateral em **Renda Passiva** (`/renda-passiva`);',
+        '2. Clique na aba **"Ponto Mágico"**;',
+        '3. Lá você verá o termômetro de cada ativo em custódia: quantas cotas você possui, quantas faltam para o Ponto Mágico e o percentual de conclusão;',
+        '4. No menu **Onde Aportar** (`/onde-aportar`), os ativos próximos do Ponto Mágico recebem prioridade de rebalanceamento para acelerar a máquina de juros compostos!'
       ].join('\n');
     }
 

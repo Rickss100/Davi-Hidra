@@ -180,6 +180,23 @@ describe('MANTFRAI AI Engine - Classificação Semântica e Respostas Inteligent
     }
   });
 
+  it('classifica e responde detalhadamente perguntas sobre o Ponto Mágico e efeito bola de neve', () => {
+    const questions = [
+      'como funciona o ponto magico no app?',
+      'o que e o numero magico?',
+      'como funciona o efeito bola de neve?',
+      'onde vejo o ponto magico?'
+    ];
+
+    for (const q of questions) {
+      expect(detectAiIntent(q)).toBe('MAGIC_POINT');
+      const response = generateLocalAiResponse(q, mockContext);
+      expect(response).toContain('Ponto Mágico');
+      expect(response).toContain('/renda-passiva');
+      expect(response.toLowerCase()).toContain('bola de neve');
+    }
+  });
+
   it('saudações trazem tratamento simpático e menu de opções úteis', () => {
     const questions = ['oi', 'olá!', 'bom dia', 'quem é você?'];
 

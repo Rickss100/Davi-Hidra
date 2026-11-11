@@ -167,18 +167,18 @@ export function detectAiIntent(rawMessage: string): AiUserIntent {
     return 'VALUATION_MODELS';
   }
 
-  // 6. Imposto de Renda, Declaração, DARF, Isenção 20k
-  if (/imposto de renda|irpf|declarar|isencao de 20|darf|leao da receita|receita federal|bens e direitos/.test(text)) {
-    return 'TAX_INCOME_TAX';
-  }
-
-  // 7. Onde Aportar, Simulador de Aporte, Rebalanceamento, Motor RDM
+  // 6. Onde Aportar, Simulador de Aporte, Rebalanceamento, Motor RDM
   if (
     /onde aportar|simula(r|dor)( de)? aporte|quanto aportar|proximo aporte|motor rdm|rebalance(ar|amento)|distancia da meta|comprar agora|o que comprar|qual ativo comprar/.test(
       text
     )
   ) {
     return 'WHERE_TO_INVEST';
+  }
+
+  // 7. Imposto de Renda, Declaração, DARF, Isenção 20k
+  if (/imposto de renda|irpf|declarar|isencao de 20|darf|leao da receita|receita federal|bens e direitos/.test(text)) {
+    return 'TAX_INCOME_TAX';
   }
 
   // 8. Definir Objetivos, Alocação, Porcentagens, Cascata, Metas
@@ -358,13 +358,13 @@ export function generateLocalAiResponse(
         'O simulador **Onde Aportar** fica no menu lateral esquerdo na rota `/onde-aportar`.',
         '',
         '**Como funciona o Motor RDM (Aporte no Mais Distante do Objetivo):**',
-        '• Você nunca precisa vender posições vencedoras para rebalancear a carteira (economizando impostos e taxas);',
-        '• Ao informar o valor do seu aporte mensal (ex: R$ 1.000,00), o algoritmo aponta matematicamente para o ativo e a classe que mais se distanciaram da sua meta.',
+        '• Ao informar o valor do seu aporte mensal (ex: R$ 1.000,00), o algoritmo aponta matematicamente para o ativo e a classe que mais se distanciaram da sua meta;',
+        '• **Blindagem Fiscal (Zero Imposto de Renda no Rebalanceamento)**: No mercado tradicional, rebalancear vendendo ativos valorizados gera pagamento de DARF (15% de IR sobre lucro em ações acima de R$ 20 mil/mês e 20% em FIIs sem qualquer isenção), destruindo o efeito dos juros compostos. No **Motor RDM**, você **nunca vende suas posições vencedoras** — você reequilibra a carteira exclusivamente direcionando o dinheiro novo (aportes + dividendos isentos) para quem ficou para trás, mantendo **alíquota zero de imposto no giro**!',
         '',
         `💡 **Diagnóstico da sua Carteira (${firstName}):**`,
         `A classe atualmente mais defasada em relação ao seu objetivo é **${underweight}** (com déficit de **${distance}**).`,
         '',
-        '🚦 **Dica:** Ative a chave **"Pular Ativos Caros (🔴)"** no topo da tabela do simulador caso queira evitar papéis que estejam acima do Preço Teto no mês!'
+        '🚦 **Proteção de Valuation:** A chave **"✓ Pulando Ativos Caros (🔴)"** já vem ativa no simulador para evitar papéis que estejam acima do Preço Teto no mês!'
       ].join('\n');
     }
 

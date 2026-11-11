@@ -166,7 +166,8 @@ export async function buildPortfolioSnapshot(userId: number): Promise<PortfolioS
   for (const [code, price] of rawPriceMap.entries()) {
     const assetInfo = assetMap.get(code);
     const market = assetInfo?.market === 'US' ? 'US' : 'BR';
-    priceMapBrl[code] = roundCurrency(convertToBRL(price, market, usdToBrl));
+    const cat = mapAssetTypeToCategory(assetInfo?.type || 'Acao', market, code);
+    priceMapBrl[code] = cat === 'fixed' ? 1 : roundCurrency(convertToBRL(price, market, usdToBrl));
     if (assetInfo) {
       priceMapBrl[assetInfo.code] = priceMapBrl[code]!;
     }
@@ -252,12 +253,14 @@ export async function buildPortfolioSnapshot(userId: number): Promise<PortfolioS
 
     const cachedLivePrice = rawPriceMap.get(upperCode);
     const nativeCurrentPrice =
-      cachedLivePrice && cachedLivePrice > 0
-        ? d(cachedLivePrice)
-        : calc.averagePrice.greaterThan(0)
+      category === 'fixed'
+        ? calc.averagePrice.greaterThan(0)
           ? calc.averagePrice
-          : category === 'fixed'
-            ? d(1)
+          : d(1)
+        : cachedLivePrice && cachedLivePrice > 0
+          ? d(cachedLivePrice)
+          : calc.averagePrice.greaterThan(0)
+            ? calc.averagePrice
             : d(0);
 
     const investedBrlDec = convertToBRL(calc.investedCost, market, usdToBrl);

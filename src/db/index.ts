@@ -165,6 +165,18 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 CREATE INDEX IF NOT EXISTS idx_audit_actor ON audit_logs(actor_user_id);
 CREATE INDEX IF NOT EXISTS idx_audit_target ON audit_logs(target_user_id);
 CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_logs(created_at);
+
+-- Blindagem Zero-Trust: Row-Level Security (RLS) ativada em todas as tabelas públicas
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE assets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE fundamentals ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cached_prices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE economic_indicators ENABLE ROW LEVEL SECURITY;
+ALTER TABLE transactions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_objectives ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_asset_notes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
 `;
 
 declare global {

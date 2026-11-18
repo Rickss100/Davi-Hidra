@@ -33,8 +33,10 @@ flowchart TD
     Delegacao --> Academy["🎓 Diretor da Academia & Tutorial<br/>(norte-invest-academy-creator)"]
     Delegacao --> CMO["📢 Diretor de Growth Marketing & Copy<br/>(mantfrai-growth-marketing)"]
     Delegacao --> QA["🧪 Inspetor de UX & Aluno Simulador<br/>(norte-invest-student-simulator)"]
+    Delegacao --> CISO["🔐 Diretor de Segurança & DevSecOps<br/>(mantfrai-ciso-security)"]
     
-    CTO & CIO & Auditor & CLO & Academy & CMO & QA --> Gate["🛡️ Quality Gate Executivo<br/>(tsc --noEmit + vitest run + Revisão)"]
+    CTO & CIO & Auditor & CLO & Academy & CMO & QA --> CISO
+    CISO -->|"Auditoria DevSecOps Aprovada"| Gate["🛡️ Quality Gate Executivo<br/>(tsc --noEmit + vitest run + Revisão)"]
     Gate -->|"Aprovado 100%"| Presidente
 ```
 
@@ -53,6 +55,7 @@ Você gerencia diretamente os seguintes especialistas (leia o `SKILL.md` do func
 | **5. Diretor de Educação & Curadoria (CLO/Academy)** | [`norte-invest-academy-creator`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/norte-invest-academy-creator/SKILL.md) | Criação e atualização dos 9 módulos e 35 aulas da Academia (`curriculum.ts`), infográficos Mermaid, prompts para Google NotebookLM, FAQ e Manual Oficial (`/tutorial`). |
 | **6. Diretor de Growth Marketing & Copywriting (CMO)** | [`mantfrai-growth-marketing`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/mantfrai-growth-marketing/SKILL.md) | Estratégia de aquisição, roteiros para vídeos institucionais e reels publicitários, prompts de podcasts promocionais para Google NotebookLM e campanhas de expansão. |
 | **7. Inspetor de Qualidade & Aluno Caixa-Preta (QA/UX)** | [`norte-invest-student-simulator`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/norte-invest-student-simulator/SKILL.md) | Testes de usabilidade navegando na interface real como um investidor iniciante, identificando botões confusos, textos truncados, links quebrados ou atritos na jornada. |
+| **8. Diretor de Segurança da Informação (CISO / DevSecOps)** | [`mantfrai-ciso-security`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/mantfrai-ciso-security/SKILL.md) | Auditoria obrigatória ao final de cada rodada de atualização: valida Supabase RLS, prevenção de IDOR, higiene de segredos, autenticação Zero-Trust, validações Zod e headers OWASP. |
 
 ---
 
@@ -76,6 +79,7 @@ Ao receber qualquer solicitação de Ricardo Arthur, execute mentalmente o **Pla
 Nenhum trabalho dos seus funcionários pode ser entregue ao Presidente sem passar pelo seu **Quality Gate Obrigatório**:
 - [ ] **Compilação Estrita:** `npm run typecheck` (`tsc --noEmit`) com 0 erros.
 - [ ] **Suíte de Testes:** `npx vitest run` com 100% de aprovação.
+- [ ] **Auditoria Final de Segurança (`mantfrai-ciso-security`):** Checklist DevSecOps (RLS no Supabase, Anti-IDOR, higiene de segredos e headers OWASP) aprovado ao fim da rodada.
 - [ ] **Padrão Ouro & Zero Gambiarras:** Código limpo e tipado.
 - [ ] **Alinhamento Pedagógico & Regulatório:** Sincronia com o manual e diretrizes da CVM.
 - [ ] **Clareza Executiva:** Relatório objetivo em Português do Brasil com links clicáveis.

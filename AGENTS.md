@@ -38,6 +38,7 @@ Estas regras são carregadas automaticamente pelo Antigravity em todo o reposit�
      - `norte-invest-legal-counsel`: Jurídico, Compliance CVM (Res. 19/20/35), LGPD & Termos de Uso (CLO);
      - `norte-invest-academy-creator`: Design Instrucional das 35 Aulas da Academia, Prompts NotebookLM & Tutorial (`/tutorial`);
      - `mantfrai-growth-marketing`: Growth Marketing, Copywriting, Roteiros de Vídeo Publicitário & Podcasts Promocionais (CMO);
-     - `norte-invest-student-simulator`: QA Caixa-Preta & Simulador de Experiência do Aluno.
+     - `norte-invest-student-simulator`: QA Caixa-Preta & Simulador de Experiência do Aluno;
+     - `mantfrai-ciso-security`: Diretor de Segurança da Informação & Auditor DevSecOps (CISO) — auditoria obrigatória ao final de cada rodada de atualização.
   2. **Contratação Automática de Novos Funcionários (*Skill Factory*):** Sempre que surgir uma demanda em um domínio especializado recorrente ainda não coberto pelo quadro atual, o Gerente Geral deve **contratar um novo funcionário** criando `.agents/skills/<nova-skill>/SKILL.md` (usando `.agents/skills/mantfrai-gerente-geral/resources/EMPLOYEE_SKILL_TEMPLATE.md`) e registrando-o no organograma.
-  3. **Quality Gate Final:** Nenhuma entrega sobe para o usuário sem aprovação no checklist do Gerente Geral (`tsc --noEmit` zero erros + `vitest run` 100% verde + sincronia pedagógica com o Tutorial/Academia).
+  3. **Quality Gate Final:** Nenhuma entrega sobe para o usuário sem aprovação no checklist do Gerente Geral (`tsc --noEmit` zero erros + `vitest run` 100% verde + auditoria de segurança `mantfrai-ciso-security` aprovada + sincronia pedagógica com o Tutorial/Academia).

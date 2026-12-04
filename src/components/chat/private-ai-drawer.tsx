@@ -1,20 +1,25 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Bot, Send, X, Sparkles, Trash2, ArrowUpRight } from 'lucide-react';
+import { Bot, Send, X, Sparkles, Trash2, ArrowUpRight, Check, PlusCircle } from 'lucide-react';
 import { Button, Input } from '@/components/ui/primitives';
+import { formatBRL } from '@/lib/money';
+import { useCreateCashflowEntry } from '@/hooks/use-cashflow';
+import type { ProposedCashflowActionDTO } from '@/server/engines/mantfrai-ai.engine';
 
 interface ChatMessage {
   role: 'assistant' | 'user';
   content: string;
+  proposedCashflow?: ProposedCashflowActionDTO;
+  cashflowConfirmed?: boolean;
 }
 
 const QUICK_PROMPTS = [
-  'Onde fica a aba de configuração?',
-  'Como funciona o Onde Aportar?',
+  'Gastei R$ 85 no mercado hoje',
+  'Como está meu Orçamento e Ralos?',
   'Como está minha carteira hoje?',
-  'O que são os Setores BEST?',
-  'Como saber se uma ação está cara (/valuation)?',
+  'Como funciona o Patrimônio 360º?',
+  'Como funciona o Onde Aportar?',
   'Onde assistir às 35 aulas?'
 ];
 
@@ -35,7 +40,6 @@ function FormattedMessage({ content }: { content: string }) {
         const isBullet = trimmed.startsWith('•') || trimmed.startsWith('-');
         const cleanLine = isBullet ? trimmed.replace(/^[•\-]\s*/, '') : trimmed;
 
-        // Parse de **negrito**
         const parts = cleanLine.split(/(\*\*[^*]+\*\*)/g);
 
         const renderedLine = parts.map((part, pIdx) => {
@@ -73,11 +77,12 @@ export function PrivateAiDrawer() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const createEntry = useCreateCashflowEntry();
 
   const initialGreeting: ChatMessage = {
     role: 'assistant',
     content:
-      'Olá! Sou a **MAntifrAI**, sua estrategista inteligente no Método Antifrágil de Investimento. Posso orientar suas dúvidas sobre navegação (como achar configurações, temas e lupa), explicar a metodologia, simular aportes pelo Motor RDM ou diagnosticar sua carteira em tempo real.'
+      'Olá! Sou a **MAntifrAI**, sua estrategista no Método Antifrágil. Posso diagnosticar sua carteira, explicar o método ou registrar gastos e receitas na hora — basta digitar frases como **"Gastei R$ 85 no mercado"** ou **"Recebi R$ 500 extra"**!'
   };
 
   const [messages, setMessages] = useState<ChatMessage[]>([initialGreeting]);
@@ -107,7 +112,8 @@ export function PrivateAiDrawer() {
         ...prev,
         {
           role: 'assistant',
-          content: data.reply || 'Não foi possível concluir a análise neste instante.'
+          content: data.reply || 'Não foi possível concluir a análise neste instante.',
+          proposedCashflow: data.proposedCashflow || undefined
         }
       ]);
     } catch {
@@ -120,6 +126,25 @@ export function PrivateAiDrawer() {
       ]);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleConfirmCashflow = async (msgIndex: number, proposal: ProposedCashflowActionDTO) => {
+    try {
+      await createEntry.mutateAsync({
+        entryDate: proposal.entryDate,
+        type: proposal.type,
+        nature: proposal.nature,
+        category: proposal.category,
+        title: proposal.title,
+        amountBrl: proposal.amountBrl,
+        notes: 'Registrado via MAntifrAI'
+      });
+      setMessages((prev) =>
+        prev.map((item, idx) => (idx === msgIndex ? { ...item, cashflowConfirmed: true } : item))
+      );
+    } catch {
+      // erro tratado pelo estado da mutação
     }
   };
 
@@ -152,8 +177,17 @@ export function PrivateAiDrawer() {
                 <Bot className="h-4 w-4" />
               </div>
               <div>
-                <span className="text-xs font-black tracking-wide select-none"><span className="text-amber-500">M</span><span className="text-white">Antifr</span><span className="text-amber-500">AI</span> <span className="text-gold-400 font-medium text-[10px] ml-1 uppercase">Estrategista</span></span>
-                <span className="block text-[10px] text-emerald-400 font-medium">Online • Consultoria Ativa</span>
+                <span className="text-xs font-black tracking-wide select-none">
+                  <span className="text-amber-500">M</span>
+                  <span className="text-white">Antifr</span>
+                  <span className="text-amber-500">AI</span>{' '}
+                  <span className="text-gold-400 font-medium text-[10px] ml-1 uppercase">
+                    Estrategista
+                  </span>
+                </span>
+                <span className="block text-[10px] text-emerald-400 font-medium">
+                  Online • Carteira &amp; Bolso 360º
+                </span>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -191,7 +225,35 @@ export function PrivateAiDrawer() {
                 {m.role === 'user' ? (
                   <p className="text-[11px] sm:text-xs font-medium text-gold-100">{m.content}</p>
                 ) : (
-                  <FormattedMessage content={m.content} />
+                  <div className="space-y-2.5">
+                    <FormattedMessage content={m.content} />
+                    {m.proposedCashflow && (
+                      <div className="pt-1">
+                        {m.cashflowConfirmed ? (
+                          <div className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 py-2 text-[11px] font-extrabold text-emerald-300">
+                            <Check className="h-3.5 w-3.5" />
+                            <span>
+                              Gravado no Orçamento ({formatBRL(m.proposedCashflow.amountBrl)})!
+                            </span>
+                          </div>
+                        ) : (
+                          <Button
+                            type="button"
+                            variant={m.proposedCashflow.type === 'income' ? 'emerald' : 'gold'}
+                            size="sm"
+                            disabled={createEntry.isPending}
+                            onClick={() =>
+                              m.proposedCashflow && handleConfirmCashflow(idx, m.proposedCashflow)
+                            }
+                            className="w-full text-[11px] font-extrabold"
+                          >
+                            <PlusCircle className="h-3.5 w-3.5" />
+                            Confirmar no Orçamento ({formatBRL(m.proposedCashflow.amountBrl)})
+                          </Button>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
             ))}
@@ -203,7 +265,6 @@ export function PrivateAiDrawer() {
               </div>
             )}
 
-            {/* Quick Prompts quando conversa está no início */}
             {messages.length <= 2 && !loading && (
               <div className="pt-2">
                 <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
@@ -229,7 +290,10 @@ export function PrivateAiDrawer() {
           </div>
 
           {/* Form de Envio */}
-          <form onSubmit={handleSend} className="flex gap-2 border-t border-slate-800 bg-obsidian-950 p-3">
+          <form
+            onSubmit={handleSend}
+            className="flex gap-2 border-t border-slate-800 bg-obsidian-950 p-3"
+          >
             <label htmlFor="private-ai-input" className="sr-only">
               Pergunte à MANTFRAI AI
             </label>
@@ -237,7 +301,7 @@ export function PrivateAiDrawer() {
               id="private-ai-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Digite sua dúvida ou comando..."
+              placeholder="Ex: Gastei 85 no mercado ou sua dúvida..."
               className="h-9 text-xs bg-obsidian-900 border-slate-700/80 focus:border-gold-500"
             />
             <Button

@@ -12,7 +12,9 @@ import {
   History,
   BarChart3,
   Layers,
-  ArrowRight
+  ArrowRight,
+  Wallet,
+  Building2
 } from 'lucide-react';
 
 const APP_MODULES = [
@@ -79,6 +81,22 @@ const APP_MODULES = [
     tone: 'amber',
     desc: 'A visão executiva de desempenho. Veja seu patrimônio total, lucro histórico e o gráfico interativo de rentabilidade contra os maiores benchmarks: S&P 500, Ibovespa, CDI/Selic, IPCA e IFIX.',
     tip: 'Dica: A rentabilidade ponderada no tempo (Modified Dietz) garante números 100% fiéis à realidade, sem distorção por aportes.'
+  },
+  {
+    icon: Wallet,
+    title: '9. Meu Caixa & Orçamento',
+    path: '/orcamento',
+    tone: 'emerald',
+    desc: 'A Gaveta 1 do seu dia a dia: controle salários, contas fixas recorrentes, caixa rápido em conta corrente e identifique vazamentos com o Detector Antifrágil de Ralos Financeiros.',
+    tip: 'Dica: No celular, use o botão dourado "+ Lançar" na barra inferior (ou digite no chat da MAntifrAI "Gastei R$ 85 no mercado") para registrar gastos em menos de 5 segundos!'
+  },
+  {
+    icon: Building2,
+    title: '10. Bens, Direitos & Passivos',
+    path: '/bens-e-direitos',
+    tone: 'sky',
+    desc: 'A Gaveta 2 do seu Patrimônio 360º: cadastre imóveis, veículos, FGTS e eventuais financiamentos/dívidas sem contaminar os pesos percentuais do Motor RDM da carteira.',
+    tip: 'Dica: O sistema alerta automaticamente quando o CET anual de um financiamento supera a Taxa Selic e sincroniza parcelas direto nos Fixos do Orçamento.'
   }
 ];
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'norte-invest-private-v2.2';
+const CACHE_NAME = 'mantfrai-private-v3.0';
 const IS_LOCAL_DEV =
   self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 

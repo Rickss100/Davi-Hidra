@@ -91,6 +91,16 @@ O *Magic Number* é o momento matemático em que os dividendos mensais pagos por
    - **Comparativo Rápido das 4 Réguas:** Visão unificada confrontando Décio Bazin (Preço Teto 6%), Benjamin Graham (Preço Justo por Múltiplos), Gordon (DDM) e Damodaran (FCFF).
    - **Semáforo Triplo e Margem de Segurança:** Diagnóstico visual objetivo (🟢 Descontado, 🟡 Neutro, 🔴 Caro) para orientar se a compra traz assimetria positiva de retorno frente ao Tesouro Direto.
 
+10. **Meu Caixa & Orçamento (/orcamento) — Gaveta 1 de Uso Diário:**
+   - Gestão do giro mensal, saldo em Caixa Rápido (conta corrente), receitas e contas fixas recorrentes.
+   - **Detector Antifrágil de Ralos Financeiros:** Traduz gastos evitáveis em capital acumulado e renda passiva projetada em 10 anos.
+   - **Captura Rápida Mobile & IA:** Botão central **+ Lançar** na barra inferior do celular e registro conversacional na MAntifrAI (ex: *"Gastei R$ 85 no mercado"*).
+   - **Pontes Diretas:** Botão **Puxar Sobra do Orçamento** em (/onde-aportar) e calibração automática do **Custo de Vida Real** em (/reserva-emergencia).
+
+11. **Bens, Direitos & Passivos (/bens-e-direitos) — Gaveta 2 & Patrimônio 360º:**
+   - Consolidação de imóveis, veículos, FGTS, participações e saldos financiados/dívidas compondo o **Patrimônio Líquido Global 360º**, sem distorcer os pesos percentuais da Carteira Barbell / Motor RDM.
+   - **Alerta Matemático de Passivo Caro:** Compara o CET anual informado nos financiamentos com a Taxa Selic vigente e permite espelhar parcelas automaticamente no Orçamento.
+
 ---
 
 ### PARTE 3: GUIA PARA GERAR PODCAST NO GOOGLE NOTEBOOKLM
@@ -109,6 +119,11 @@ export interface FaqItem {
 }
 
 export const FAQ_ITEMS: FaqItem[] = [
+  {
+    category: 'plataforma',
+    q: 'Como funciona a Regra das 3 Gavetas para não misturar imóvel, carro e conta corrente com os investimentos?',
+    a: 'Na MANTFRAI seu dinheiro é organizado em 3 Gavetas isoladas que só se somam no Patrimônio Líquido 360º: a Gaveta 1 (/orcamento) cuida do Caixa Rápido da conta corrente e gastos diários; a Gaveta 2 (/bens-e-direitos) registra carros, imóveis e financiamentos; e a Gaveta 3 (/carteira) mantém apenas seus ativos geradores de renda, garantindo que um apartamento ou carro nunca distorça os percentuais do Motor RDM.'
+  },
   {
     category: 'iniciante',
     q: 'Preciso de muito dinheiro para começar a investir com o MANTFRAI (Método Antifrágil de Investimento)?',

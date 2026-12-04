@@ -3,11 +3,14 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import { env } from '@/env';
 import { formatPercent } from '@/lib/money';
 import { getAuthorizedContextOrNull } from '@/server/dal/auth-dal';
+import { getCashflowDashboard } from '@/server/dal/cashflow-dal';
+import { getPatrimony360Overview } from '@/server/dal/patrimony-dal';
 import { buildPortfolioSnapshot } from '@/server/engines/portfolio.service';
 import {
-  PortfolioAiContext,
+  type PortfolioAiContext,
   generateLocalAiResponse,
-  buildGeminiPrompt
+  buildGeminiPrompt,
+  parseNaturalCashflowCommand
 } from '@/server/engines/mantfrai-ai.engine';
 
 /**
@@ -32,7 +35,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'EMPTY_MESSAGE' }, { status: 400 });
   }
 
+  // Atalho relâmpago determinístico para comandos de gasto/receita no bolso
+  const proposedCashflow = parseNaturalCashflowCommand(message);
+  if (proposedCashflow) {
+    const dummyCtx: PortfolioAiContext = {
+      userName: ctx.portfolioOwner.name,
+      totalEquityBrl: 0,
+      totalInvestedBrl: 0,
+      totalProfitBrl: 0,
+      totalProfitPercent: 0,
+      last12MonthsIncomeBrl: 0,
+      yieldOnCostPercent: 0,
+      emergencyReserveCompletedPercent: 0,
+      emergencyReserveStatus: 'em_construcao',
+      underweightCategoryName: 'Renda Fixa',
+      underweightCategoryDistance: 0,
+      topHoldings: ''
+    };
+    const reply = generateLocalAiResponse(message, dummyCtx);
+    return NextResponse.json({ reply, proposedCashflow });
+  }
+
   const snapshot = await buildPortfolioSnapshot(ctx.portfolioOwner.id);
+  const [cashflow, patrimony360] = await Promise.all([
+    getCashflowDashboard(ctx.portfolioOwner.id).catch(() => null),
+    getPatrimony360Overview(ctx.portfolioOwner.id, snapshot.totalEquityBrl).catch(() => null)
+  ]);
+
   const topHoldings = snapshot.flatHoldings
     .slice(0, 6)
     .map((h) => `${h.code} (${formatPercent(h.portfolioWeightPercent)})`)
@@ -54,16 +83,18 @@ export async function POST(request: Request) {
     underweightCategoryDistance: underweight?.distance || 0,
     topHoldings: topHoldings || 'Nenhum ativo cadastrado',
     usdToBrl: snapshot.usdToBrl,
-    selicRate: snapshot.selicRate
+    selicRate: snapshot.selicRate,
+    investableSurplusBrl: cashflow?.summary.investableSurplusBrl,
+    leakExpensesBrl: cashflow?.summary.leakExpensesBrl,
+    netWorth360Brl: patrimony360?.netWorth360Brl
   };
 
-  // Se houver chave do Gemini configurada (formato AIza... ou equivalente)
   if (env.GEMINI_API_KEY && env.GEMINI_API_KEY.startsWith('AIza')) {
     try {
       const genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY);
       const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
       const prompt = buildGeminiPrompt(message, aiContext);
-      
+
       const result = await withTimeout(model.generateContent(prompt), 4500);
       const reply = result.response.text();
       if (reply) {
@@ -74,7 +105,6 @@ export async function POST(request: Request) {
     }
   }
 
-  // Motor determinístico especializado de alta fidelidade com Base de Conhecimento Geral da Plataforma
   const localReply = generateLocalAiResponse(message, aiContext);
   return NextResponse.json({ reply: localReply });
 }

@@ -209,3 +209,41 @@ describe('MANTFRAI AI Engine - Classificação Semântica e Respostas Inteligent
     }
   });
 });
+
+import { parseNaturalCashflowCommand } from '@/server/engines/mantfrai-ai.engine';
+
+describe('Fase 3 — Captura Rápida Conversacional (MAntifrAI Bolso & Patrimônio 360º)', () => {
+  it('interpreta frases naturais de gastos essenciais, ralos e receitas extras com precisão decimal', () => {
+    const fixedDate = new Date('2026-12-04T12:00:00Z');
+
+    const market = parseNaturalCashflowCommand('Gastei R$ 85,50 no mercado hoje', fixedDate);
+    expect(market).not.toBeNull();
+    expect(market?.type).toBe('expense');
+    expect(market?.category).toBe('mercado');
+    expect(market?.nature).toBe('essential');
+    expect(market?.amountBrl).toBe(85.5);
+    expect(market?.entryDate).toBe('2026-12-04');
+
+    const leak = parseNaturalCashflowCommand('Comprei 64,90 de ifood ontem', fixedDate);
+    expect(leak).not.toBeNull();
+    expect(leak?.type).toBe('expense');
+    expect(leak?.category).toBe('delivery_impulso');
+    expect(leak?.nature).toBe('leak');
+    expect(leak?.amountBrl).toBe(64.9);
+    expect(leak?.entryDate).toBe('2026-12-03');
+
+    const extra = parseNaturalCashflowCommand('Recebi 1.250,00 de plantão extra', fixedDate);
+    expect(extra).not.toBeNull();
+    expect(extra?.type).toBe('income');
+    expect(extra?.nature).toBe('income');
+    expect(extra?.amountBrl).toBe(1250);
+  });
+
+  it('classifica intenções do Orçamento Diário e do Patrimônio 360º sem quebrar intenções existentes', () => {
+    expect(detectAiIntent('Gastei 120 de gasolina')).toBe('CASHFLOW_QUICK_ACTION');
+    expect(detectAiIntent('Como está meu orçamento e ralos financeiros?')).toBe('CASHFLOW_BUDGET');
+    expect(detectAiIntent('Como funciona o patrimônio 360 e as 3 gavetas?')).toBe(
+      'PATRIMONY_GOODS_DEBTS'
+    );
+  });
+});

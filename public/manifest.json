@@ -1,7 +1,7 @@
 {
   "name": "MANTFRAI — Método Antifrágil de Investimento",
   "short_name": "MANTFRAI",
-  "description": "Plataforma de Gestão Patrimonial Antifrágil, Motor RDM de Rebalanceamento e Filtro MFS de Ações Perenes",
+  "description": "Super-App de Gestão Patrimonial 360º, Fluxo de Caixa Diário, Motor RDM de Rebalanceamento e Filtro MFS",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#070A11",
@@ -28,21 +28,27 @@
   ],
   "shortcuts": [
     {
+      "name": "Lançar Gasto ou Receita",
+      "short_name": "+ Lançar",
+      "url": "/?quickEntry=1",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
       "name": "Onde Aportar",
       "short_name": "Aportar",
       "url": "/onde-aportar",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Minha Carteira",
-      "short_name": "Carteira",
-      "url": "/carteira",
+      "name": "Meu Caixa & Orçamento",
+      "short_name": "Orçamento",
+      "url": "/orcamento",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Renda Passiva",
-      "short_name": "Dividendos",
-      "url": "/renda-passiva",
+      "name": "Minha Carteira",
+      "short_name": "Carteira",
+      "url": "/carteira",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }
   ]

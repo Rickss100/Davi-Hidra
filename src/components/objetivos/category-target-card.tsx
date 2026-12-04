@@ -7,7 +7,7 @@ import { Badge, Button, Card, Input } from '@/components/ui/primitives';
 import { AssetTickerLink } from '@/components/ui/asset-ticker-link';
 import { AssetAutocompleteInput } from '@/components/portfolio/asset-autocomplete-input';
 import { resolveAssetDisplayName, resolveAssetSector } from '@/lib/asset-names';
-import { formatPercent } from '@/lib/money';
+import { d, formatPercent } from '@/lib/money';
 import type { AssetTargetItem, AssetTargetsConfig } from '@/db/schema';
 
 export type EditableTargetCategory = Exclude<keyof AssetTargetsConfig, 'reserva'>;
@@ -135,6 +135,10 @@ export function CategoryTargetCard({
           {items.map((item, idx) => {
             const fullName = resolveAssetDisplayName(item.code, null);
             const showFullName = fullName.toUpperCase() !== item.code.toUpperCase();
+            const globalWeightPct = d(effectivePortfolioPercent)
+              .mul(d(item.target || 0))
+              .div(100)
+              .toNumber();
 
             return (
               <div
@@ -142,11 +146,16 @@ export function CategoryTargetCard({
                 className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-obsidian-950 px-3.5 py-2.5"
               >
                 <div className="min-w-0 flex-1">
-                  <AssetTickerLink
-                    code={item.code}
-                    categoryOrType={categoryKey}
-                    className="text-sm sm:text-base"
-                  />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <AssetTickerLink
+                      code={item.code}
+                      categoryOrType={categoryKey}
+                      className="text-sm sm:text-base"
+                    />
+                    <Badge tone="emerald" className="text-[10px] font-bold">
+                      Alvo Global: {formatPercent(globalWeightPct, 2)}
+                    </Badge>
+                  </div>
                   {showFullName && (
                     <span className="block truncate text-xs font-medium text-slate-300 sm:text-sm">
                       {fullName}

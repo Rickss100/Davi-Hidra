@@ -4,12 +4,15 @@ import React from 'react';
 import Link from 'next/link';
 import { TrendingUp, Wallet, Coins, Shield, ArrowUpRight, UploadCloud } from 'lucide-react';
 import { usePortfolioData } from '@/hooks/use-portfolio';
+import { usePatrimony360 } from '@/hooks/use-patrimony';
+import { NetWorth360Banner } from '@/components/patrimonio/net-worth-360-banner';
 import { Card, Badge, Button, Skeleton } from '@/components/ui/primitives';
 import { formatBRL, formatPercent } from '@/lib/money';
 import { HomeCharts } from '@/components/dashboard/home-charts';
 
 export default function HomeExecutivePage() {
   const { data, isLoading, isError, error, refetch } = usePortfolioData();
+  const { data: patrimony360 } = usePatrimony360();
 
   if (isError) {
     return (
@@ -135,6 +138,10 @@ export default function HomeExecutivePage() {
           </p>
         </Card>
       </div>
+
+      {patrimony360 && (
+        <NetWorth360Banner data={patrimony360} compactForHome />
+      )}
 
       {/* Gráficos Principais */}
       <HomeCharts snapshot={snapshot} />

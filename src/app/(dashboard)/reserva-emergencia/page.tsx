@@ -17,6 +17,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import { usePortfolioData } from '@/hooks/use-portfolio';
+import { useCashflowData } from '@/hooks/use-cashflow';
 import { Badge, Button, Card, Input, Select, Skeleton } from '@/components/ui/primitives';
 import { d, formatBRL, formatPercent, roundCurrency, roundPercent } from '@/lib/money';
 import { resolveAssetDisplayName } from '@/lib/asset-names';
@@ -36,6 +37,7 @@ const PROFILE_PRESETS = [
 
 export default function ReservaEmergenciaPage() {
   const { data, isLoading, refetch } = usePortfolioData();
+  const { data: cashflowData } = useCashflowData();
 
   const [form, setForm] = useState<EmergencyReserveConfig>({
     monthlyExpense: 3000,
@@ -232,6 +234,44 @@ export default function ReservaEmergenciaPage() {
           {feedbackMsg}
         </div>
       )}
+
+      {cashflowData &&
+        cashflowData.averageEssentialLivingCost3mBrl > 0 &&
+        Math.abs(cashflowData.averageEssentialLivingCost3mBrl - form.monthlyExpense) >= 1 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-500/40 bg-sky-500/10 px-4 py-3.5">
+            <p className="text-xs leading-relaxed text-sky-100 sm:text-sm">
+              💡 <strong>Ponte com seu Orçamento Real:</strong> Seu custo de vida essencial médio apurado em{' '}
+              <Link href="/orcamento" className="font-bold text-gold-300 underline-offset-4 hover:underline">
+                Meu Caixa &amp; Orçamento
+              </Link>{' '}
+              é de{' '}
+              <strong className="money-value text-white">
+                {formatBRL(cashflowData.averageEssentialLivingCost3mBrl)}/mês
+              </strong>{' '}
+              (configurado aqui como {formatBRL(form.monthlyExpense)}/mês).
+            </p>
+            <Button
+              type="button"
+              variant="gold"
+              size="sm"
+              disabled={saving}
+              onClick={async () => {
+                const calibrated = roundCurrency(cashflowData.averageEssentialLivingCost3mBrl);
+                const nextConfig: EmergencyReserveConfig = {
+                  ...form,
+                  monthlyExpense: calibrated
+                };
+                setForm(nextConfig);
+                await persistEmergencyConfig(
+                  nextConfig,
+                  `✓ Custo de vida real (${formatBRL(calibrated)}/mês) sincronizado com sucesso!`
+                );
+              }}
+            >
+              Usar Custo de Vida Real
+            </Button>
+          </div>
+        )}
 
       {/* 2. Trilha Passo a Passo para o Investidor Iniciante */}
       <ReserveRoadmapCard

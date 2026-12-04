@@ -9,6 +9,74 @@ import * as schema from './schema';
 
 export type AppDatabase = PostgresJsDatabase<typeof schema> | PgliteDatabase<typeof schema>;
 
+export const PATRIMONIAL_360_DDL = `
+CREATE TABLE IF NOT EXISTS user_cashflow_settings (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  quick_cash_balance NUMERIC(18, 2) NOT NULL DEFAULT 0,
+  quick_cash_notes TEXT,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS cashflow_recurring_items (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  type TEXT NOT NULL,
+  nature TEXT NOT NULL DEFAULT 'essential',
+  category TEXT NOT NULL,
+  title TEXT NOT NULL,
+  amount NUMERIC(18, 2) NOT NULL,
+  day_of_month INTEGER NOT NULL DEFAULT 5,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  linked_patrimony_id INTEGER,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_cf_rec_user ON cashflow_recurring_items(user_id, active);
+
+CREATE TABLE IF NOT EXISTS cashflow_entries (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  reference_month TEXT NOT NULL,
+  entry_date TEXT NOT NULL,
+  type TEXT NOT NULL,
+  nature TEXT NOT NULL DEFAULT 'essential',
+  category TEXT NOT NULL,
+  title TEXT NOT NULL,
+  amount NUMERIC(18, 2) NOT NULL,
+  recurring_item_id INTEGER REFERENCES cashflow_recurring_items(id) ON DELETE SET NULL,
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_cf_entry_user_month ON cashflow_entries(user_id, reference_month);
+CREATE INDEX IF NOT EXISTS idx_cf_entry_rec ON cashflow_entries(user_id, reference_month, recurring_item_id);
+
+CREATE TABLE IF NOT EXISTS patrimony_items (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  item_type TEXT NOT NULL,
+  name TEXT NOT NULL,
+  acquisition_value NUMERIC(18, 2) NOT NULL DEFAULT 0,
+  estimated_current_value NUMERIC(18, 2) NOT NULL DEFAULT 0,
+  acquisition_date TEXT,
+  monthly_maintenance_cost NUMERIC(18, 2) NOT NULL DEFAULT 0,
+  has_financing BOOLEAN NOT NULL DEFAULT FALSE,
+  outstanding_debt_balance NUMERIC(18, 2) NOT NULL DEFAULT 0,
+  monthly_installment NUMERIC(18, 2) NOT NULL DEFAULT 0,
+  remaining_installments INTEGER NOT NULL DEFAULT 0,
+  annual_interest_cet NUMERIC(8, 4),
+  sync_to_budget BOOLEAN NOT NULL DEFAULT FALSE,
+  irpf_description TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_patrimony_user ON patrimony_items(user_id);
+
+ALTER TABLE user_cashflow_settings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cashflow_recurring_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cashflow_entries ENABLE ROW LEVEL SECURITY;
+ALTER TABLE patrimony_items ENABLE ROW LEVEL SECURITY;
+`;
+
 const BOOTSTRAP_DDL = `
 CREATE TABLE IF NOT EXISTS users (
   id SERIAL PRIMARY KEY,
@@ -177,6 +245,7 @@ ALTER TABLE transactions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_objectives ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_asset_notes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
+${PATRIMONIAL_360_DDL}
 `;
 
 declare global {
@@ -203,6 +272,9 @@ async function createDatabaseConnection(): Promise<AppDatabase> {
       max: 10, // Permite execução paralela de queries concorrentes (Promise.all) sem deadlock
       idle_timeout: 15,
       connect_timeout: 10
+    });
+    await client.unsafe(PATRIMONIAL_360_DDL).catch((err) => {
+      console.warn('⚠️ [DB Migration Check]:', (err as Error)?.message);
     });
     return drizzlePostgres(client, { schema });
   }

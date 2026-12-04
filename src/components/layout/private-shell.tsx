@@ -25,7 +25,10 @@ import {
   X,
   Settings,
   KeyRound,
-  FileText
+  FileText,
+  Wallet,
+  Building2,
+  Plus
 } from 'lucide-react';
 import { usePortfolioData, useSyncLivePrices } from '@/hooks/use-portfolio';
 import { Button, Badge } from '@/components/ui/primitives';
@@ -35,6 +38,7 @@ import { ChangePasswordModal } from '@/components/security/change-password-modal
 import { SubscriptionCard } from '@/components/subscription/subscription-card';
 import { PlansModal } from '@/components/subscription/plans-modal';
 import { PrivateAiDrawer } from '@/components/chat/private-ai-drawer';
+import { QuickCashflowDrawer } from '@/components/orcamento/quick-cashflow-drawer';
 import { useAccessibility } from '@/contexts/accessibility-context';
 import { useClickToSpeech } from '@/lib/accessibility/use-click-to-speech';
 import { CursorMagnifier } from '@/components/accessibility/cursor-magnifier';
@@ -47,7 +51,9 @@ interface BeforeInstallPromptEvent extends Event {
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home', icon: LayoutDashboard },
+  { href: '/orcamento', label: 'Meu Caixa & Orçamento', icon: Wallet },
   { href: '/carteira', label: 'Carteira', icon: Briefcase },
+  { href: '/bens-e-direitos', label: 'Bens & Direitos', icon: Building2 },
   { href: '/onde-aportar', label: 'Onde Aportar', icon: Compass },
   { href: '/definir-objetivos', label: 'Definir Objetivos', icon: Target },
   { href: '/reserva-emergencia', label: 'Reserva de Emerg.', icon: Shield },
@@ -68,6 +74,7 @@ export function PrivateShell({ children }: { children: React.ReactNode }) {
   const [show2FAModal, setShow2FAModal] = useState(false);
   const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
   const [showPlansModal, setShowPlansModal] = useState(false);
+  const [showQuickEntry, setShowQuickEntry] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showIosGuide, setShowIosGuide] = useState(false);
@@ -81,6 +88,13 @@ export function PrivateShell({ children }: { children: React.ReactNode }) {
       setDeferredPrompt(e as BeforeInstallPromptEvent);
     };
     window.addEventListener('beforeinstallprompt', handler);
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get('quickEntry') === '1') {
+      setShowQuickEntry(true);
+      sp.delete('quickEntry');
+      const cleanQs = sp.toString();
+      window.history.replaceState({}, '', cleanQs ? `${window.location.pathname}?${cleanQs}` : window.location.pathname);
+    }
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
 
@@ -287,6 +301,16 @@ export function PrivateShell({ children }: { children: React.ReactNode }) {
 
               <Button
                 size="sm"
+                variant="gold"
+                onClick={() => setShowQuickEntry(true)}
+                className="hidden sm:inline-flex"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Lançar Gasto/Receita</span>
+              </Button>
+
+              <Button
+                size="sm"
                 variant="outline"
                 onClick={() => syncPrices.mutate()}
                 disabled={syncPrices.isPending}
@@ -424,37 +448,58 @@ export function PrivateShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Barra Inferior Nativa Mobile (PWA) — 5 atalhos como na V1 */}
+      {/* Barra Inferior Nativa Mobile (PWA) — Uso Diário com Botão Central "+ Lançar" */}
       <nav
         aria-label="Navegação Rápida Mobile"
         className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-around border-t border-slate-800 bg-obsidian-900/95 py-2 backdrop-blur-md md:hidden"
       >
-        {[
-          { href: '/', label: 'Home', icon: LayoutDashboard },
-          { href: '/carteira', label: 'Carteira', icon: Briefcase },
-          { href: '/onde-aportar', label: 'Aportar', icon: Compass },
-          { href: '/definir-objetivos', label: 'Régua', icon: Target }
-        ].map((tab) => {
-          const Icon = tab.icon;
-          const active = pathname === tab.href;
-          return (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              className={cn(
-                'flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium',
-                active ? 'text-emerald-400' : 'text-slate-400'
-              )}
-            >
-              <Icon className="h-5 w-5" />
-              <span>{tab.label}</span>
-            </Link>
-          );
-        })}
+        <Link
+          href="/"
+          className={cn(
+            'flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-medium',
+            pathname === '/' ? 'text-emerald-400' : 'text-slate-400'
+          )}
+        >
+          <LayoutDashboard className="h-5 w-5" />
+          <span>Home</span>
+        </Link>
+
+        <Link
+          href="/orcamento"
+          className={cn(
+            'flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-medium',
+            pathname === '/orcamento' ? 'text-emerald-400' : 'text-slate-400'
+          )}
+        >
+          <Wallet className="h-5 w-5" />
+          <span>Caixa</span>
+        </Link>
+
+        <button
+          type="button"
+          aria-label="Lançar gasto ou receita rapidamente"
+          onClick={() => setShowQuickEntry(true)}
+          className="-mt-4 flex flex-col items-center gap-0.5 rounded-2xl border border-gold-400/60 bg-gradient-to-br from-gold-500 to-gold-400 px-3.5 py-1.5 text-[11px] font-extrabold text-obsidian-950 shadow-gold active:scale-95"
+        >
+          <Plus className="h-5 w-5 stroke-[2.6]" />
+          <span>Lançar</span>
+        </button>
+
+        <Link
+          href="/onde-aportar"
+          className={cn(
+            'flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-medium',
+            pathname === '/onde-aportar' ? 'text-emerald-400' : 'text-slate-400'
+          )}
+        >
+          <Compass className="h-5 w-5" />
+          <span>Aportar</span>
+        </Link>
+
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}
-          className="flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium text-slate-400"
+          className="flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] font-medium text-slate-400"
         >
           <Menu className="h-5 w-5" />
           <span>Menu</span>
@@ -492,6 +537,10 @@ export function PrivateShell({ children }: { children: React.ReactNode }) {
         open={show2FAModal}
         onClose={() => setShow2FAModal(false)}
         onStatusChanged={() => refetch()}
+      />
+      <QuickCashflowDrawer
+        open={showQuickEntry}
+        onClose={() => setShowQuickEntry(false)}
       />
       <PrivateAiDrawer />
       <CursorMagnifier />

@@ -17,9 +17,10 @@ import {
   Sparkles
 } from 'lucide-react';
 import { usePortfolioData } from '@/hooks/use-portfolio';
+import { useCashflowData } from '@/hooks/use-cashflow';
 import { Badge, Button, Card, Input, Select, Skeleton } from '@/components/ui/primitives';
 import { AssetTickerLink } from '@/components/ui/asset-ticker-link';
-import { formatBRL } from '@/lib/money';
+import { d, formatBRL, roundCurrency } from '@/lib/money';
 import type { InvestmentSuggestionDTO } from '@/server/engines/davi-hydra.engine';
 import {
   HIDE_METHOD_MODAL_KEY,
@@ -33,6 +34,7 @@ import { DistancePanel } from '@/components/onde-aportar/distance-panel';
 
 export default function OndeAportarPage() {
   const { data, isLoading, refetch } = usePortfolioData();
+  const { data: cashflowData } = useCashflowData();
 
   const [showMethodModal, setShowMethodModal] = useState(false);
   const [amountInput, setAmountInput] = useState('1000');
@@ -122,8 +124,19 @@ export default function OndeAportarPage() {
 
       setReserveStrategy(initialStrategy);
       setStrategyInitialized(true);
+
+      let initialAmount = 1000;
+      if (typeof window !== 'undefined') {
+        const sp = new URLSearchParams(window.location.search);
+        const fromBudget = Number(sp.get('budgetAmount') || 0);
+        if (Number.isFinite(fromBudget) && fromBudget > 0) {
+          initialAmount = roundCurrency(fromBudget);
+          setAmountInput(initialAmount.toFixed(2).replace('.', ','));
+        }
+      }
+
       void executeSimulation({
-        amountBrl: 1000,
+        amountBrl: initialAmount,
         targetNumAssets: 3,
         targetStrategy: initialStrategy
       });
@@ -397,6 +410,48 @@ export default function OndeAportarPage() {
           )}
 
           {/* Formulário de Entrada com Controles Amplos e Recálculo Automático */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-[#071913] px-3.5 py-2.5 text-xs">
+            <span className="text-slate-200">
+              {cashflowData && cashflowData.summary.investableSurplusBrl > 0 ? (
+                <>
+                  Sobra apurada no seu <strong className="text-emerald-300">Orçamento Mensal</strong>:{' '}
+                  <strong className="money-value text-white">
+                    {formatBRL(cashflowData.summary.investableSurplusBrl)}
+                  </strong>
+                </>
+              ) : (
+                <>
+                  Quer descobrir quanto sobra do seu salário todo mês para aportar sem aperto?
+                </>
+              )}
+            </span>
+
+            {cashflowData && cashflowData.summary.investableSurplusBrl > 0 ? (
+              <button
+                type="button"
+                onClick={async () => {
+                  const surplus = roundCurrency(cashflowData.summary.investableSurplusBrl);
+                  setAmountInput(surplus.toFixed(2).replace('.', ','));
+                  await executeSimulation({
+                    amountBrl: surplus,
+                    targetNumAssets: Number(numAssets),
+                    targetStrategy: reserveStrategy
+                  });
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/50 bg-emerald-500/20 px-3 py-1 font-extrabold text-emerald-200 transition hover:bg-emerald-500/30"
+              >
+                Puxar Sobra do Orçamento
+              </button>
+            ) : (
+              <Link
+                href="/orcamento"
+                className="font-extrabold text-gold-300 underline-offset-4 hover:underline"
+              >
+                Abrir Meu Caixa &amp; Orçamento ➔
+              </Link>
+            )}
+          </div>
+
           <form onSubmit={handleCalculateSubmit} className="grid items-end gap-3.5 sm:grid-cols-12">
             <div className="sm:col-span-5">
               <label
@@ -507,6 +562,47 @@ export default function OndeAportarPage() {
           {/* Tabela Institucional de Ordens Sugeridas com Tipografia Ampla */}
           {suggestions.length > 0 && (
             <div className="space-y-4">
+              {(() => {
+                const plannedBrl = parseNumericAmount(amountInput);
+                const residualBrl = roundCurrency(
+                  d(plannedBrl).greaterThan(d(totalSuggestedBrl))
+                    ? d(plannedBrl).minus(d(totalSuggestedBrl))
+                    : d(0)
+                );
+                const postAporteEquityBrl = roundCurrency(
+                  d(snapshot.totalEquityBrl).plus(d(totalSuggestedBrl))
+                );
+
+                return (
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="rounded-xl border border-emerald-500/35 bg-[#071913] p-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                        Total Alocado em Ordens
+                      </span>
+                      <p className="money-value mt-1 text-lg font-extrabold text-emerald-300">
+                        {formatBRL(totalSuggestedBrl)}
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-gold-500/35 bg-obsidian-950 p-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-gold-300">
+                        Saldo Residual / Troco
+                      </span>
+                      <p className="money-value mt-1 text-lg font-extrabold text-gold-300">
+                        {formatBRL(residualBrl)}
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-sky-500/35 bg-obsidian-950 p-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                        Patrimônio Pós-Aporte
+                      </span>
+                      <p className="money-value mt-1 text-lg font-extrabold text-white">
+                        {formatBRL(postAporteEquityBrl)}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })()}
+
               <div className="overflow-x-auto rounded-xl border border-slate-700/80 bg-obsidian-950">
                 <table className="w-full text-left text-sm">
                   <thead className="border-b border-slate-800 bg-obsidian-900 text-xs font-bold uppercase tracking-wider text-slate-200 sm:text-sm">

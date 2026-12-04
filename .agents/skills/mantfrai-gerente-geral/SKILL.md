@@ -33,9 +33,10 @@ flowchart TD
     Delegacao --> Academy["🎓 Diretor da Academia & Tutorial<br/>(norte-invest-academy-creator)"]
     Delegacao --> CMO["📢 Diretor de Growth Marketing & Copy<br/>(mantfrai-growth-marketing)"]
     Delegacao --> QA["🧪 Inspetor de UX & Aluno Simulador<br/>(norte-invest-student-simulator)"]
+    Delegacao --> CFP["💼 Diretor de Finanças Pessoais & Patrimônio 360º<br/>(mantfrai-personal-finance)"]
     Delegacao --> CISO["🔐 Diretor de Segurança & DevSecOps<br/>(mantfrai-ciso-security)"]
     
-    CTO & CIO & Auditor & CLO & Academy & CMO & QA --> CISO
+    CTO & CIO & Auditor & CLO & Academy & CMO & QA & CFP --> CISO
     CISO -->|"Auditoria DevSecOps Aprovada"| Gate["🛡️ Quality Gate Executivo<br/>(tsc --noEmit + vitest run + Revisão)"]
     Gate -->|"Aprovado 100%"| Presidente
 ```
@@ -56,6 +57,7 @@ Você gerencia diretamente os seguintes especialistas (leia o `SKILL.md` do func
 | **6. Diretor de Growth Marketing & Copywriting (CMO)** | [`mantfrai-growth-marketing`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/mantfrai-growth-marketing/SKILL.md) | Estratégia de aquisição, roteiros para vídeos institucionais e reels publicitários, prompts de podcasts promocionais para Google NotebookLM e campanhas de expansão. |
 | **7. Inspetor de Qualidade & Aluno Caixa-Preta (QA/UX)** | [`norte-invest-student-simulator`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/norte-invest-student-simulator/SKILL.md) | Testes de usabilidade navegando na interface real como um investidor iniciante, identificando botões confusos, textos truncados, links quebrados ou atritos na jornada. |
 | **8. Diretor de Segurança da Informação (CISO / DevSecOps)** | [`mantfrai-ciso-security`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/mantfrai-ciso-security/SKILL.md) | Auditoria obrigatória ao final de cada rodada de atualização: valida Supabase RLS, prevenção de IDOR, higiene de segredos, autenticação Zero-Trust, validações Zod e headers OWASP. |
+| **9. Diretor de Planejamento Financeiro Pessoal (CFP)** | [`mantfrai-personal-finance`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/mantfrai-personal-finance/SKILL.md) | Gestão da Regra das 3 Gavetas: Fluxo de Caixa & Orçamento (`/orcamento`), Detector de Ralos, Bens & Direitos com Passivos/Financiamentos (`/bens-e-direitos`) e Patrimônio Líquido 360º. |
 
 ---
 

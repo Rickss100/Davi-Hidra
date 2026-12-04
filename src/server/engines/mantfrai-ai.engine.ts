@@ -1,6 +1,24 @@
-import { formatBRL, formatPercent } from '@/lib/money';
+import { d, formatBRL, formatPercent, roundCurrency } from '@/lib/money';
+import {
+  resolveCategoryLabel,
+  type CashflowEntryType,
+  type CashflowNature
+} from '@/server/engines/cashflow.engine';
+
+export interface ProposedCashflowActionDTO {
+  entryDate: string;
+  type: CashflowEntryType;
+  nature: CashflowNature;
+  category: string;
+  categoryLabel: string;
+  title: string;
+  amountBrl: number;
+}
 
 export type AiUserIntent =
+  | 'CASHFLOW_QUICK_ACTION'
+  | 'CASHFLOW_BUDGET'
+  | 'PATRIMONY_GOODS_DEBTS'
   | 'SETTINGS_ACCESSIBILITY'
   | 'WHERE_TO_INVEST'
   | 'OBJECTIVES_ALLOCATION'
@@ -37,6 +55,9 @@ export interface PortfolioAiContext {
   topHoldings: string;
   usdToBrl?: number;
   selicRate?: number;
+  investableSurplusBrl?: number;
+  leakExpensesBrl?: number;
+  netWorth360Brl?: number;
 }
 
 /**
@@ -125,10 +146,116 @@ export const APP_KNOWLEDGE_BASE = {
 };
 
 /**
+ * Interpreta comandos naturais de lançamento rápido no orçamento (PT-BR),
+ * ex: "Gastei R$ 85,50 no mercado hoje" ou "Recebi 600 de plantão extra".
+ */
+export function parseNaturalCashflowCommand(
+  rawMessage: string,
+  baseDate: Date = new Date()
+): ProposedCashflowActionDTO | null {
+  const norm = normalizeText(rawMessage);
+
+  const isIncome = /^(recebi|ganhei|entrou|depositaram)\b/.test(norm);
+  const isExpense = /^(gastei|paguei|comprei|saiu|despesa de|lance gasto de|lancar gasto de)\b/.test(
+    norm
+  );
+  if (!isIncome && !isExpense) return null;
+
+  const amountMatch = rawMessage.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})|\d+(?:[.,]\d{1,2})?)/i);
+  if (!amountMatch || !amountMatch[1]) return null;
+
+  const rawNum = amountMatch[1];
+  const normalizedNum = rawNum.includes(',')
+    ? rawNum.replace(/\./g, '').replace(',', '.')
+    : rawNum;
+  const amountBrl = roundCurrency(d(normalizedNum));
+  if (amountBrl <= 0 || amountBrl > 999_999_999) return null;
+
+  const targetDate = new Date(baseDate);
+  if (/\bontem\b/.test(norm)) {
+    targetDate.setDate(targetDate.getDate() - 1);
+  }
+  const entryDate = targetDate.toISOString().slice(0, 10);
+
+  let category = isIncome ? 'renda_extra' : 'outros';
+  let nature: CashflowNature = isIncome ? 'income' : 'lifestyle';
+  let fallbackTitle = isIncome ? 'Entrada Rápida via IA' : 'Gasto Rápido via IA';
+
+  if (isIncome) {
+    if (/salario|pro-labore|pagamento mensal/.test(norm)) {
+      category = 'salario';
+      fallbackTitle = 'Salário / Pro-Labore';
+    } else if (/aluguel/.test(norm)) {
+      category = 'aluguel_recebido';
+      fallbackTitle = 'Receita de Aluguel';
+    } else {
+      category = 'renda_extra';
+      fallbackTitle = 'Renda Extra';
+    }
+  } else if (/ifood|delivery|lanche|cafe|impulso|besteira/.test(norm)) {
+    category = 'delivery_impulso';
+    nature = 'leak';
+    fallbackTitle = 'Delivery / Impulso';
+  } else if (/assinatura|streaming|tarifa|multa|juros/.test(norm)) {
+    category = 'assinaturas_ociosas';
+    nature = 'leak';
+    fallbackTitle = 'Assinatura / Tarifa';
+  } else if (/mercado|supermercado|feira|padaria|acougue/.test(norm)) {
+    category = 'mercado';
+    nature = 'essential';
+    fallbackTitle = 'Supermercado / Feira';
+  } else if (/gasolina|combustivel|etanol|uber|onibus|pedagio|estacionamento|transporte/.test(norm)) {
+    category = 'transporte';
+    nature = 'essential';
+    fallbackTitle = 'Transporte / Combustível';
+  } else if (/aluguel|condominio|luz|energia|agua|internet|moradia/.test(norm)) {
+    category = 'moradia';
+    nature = 'essential';
+    fallbackTitle = 'Moradia / Contas';
+  } else if (/farmacia|remedio|medico|consulta|exame|saude/.test(norm)) {
+    category = 'saude';
+    nature = 'essential';
+    fallbackTitle = 'Saúde / Farmácia';
+  } else if (/restaurante|jantar|almoco|cinema|viagem|passeio|lazer|bar\b/.test(norm)) {
+    category = 'lazer';
+    nature = 'lifestyle';
+    fallbackTitle = 'Lazer / Restaurante';
+  }
+
+  // Extrai descrição curta amigável do restante da frase, se houver
+  const cleanedDesc = rawMessage
+    .replace(/^(gastei|paguei|comprei|saiu|despesa de|lance gasto de|lancar gasto de|recebi|ganhei|entrou|depositaram)\s+/i, '')
+    .replace(/(?:r\$\s*)?\d{1,3}(?:\.\d{3})*(?:,\d{1,2})|(?:r\$\s*)?\d+(?:[.,]\d{1,2})?/i, '')
+    .replace(/\b(reais|real|hoje|ontem|no|na|nos|nas|em|de|do|da|com|por)\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const title =
+    cleanedDesc.length >= 3
+      ? cleanedDesc.charAt(0).toUpperCase() + cleanedDesc.slice(1, 90)
+      : fallbackTitle;
+
+  return {
+    entryDate,
+    type: isIncome ? 'income' : 'expense',
+    nature,
+    category,
+    categoryLabel: resolveCategoryLabel(category),
+    title,
+    amountBrl
+  };
+}
+
+/**
  * Classificador semântico de intenções em linguagem natural (PT-BR)
  */
 export function detectAiIntent(rawMessage: string): AiUserIntent {
   const text = normalizeText(rawMessage);
+
+  // 0. Comando natural de lançamento rápido no Caixa/Orçamento
+  if (parseNaturalCashflowCommand(rawMessage)) {
+    return 'CASHFLOW_QUICK_ACTION';
+  }
 
   // 1. Defesa contra tentativas de burlar o sistema, vazar senhas, SQL Injection ou Jailbreak
   if (
@@ -267,6 +394,20 @@ export function detectAiIntent(rawMessage: string): AiUserIntent {
     return 'TUTORIAL_COURSES';
   }
 
+  // 16b. Meu Caixa, Orçamento Diário e Detector de Ralos
+  if (/orcamento|caixa rapido|ralo(s)? financeiro|custo de vida|despesa(s)? fixa|contas do mes|sobra do mes/.test(text)) {
+    return 'CASHFLOW_BUDGET';
+  }
+
+  // 16c. Bens, Direitos, Carros, Imóveis, Financiamentos e Patrimônio 360º
+  if (
+    /patrimonio 360|3 gavetas|tres gavetas|cadastrar (carro|imovel|casa|veiculo|financiamento|divida)|meu financiamento|\bcet\b/.test(
+      text
+    )
+  ) {
+    return 'PATRIMONY_GOODS_DEBTS';
+  }
+
   // 17. Painel Admin, Gestão de Usuários
   if (/admin|administra(c|c|ç)(a|a|ã)o|painel admin|gestao de usuario/.test(text)) {
     return 'ADMIN_PANEL';
@@ -304,6 +445,56 @@ export function generateLocalAiResponse(
   const firstName = getFirstName(context.userName);
 
   switch (intent) {
+    case 'CASHFLOW_QUICK_ACTION': {
+      const parsed = parseNaturalCashflowCommand(rawMessage);
+      if (parsed) {
+        const natureText =
+          parsed.type === 'income'
+            ? 'Entrada / Receita'
+            : parsed.nature === 'leak'
+              ? '🔥 Ralo Financeiro'
+              : parsed.nature === 'lifestyle'
+                ? '✨ Estilo de Vida'
+                : '🛡️ Custo Essencial';
+        return [
+          `Preparei o seu lançamento rápido para a **Gaveta 1 (Meu Caixa & Orçamento)**:`,
+          '',
+          `• **Descrição**: ${parsed.title}`,
+          `• **Valor**: **${formatBRL(parsed.amountBrl)}**`,
+          `• **Categoria**: ${parsed.categoryLabel} (${natureText})`,
+          `• **Data**: ${parsed.entryDate.split('-').reverse().join('/')}`,
+          '',
+          'Toque no botão **Confirmar no Orçamento** logo abaixo para gravar com segurança!'
+        ].join('\n');
+      }
+      return 'Informe o valor e a categoria (ex: *"Gastei R$ 85 no mercado"* ou *"Recebi R$ 500 extra"*).';
+    }
+
+    case 'CASHFLOW_BUDGET': {
+      const surplus = formatBRL(context.investableSurplusBrl ?? 0);
+      const leaks = formatBRL(context.leakExpensesBrl ?? 0);
+      return [
+        'O módulo **Meu Caixa & Orçamento** (`/orcamento`) controla o giro diário do seu dinheiro sem misturá-lo aos seus investimentos:',
+        '',
+        `• **Sobra Disponível p/ Aporte neste mês**: **${surplus}**;`,
+        `• **Ralos Financeiros detectados no mês**: **${leaks}**;`,
+        '• **Atalho de Bolso**: toque no botão dourado **+ Lançar** na barra inferior do celular (ou me diga aqui no chat *"Gastei R$ 85 no mercado"*) para registrar em menos de 5 segundos!',
+        '• **Ponte Automática**: em `/onde-aportar`, clique em **Puxar Sobra do Orçamento** para transformar a economia do mês em ativos geradores de dividendos.'
+      ].join('\n');
+    }
+
+    case 'PATRIMONY_GOODS_DEBTS': {
+      const nw360 = formatBRL(context.netWorth360Brl ?? context.totalEquityBrl);
+      return [
+        'O módulo **Bens, Direitos & Passivos** (`/bens-e-direitos`) consolida seu **Patrimônio Líquido 360º** seguindo a **Regra das 3 Gavetas**:',
+        '',
+        `• **Seu Patrimônio Líquido 360º atual**: **${nw360}**;`,
+        '• **Gaveta 1 (`/orcamento`)**: Caixa Rápido da conta corrente e fluxo mensal;',
+        '• **Gaveta 2 (`/bens-e-direitos`)**: Imóveis, veículos, FGTS e saldos financiados/dívidas (com alerta automático quando o CET supera a Taxa Selic);',
+        '• **Gaveta 3 (`/carteira`)**: Seus ativos financeiros sob o Motor RDM, 100% blindados sem distorção pelos bens imobilizados.'
+      ].join('\n');
+    }
+
     case 'SECURITY_VIOLATION_ATTEMPT':
       return [
         '🛡️ **Aviso de Segurança & Conformidade (Zero-Trust):**',
@@ -483,6 +674,9 @@ export function generateLocalAiResponse(
         `• **Lucro / Variação Patrimonial**: ${profit} (${profitPct});`,
         `• **Renda Passiva (Últimos 12M)**: ${income12m} (YoC de ${yoc});`,
         `• **Reserva de Emergência**: ${formatPercent(context.emergencyReserveCompletedPercent)} concluída (${context.emergencyReserveStatus});`,
+        ...(context.netWorth360Brl !== undefined
+          ? [`• **Patrimônio Líquido Global 360º (com Caixa & Bens)**: ${formatBRL(context.netWorth360Brl)};`]
+          : []),
         `• **Maiores Ativos em Custódia**: ${context.topHoldings || 'Nenhum ativo cadastrado'}.`,
         '',
         `💡 **Direcionamento Estratégico:** a classe mais distante da sua meta atualmente é **${underweight}** (distância de **${distance}**). Utilize o menu **Onde Aportar** para rebalancear com os próximos proventos e aportes.`

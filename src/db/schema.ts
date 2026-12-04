@@ -279,3 +279,110 @@ export const auditLogs = pgTable(
     index('idx_audit_created').on(table.createdAt)
   ]
 );
+
+
+// ============================================================================
+// 11. USER CASHFLOW SETTINGS (Gaveta 1: Saldo de Caixa Rápido / Conta Corrente)
+// ============================================================================
+export const userCashflowSettings = pgTable('user_cashflow_settings', {
+  userId: integer('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  quickCashBalance: numeric('quick_cash_balance', { precision: 18, scale: 2 })
+    .notNull()
+    .default('0'),
+  quickCashNotes: text('quick_cash_notes'),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull()
+});
+
+// ============================================================================
+// 12. CASHFLOW RECURRING ITEMS (Receitas & Despesas Fixas Mensais Automáticas)
+// ============================================================================
+export const cashflowRecurringItems = pgTable(
+  'cashflow_recurring_items',
+  {
+    id: serial('id').primaryKey(),
+    userId: integer('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    type: text('type').notNull(), // 'income' | 'expense'
+    nature: text('nature').notNull().default('essential'), // 'income' | 'essential' | 'lifestyle' | 'leak'
+    category: text('category').notNull(),
+    title: text('title').notNull(),
+    amount: numeric('amount', { precision: 18, scale: 2 }).notNull(),
+    dayOfMonth: integer('day_of_month').notNull().default(5),
+    active: boolean('active').notNull().default(true),
+    linkedPatrimonyId: integer('linked_patrimony_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull()
+  },
+  (table) => [index('idx_cf_rec_user').on(table.userId, table.active)]
+);
+
+// ============================================================================
+// 13. CASHFLOW ENTRIES (Lançamentos Efetivos Mensais — Precisão NUMERIC 18,2)
+// ============================================================================
+export const cashflowEntries = pgTable(
+  'cashflow_entries',
+  {
+    id: serial('id').primaryKey(),
+    userId: integer('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    referenceMonth: text('reference_month').notNull(), // 'YYYY-MM'
+    entryDate: text('entry_date').notNull(), // 'YYYY-MM-DD'
+    type: text('type').notNull(), // 'income' | 'expense'
+    nature: text('nature').notNull().default('essential'), // 'income' | 'essential' | 'lifestyle' | 'leak'
+    category: text('category').notNull(),
+    title: text('title').notNull(),
+    amount: numeric('amount', { precision: 18, scale: 2 }).notNull(),
+    recurringItemId: integer('recurring_item_id').references(() => cashflowRecurringItems.id, {
+      onDelete: 'set null'
+    }),
+    notes: text('notes'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull()
+  },
+  (table) => [
+    index('idx_cf_entry_user_month').on(table.userId, table.referenceMonth),
+    index('idx_cf_entry_rec').on(table.userId, table.referenceMonth, table.recurringItemId)
+  ]
+);
+
+// ============================================================================
+// 14. PATRIMONY ITEMS (Gaveta 2: Bens, Direitos & Passivos / Financiamentos)
+// ============================================================================
+export const patrimonyItems = pgTable(
+  'patrimony_items',
+  {
+    id: serial('id').primaryKey(),
+    userId: integer('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    itemType: text('item_type').notNull(), // 'imovel' | 'veiculo' | 'fgts_previdencia' | 'participacao' | 'reserva_fisica' | 'divida_avulsa' | 'outros'
+    name: text('name').notNull(),
+    acquisitionValue: numeric('acquisition_value', { precision: 18, scale: 2 })
+      .notNull()
+      .default('0'),
+    estimatedCurrentValue: numeric('estimated_current_value', { precision: 18, scale: 2 })
+      .notNull()
+      .default('0'),
+    acquisitionDate: text('acquisition_date'),
+    monthlyMaintenanceCost: numeric('monthly_maintenance_cost', { precision: 18, scale: 2 })
+      .notNull()
+      .default('0'),
+    hasFinancing: boolean('has_financing').notNull().default(false),
+    outstandingDebtBalance: numeric('outstanding_debt_balance', { precision: 18, scale: 2 })
+      .notNull()
+      .default('0'),
+    monthlyInstallment: numeric('monthly_installment', { precision: 18, scale: 2 })
+      .notNull()
+      .default('0'),
+    remainingInstallments: integer('remaining_installments').notNull().default(0),
+    annualInterestCet: numeric('annual_interest_cet', { precision: 8, scale: 4 }),
+    syncToBudget: boolean('sync_to_budget').notNull().default(false),
+    irpfDescription: text('irpf_description'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull()
+  },
+  (table) => [index('idx_patrimony_user').on(table.userId)]
+);

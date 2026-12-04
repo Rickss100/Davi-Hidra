@@ -271,6 +271,42 @@ Desenvolvida sob as diretrizes **Zero-Trust (DevSecOps)** com cookies assinados 
         }
       }
     },
+    '/api/cashflow': {
+      get: {
+        tags: ['Fluxo de Caixa & Patrimônio 360º'],
+        summary: 'Consolidar Caixa Rápido, Orçamento Mensal e Detector de Ralos (Gaveta 1)',
+        responses: {
+          '200': { description: 'Resumo mensal, extrato e simulação de ralos retornados' },
+          '401': { description: 'Não autorizado' }
+        }
+      },
+      post: {
+        tags: ['Fluxo de Caixa & Patrimônio 360º'],
+        summary: 'Registrar receita ou despesa mensal auditada',
+        responses: {
+          '201': { description: 'Lançamento registrado com sucesso' },
+          '400': { description: 'Erro de validação Zod' }
+        }
+      }
+    },
+    '/api/patrimony': {
+      get: {
+        tags: ['Fluxo de Caixa & Patrimônio 360º'],
+        summary: 'Consolidar Bens, Direitos, Financiamentos e Patrimônio Líquido 360º (Gaveta 2)',
+        responses: {
+          '200': { description: 'Balanço 360º e alertas de CET retornados' },
+          '401': { description: 'Não autorizado' }
+        }
+      },
+      post: {
+        tags: ['Fluxo de Caixa & Patrimônio 360º'],
+        summary: 'Cadastrar ou atualizar Bem, Direito ou Passivo/Financiamento',
+        responses: {
+          '201': { description: 'Item patrimonial salvo e sincronizado' },
+          '400': { description: 'Erro de validação Zod' }
+        }
+      }
+    },
     '/api/admin/users': {
       get: {
         tags: ['Gestão & TI (Administração)'],

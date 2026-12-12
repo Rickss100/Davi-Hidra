@@ -58,10 +58,13 @@ export function CategoryTargetCard({
             <h3 className="text-base font-extrabold text-white sm:text-lg">{title}</h3>
             <Badge tone={isClassActive ? 'sky' : 'slate'} className="text-xs font-bold">
               {isClassActive
-                ? `${formatPercent(effectivePortfolioPercent)} da carteira`
-                : '0% na Divisão Macro'}
+                ? `Meta da classe: ${formatPercent(effectivePortfolioPercent)} da carteira`
+                : 'Meta da classe: 0% na Divisão Macro'}
             </Badge>
           </div>
+          <p className="mt-1 text-xs text-slate-400">
+            A classe vale <strong className="text-slate-200">{formatPercent(effectivePortfolioPercent)}</strong> da carteira (Passo 1); aqui você distribui esses {formatPercent(effectivePortfolioPercent)} entre os ativos que escolher.
+          </p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -77,10 +80,12 @@ export function CategoryTargetCard({
             </button>
           )}
           <Badge
-            tone={sum === 100 || items.length === 0 ? 'emerald' : 'gold'}
+            tone={items.length === 0 ? 'slate' : sum === 100 ? 'emerald' : 'gold'}
             className="px-3 py-1 text-xs font-extrabold sm:text-sm"
           >
-            Soma: {sum}%
+            {items.length === 0
+              ? 'Pesos dos ativos: 0% (sem ativos)'
+              : `Pesos dos ativos: ${sum}% (meta 100%)`}
           </Badge>
         </div>
       </div>

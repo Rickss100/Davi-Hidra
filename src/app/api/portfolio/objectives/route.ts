@@ -10,6 +10,7 @@ import {
   type MacroAllocationConfig
 } from '@/db/schema';
 import { getAuthorizedContextOrNull, recordAuditLog } from '@/server/dal/auth-dal';
+import { getMonthlyLivingCostBrl } from '@/server/dal/cashflow-dal';
 import {
   distributeEqualTargetWeights,
   EMPTY_ASSET_TARGETS,
@@ -18,7 +19,7 @@ import {
 } from '@/server/engines/davi-hydra.engine';
 
 const DEFAULT_EMERGENCY: EmergencyReserveConfig = {
-  monthlyExpense: 3000,
+  monthlyExpense: 0,
   monthsTarget: 6,
   manualReserveBalance: 0,
   strategyMode: 'hybrid_70_30'
@@ -107,7 +108,13 @@ export async function PUT(request: Request) {
 
   let nextMacro: MacroAllocationConfig = current?.macroAllocation ?? MACRO_MODEL_BRASIL;
   let nextTargets: AssetTargetsConfig = current?.assetTargets ?? EMPTY_ASSET_TARGETS;
-  let nextEmergency: EmergencyReserveConfig = current?.emergencyConfig ?? DEFAULT_EMERGENCY;
+  const budgetLivingCost = !current
+    ? await getMonthlyLivingCostBrl(targetUserId).catch(() => null)
+    : null;
+  let nextEmergency: EmergencyReserveConfig = current?.emergencyConfig ?? {
+    ...DEFAULT_EMERGENCY,
+    monthlyExpense: budgetLivingCost ?? 0
+  };
   let auditAction = 'OBJECTIVES_UPDATED';
 
   if (body.preset === 'brasil') {

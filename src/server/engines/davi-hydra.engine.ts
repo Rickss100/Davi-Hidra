@@ -391,7 +391,7 @@ export function calculateEmergencyReserveStatus(
   holdings: CategorizedHoldings,
   config: EmergencyReserveConfig
 ): EmergencyReserveSummaryDTO {
-  const monthlyExpense = d(config.monthlyExpense > 0 ? config.monthlyExpense : 3000);
+  const monthlyExpense = d(config.monthlyExpense > 0 ? config.monthlyExpense : 0);
   const monthsTarget = d(config.monthsTarget > 0 ? config.monthsTarget : 6);
   const manualBalance = d(config.manualReserveBalance >= 0 ? config.manualReserveBalance : 0);
 
@@ -416,7 +416,8 @@ export function calculateEmergencyReserveStatus(
   const missing = DecimalMaxZero(targetAmount.minus(totalCurrent));
   const completionPct = targetAmount.greaterThan(0)
     ? DecimalMin100(totalCurrent.div(targetAmount).mul(100))
-    : d(100);
+  // Cota percentual da reserva (0% quando meta ainda não foi configurada)
+    : d(0);
   const monthsCovered = monthlyExpense.greaterThan(0) ? totalCurrent.div(monthlyExpense) : d(0);
 
   let reserveStatus: EmergencyReserveSummaryDTO['reserveStatus'] = 'critico';
@@ -456,6 +457,7 @@ export function suggestInvestments(params: {
   priceMapBrl: Record<string, number>;
   emergencyReserveSummary?: EmergencyReserveSummaryDTO | null;
   usdRate?: number;
+  excludeReserveTicker?: string;
 }): InvestmentSuggestionDTO[] {
   const availableDec = d(params.availableAmountBrl);
   const numAssets = Math.max(1, Math.min(10, Math.floor(params.numAssets || 3)));
@@ -514,9 +516,30 @@ export function suggestInvestments(params: {
     const restSuggestions = suggestInvestments({
       ...params,
       availableAmountBrl: remaining,
-      numAssets: Math.max(1, numAssets - 1),
-      emergencyReserveSummary: null
+      numAssets,
+      emergencyReserveSummary: null,
+      excludeReserveTicker: reserveCode
     });
+
+    const normalizeKey = (t: string) => t.replace(/_/g, ' ').trim().toUpperCase();
+    const resKey = normalizeKey(reserveSuggestion.ticker);
+    const sameTickerIdx = restSuggestions.findIndex((s) => normalizeKey(s.ticker) === resKey);
+    if (sameTickerIdx >= 0) {
+      const dup = restSuggestions[sameTickerIdx]!;
+      const mergedVal = roundCurrency(d(reserveSuggestion.valorTotal).plus(d(dup.valorTotal)));
+      const mergedCotas =
+        reserveSuggestion.categoria === 'fixed'
+          ? mergedVal
+          : roundCurrency(d(reserveSuggestion.cotas).plus(d(dup.cotas)));
+      const mergedItem: InvestmentSuggestionDTO = {
+        ...reserveSuggestion,
+        cotas: mergedCotas,
+        valorTotal: mergedVal,
+        reason: `Reserva + Renda Fixa (Aporte Unificado: R$ ${reserveSuggestion.valorTotal.toFixed(2)} Reserva + R$ ${dup.valorTotal.toFixed(2)} Meta Renda Fixa).`
+      };
+      const others = restSuggestions.filter((_, i) => i !== sameTickerIdx);
+      return [mergedItem, ...others];
+    }
 
     return [reserveSuggestion, ...restSuggestions];
   }
@@ -612,6 +635,16 @@ export function suggestInvestments(params: {
     }
   }
 
+  if (params.excludeReserveTicker) {
+    const normEx = params.excludeReserveTicker.replace(/_/g, ' ').trim().toUpperCase();
+    const nonReserveCandidates = candidates.filter(
+      (c) => c.ticker.replace(/_/g, ' ').trim().toUpperCase() !== normEx
+    );
+    if (nonReserveCandidates.length > 0) {
+      candidates.length = 0;
+      candidates.push(...nonReserveCandidates);
+    }
+  }
   candidates.sort((a, b) => b.distance - a.distance);
   if (candidates.length === 0) return [];
 

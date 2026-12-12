@@ -145,3 +145,41 @@ export async function getManyMonthlyCloses(
   }
   return out;
 }
+
+
+// ----------------------------------------------------------------------------
+// Fonte Única de CDI Anualizado (BCB SGS 4391)
+// ----------------------------------------------------------------------------
+export function computeAnnualizedCdiFromSeries(
+  cdiRates: MonthlySeries,
+  selicReferencePercent = 13.75
+): { annualRatePercent: number; isEstimated: boolean } {
+  const sortedKeys = Object.keys(cdiRates).sort();
+  const recentKeys = sortedKeys.slice(-12);
+  if (recentKeys.length === 0) {
+    // CDI Over no Brasil opera estruturalmente ~0,10 p.p. abaixo da Meta Selic
+    const estimated = Math.max(0, Number((selicReferencePercent - 0.1).toFixed(2)));
+    return { annualRatePercent: estimated, isEstimated: true };
+  }
+
+  let acc = 1;
+  for (const ym of recentKeys) {
+    const r = cdiRates[ym] ?? 0;
+    acc *= 1 + r / 100;
+  }
+  const annualized = (Math.pow(acc, 12 / recentKeys.length) - 1) * 100;
+  return {
+    annualRatePercent: Number(annualized.toFixed(2)),
+    isEstimated: recentKeys.length < 6
+  };
+}
+
+export async function getCdiAnnualized(
+  selicReferencePercent = 13.75
+): Promise<{ annualRatePercent: number; isEstimated: boolean }> {
+  const now = new Date();
+  const fromDt = new Date(now.getFullYear() - 1, now.getMonth(), 1);
+  const fromYm = `${fromDt.getFullYear()}-${String(fromDt.getMonth() + 1).padStart(2, '0')}`;
+  const series = await getBcbMonthlyRates('CDI', fromYm);
+  return computeAnnualizedCdiFromSeries(series, selicReferencePercent);
+}

@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { TrendingUp, Wallet, Coins, Shield, ArrowUpRight, UploadCloud } from 'lucide-react';
 import { usePortfolioData } from '@/hooks/use-portfolio';
@@ -9,10 +10,28 @@ import { NetWorth360Banner } from '@/components/patrimonio/net-worth-360-banner'
 import { Card, Badge, Button, Skeleton } from '@/components/ui/primitives';
 import { formatBRL, formatPercent } from '@/lib/money';
 import { HomeCharts } from '@/components/dashboard/home-charts';
+import { OnboardingChecklistCard } from '@/components/dashboard/onboarding-checklist-card';
 
 export default function HomeExecutivePage() {
+  const router = useRouter();
   const { data, isLoading, isError, error, refetch } = usePortfolioData();
   const { data: patrimony360 } = usePatrimony360();
+
+  useEffect(() => {
+    if (!data) return;
+    const { snapshot, context } = data;
+    if (
+      !context.isAuditing &&
+      !snapshot.objectives.hasCustomObjectives &&
+      snapshot.flatHoldings.length === 0
+    ) {
+      const storageKey = `mantfrai_welcome_seen_${snapshot.ownerUserId}`;
+      if (!sessionStorage.getItem(storageKey)) {
+        sessionStorage.setItem(storageKey, '1');
+        router.push('/bem-vindo');
+      }
+    }
+  }, [data, router]);
 
   if (isError) {
     return (
@@ -74,6 +93,9 @@ export default function HomeExecutivePage() {
           </Link>
         </div>
       </div>
+
+      {/* Checklist Guiado de Primeiros Passos para Contas Novas */}
+      <OnboardingChecklistCard snapshot={snapshot} />
 
       {/* KPIs Private Banking */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

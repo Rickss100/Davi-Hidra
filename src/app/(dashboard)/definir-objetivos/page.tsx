@@ -377,7 +377,7 @@ export default function DefinirObjetivosPage() {
                 tone={pct > 0 ? 'gold' : 'slate'}
                 className="px-3 py-1 text-xs font-extrabold sm:text-sm"
               >
-                {sec.title}: {formatPercent(pct)}
+                Meta da classe • {sec.title}: {formatPercent(pct)}
               </Badge>
             );
           })}

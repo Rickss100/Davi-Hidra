@@ -7,7 +7,6 @@ import {
   buildBenchmarkChart,
   calculateTwrIndex,
   computeMonthlyPortfolio,
-  monthLabel,
   monthRange,
   type BenchmarkInputs,
   type BenchmarkPeriod,
@@ -17,6 +16,7 @@ import {
   type PerformanceSummaryDTO
 } from '@/server/engines/performance.engine';
 import {
+  computeAnnualizedCdiFromSeries,
   getBcbMonthlyRates,
   getManyMonthlyCloses,
   getMonthlyCloses,
@@ -103,7 +103,6 @@ export async function buildResumoPerformance(
     : null;
   const months = firstYm ? monthRange(firstYm, currentYm) : [];
 
-  // Janela de dados necessária (carteira sem aportes: até 36 meses de referência)
   const spanMonths = months.length > 0 ? months.length : 36;
   const range: HistoryRange = spanMonths <= 22 ? '2y' : spanMonths <= 58 ? '5y' : '10y';
   const fromYm = addMonths(firstYm ?? currentYm, firstYm ? -1 : -37);
@@ -129,7 +128,6 @@ export async function buildResumoPerformance(
     )
   ]);
 
-  // S&P 500 em reais (o investidor brasileiro sente o efeito cambial)
   const sp500Brl: MonthlySeries = {};
   for (const [ym, level] of Object.entries(gspc)) {
     const fx = usdBrl[ym];
@@ -152,7 +150,6 @@ export async function buildResumoPerformance(
       })
     : { points: [], missingPriceAssets: [] as string[] };
 
-  // Âncora no presente: último ponto reflete exatamente o que os cards mostram
   const lastPoint = monthly.points[monthly.points.length - 1];
   if (lastPoint) {
     lastPoint.equityBrl = roundCurrency(snapshot.totalEquityBrl);
@@ -174,45 +171,57 @@ export async function buildResumoPerformance(
   const selected = buildBenchmarkChart({ ...common, period });
   const total = period === 'total' ? selected : buildBenchmarkChart({ ...common, period: 'total' });
 
-  // Cálculo pro-rata do CDI para o card "Desempenho vs. CDI" desde o 1º aporte real
   let years = 1;
   if (firstYm) {
     const firstTxDate = trades.map((t) => t.date).sort()[0];
     if (firstTxDate) {
       const msDiff = Date.now() - new Date(firstTxDate).getTime();
-      years = Math.max(msDiff / (1000 * 60 * 60 * 24 * 365), 0.08); // mínimo ~1 mês
+      years = Math.max(msDiff / (1000 * 60 * 60 * 24 * 365), 0.08);
     }
   }
 
-  const cdiAnnual = 11.19; // Taxa CDI anualizada de mercado
-  const cdiPerformanceSinceInception = roundPercent(d((Math.pow(1 + cdiAnnual / 100, years) - 1) * 100), 2);
-  const alphaVsCdiSinceInception = roundPercent(d(snapshot.totalProfitPercent).minus(cdiPerformanceSinceInception), 2);
-  const pctOfCdi =
-    cdiPerformanceSinceInception > 0
-      ? roundPercent(d(snapshot.totalProfitPercent).div(cdiPerformanceSinceInception).mul(100), 0)
-      : null;
+  // Fonte única de CDI (BCB SGS 4391) — nunca inventa "0% do CDI" contra 11,19% em carteira vazia
+  const cdiInfo = computeAnnualizedCdiFromSeries(cdiRates, snapshot.selicRate);
+  let totalSummary: PerformanceSummaryDTO;
 
-  const totalSummary: PerformanceSummaryDTO = {
-    portfolioReturnPercent: snapshot.totalProfitPercent,
-    cdiReturnPercent: cdiPerformanceSinceInception,
-    ipcaReturnPercent: total.summary.ipcaReturnPercent,
-    ibovReturnPercent: total.summary.ibovReturnPercent,
-    sp500ReturnPercent: total.summary.sp500ReturnPercent,
-    ifixReturnPercent: total.summary.ifixReturnPercent,
-    alphaVsCdiPp: alphaVsCdiSinceInception,
-    alphaVsIbovPp: total.summary.alphaVsIbovPp,
-    realGainVsIpcaPercent: total.summary.realGainVsIpcaPercent,
-    percentOfCdi: pctOfCdi
-  };
+  if (!hasInvestments) {
+    totalSummary = {
+      ...total.summary,
+      portfolioReturnPercent: null,
+      cdiReturnPercent: null,
+      alphaVsCdiPp: null,
+      percentOfCdi: null
+    };
+  } else if (total.summary.cdiReturnPercent !== null && total.summary.cdiReturnPercent > 0) {
+    totalSummary = total.summary;
+  } else {
+    const proRataCdi = roundPercent(
+      d((Math.pow(1 + cdiInfo.annualRatePercent / 100, years) - 1) * 100),
+      2
+    );
+    const alphaProRata = roundPercent(d(snapshot.totalProfitPercent).minus(proRataCdi), 2);
+    const pctCdiProRata =
+      proRataCdi > 0
+        ? roundPercent(d(snapshot.totalProfitPercent).div(proRataCdi).mul(100), 0)
+        : null;
+    totalSummary = {
+      ...total.summary,
+      portfolioReturnPercent: snapshot.totalProfitPercent,
+      cdiReturnPercent: proRataCdi,
+      alphaVsCdiPp: alphaProRata,
+      percentOfCdi: pctCdiProRata
+    };
+  }
 
   const unavailableSources: string[] = [];
-  if (Object.keys(cdiRates).length === 0) unavailableSources.push('CDI (Banco Central)');
+  if (Object.keys(cdiRates).length === 0) {
+    unavailableSources.push('CDI (Banco Central — exibindo estimativa baseada na Selic)');
+  }
   if (Object.keys(ipcaRates).length === 0) unavailableSources.push('IPCA (Banco Central)');
   if (Object.keys(ibov).length === 0) unavailableSources.push('Ibovespa');
   if (Object.keys(sp500Brl).length === 0) unavailableSources.push('S&P 500');
   if (Object.keys(ifix).length === 0) unavailableSources.push('IFIX');
 
-  // Evolução do Capital Aplicado: estritamente os meses reais de transações (sem injetar ponto 0 artificial)
   const evolutionPoints: EvolutionPointDTO[] = [];
   if (monthly.points.length > 0) {
     monthly.points.forEach((p) => {
@@ -236,7 +245,7 @@ export async function buildResumoPerformance(
     quality: {
       missingPriceAssets: monthly.missingPriceAssets,
       unavailableSources,
-      ratesEstimated: selected.ratesEstimated || total.ratesEstimated
+      ratesEstimated: selected.ratesEstimated || total.ratesEstimated || cdiInfo.isEstimated
     }
   };
 }

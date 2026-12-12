@@ -23,7 +23,11 @@ export function LeakDetectorCard({
       {/* Detector Antifrágil de Ralos */}
       <Card
         className={`space-y-4 lg:col-span-6 ${
-          leakSimulation.hasLeaks ? 'border-amber-500/40 bg-[#171207]' : 'border-emerald-500/30'
+          leakSimulation.hasLeaks
+            ? 'border-amber-500/40 bg-[#171207]'
+            : leakSimulation.hasExpenseEntries
+              ? 'border-emerald-500/30'
+              : 'border-slate-800'
         }`}
       >
         <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
@@ -31,16 +35,30 @@ export function LeakDetectorCard({
             {leakSimulation.hasLeaks ? (
               <Flame className="h-5 w-5 text-amber-400" />
             ) : (
-              <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+              <CheckCircle2
+                className={`h-5 w-5 ${
+                  leakSimulation.hasExpenseEntries ? 'text-emerald-400' : 'text-slate-500'
+                }`}
+              />
             )}
             <h2 className="text-base font-extrabold text-white">
               Detector Antifrágil de Ralos Financeiros
             </h2>
           </div>
-          <Badge tone={leakSimulation.hasLeaks ? 'gold' : 'emerald'}>
+          <Badge
+            tone={
+              leakSimulation.hasLeaks
+                ? 'gold'
+                : leakSimulation.hasExpenseEntries
+                  ? 'emerald'
+                  : 'slate'
+            }
+          >
             {leakSimulation.hasLeaks
               ? `Ralos: ${formatBRL(leakSimulation.totalLeakMonthlyBrl)}`
-              : 'Zero Ralos'}
+              : leakSimulation.hasExpenseEntries
+                ? 'Zero Ralos'
+                : 'Sem Lançamentos'}
           </Badge>
         </div>
 

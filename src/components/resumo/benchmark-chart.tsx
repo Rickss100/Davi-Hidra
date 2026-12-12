@@ -15,7 +15,7 @@ const SERIES: Array<{ key: SeriesKey; label: string; chartName: string; color: s
   { key: 'carteira', label: 'Sua Carteira', chartName: 'Sua Carteira', color: '#04d361', width: 3 },
   { key: 'sp500', label: 'S&P 500 (EUA)', chartName: 'S&P 500 (EUA)', color: '#38bdf8', width: 2 },
   { key: 'ibov', label: 'Ibovespa / B3', chartName: 'Ibovespa', color: '#a855f7', width: 2 },
-  { key: 'cdi', label: 'Selic / CDI', chartName: 'Selic / CDI', color: '#fbbf24', dash: '4 4', width: 2 },
+  { key: 'cdi', label: 'CDI (BCB)', chartName: 'CDI (BCB)', color: '#fbbf24', dash: '4 4', width: 2 },
   { key: 'ipca', label: 'IPCA / Inflação', chartName: 'IPCA (Inflação)', color: '#f97316', dash: '2 2', width: 1.5 },
   { key: 'ifix', label: 'IFIX (FIIs)', chartName: 'IFIX (FIIs)', color: '#ec4899', width: 1.5 }
 ];

@@ -34,9 +34,10 @@ flowchart TD
     Delegacao --> CMO["📢 Diretor de Growth Marketing & Copy<br/>(mantfrai-growth-marketing)"]
     Delegacao --> QA["🧪 Inspetor de UX & Aluno Simulador<br/>(norte-invest-student-simulator)"]
     Delegacao --> CFP["💼 Diretor de Finanças Pessoais & Patrimônio 360º<br/>(mantfrai-personal-finance)"]
+    Delegacao --> FTUE["🧭 Diretor de Onboarding & Zero-State<br/>(mantfrai-onboarding-zero-state)"]
     Delegacao --> CISO["🔐 Diretor de Segurança & DevSecOps<br/>(mantfrai-ciso-security)"]
     
-    CTO & CIO & Auditor & CLO & Academy & CMO & QA & CFP --> CISO
+    CTO & CIO & Auditor & CLO & Academy & CMO & QA & CFP & FTUE --> CISO
     CISO -->|"Auditoria DevSecOps Aprovada"| Gate["🛡️ Quality Gate Executivo<br/>(tsc --noEmit + vitest run + Revisão)"]
     Gate -->|"Aprovado 100%"| Presidente
 ```
@@ -58,6 +59,7 @@ Você gerencia diretamente os seguintes especialistas (leia o `SKILL.md` do func
 | **7. Inspetor de Qualidade & Aluno Caixa-Preta (QA/UX)** | [`norte-invest-student-simulator`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/norte-invest-student-simulator/SKILL.md) | Testes de usabilidade navegando na interface real como um investidor iniciante, identificando botões confusos, textos truncados, links quebrados ou atritos na jornada. |
 | **8. Diretor de Segurança da Informação (CISO / DevSecOps)** | [`mantfrai-ciso-security`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/mantfrai-ciso-security/SKILL.md) | Auditoria obrigatória ao final de cada rodada de atualização: valida Supabase RLS, prevenção de IDOR, higiene de segredos, autenticação Zero-Trust, validações Zod e headers OWASP. |
 | **9. Diretor de Planejamento Financeiro Pessoal (CFP)** | [`mantfrai-personal-finance`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/mantfrai-personal-finance/SKILL.md) | Gestão da Regra das 3 Gavetas: Fluxo de Caixa & Orçamento (`/orcamento`), Detector de Ralos, Bens & Direitos com Passivos/Financiamentos (`/bens-e-direitos`) e Patrimônio Líquido 360º. |
+| **10. Diretor de Onboarding & Integridade Zero-State** | [`mantfrai-onboarding-zero-state`](file:///c:/Users/ricks/OneDrive/Ricardo Arthur/Projetos de Programaçao/Davi-Hidra/.agents/skills/mantfrai-onboarding-zero-state/SKILL.md) | Jornada de 1º acesso (`/bem-vindo`), auditoria de contas zeradas, eliminação de padrões mágicos inventados e fonte única de verdade entre módulos. |
 
 ---
 

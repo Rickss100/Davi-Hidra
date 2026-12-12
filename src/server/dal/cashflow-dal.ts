@@ -392,3 +392,48 @@ export async function materializeRecurringForMonth(
 
   return pending.length;
 }
+
+
+/**
+ * Fonte Única de Verdade do Custo de Vida Mensal (Média Real 3M das Despesas Essenciais).
+ * Retorna `null` quando o titular ainda não possui despesas essenciais registradas (nunca inventa R$ 3.000).
+ */
+export async function getMonthlyLivingCostBrl(
+  userId: number,
+  referenceMonth?: string
+): Promise<number | null> {
+  const db = await getDb();
+  const targetMonth =
+    referenceMonth && /^\d{4}-\d{2}$/.test(referenceMonth)
+      ? referenceMonth
+      : getCurrentYearMonth();
+  const recentMonths = getRecentMonthsWindow(targetMonth, 3);
+
+  const rows = await db
+    .select({
+      referenceMonth: cashflowEntries.referenceMonth,
+      amount: cashflowEntries.amount
+    })
+    .from(cashflowEntries)
+    .where(
+      and(
+        eq(cashflowEntries.userId, userId),
+        eq(cashflowEntries.type, 'expense'),
+        eq(cashflowEntries.nature, 'essential'),
+        inArray(cashflowEntries.referenceMonth, recentMonths)
+      )
+    );
+
+  if (rows.length === 0) return null;
+
+  const essentialByMonth = new Map<string, ReturnType<typeof d>>();
+  for (const row of rows) {
+    const prev = essentialByMonth.get(row.referenceMonth) ?? d(0);
+    essentialByMonth.set(row.referenceMonth, prev.plus(d(row.amount)));
+  }
+
+  const avg = calculateRealLivingCostAverage(
+    Array.from(essentialByMonth.values()).map((v) => v.toNumber())
+  );
+  return avg > 0 ? avg : null;
+}

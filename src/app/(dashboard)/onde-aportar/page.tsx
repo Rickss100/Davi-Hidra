@@ -37,7 +37,7 @@ export default function OndeAportarPage() {
   const { data: cashflowData } = useCashflowData();
 
   const [showMethodModal, setShowMethodModal] = useState(false);
-  const [amountInput, setAmountInput] = useState('1000');
+  const [amountInput, setAmountInput] = useState('');
   const [numAssets, setNumAssets] = useState('3');
   const [reserveStrategy, setReserveStrategy] = useState<ReserveAporteStrategy>('hybrid_70_30');
   const [strategyInitialized, setStrategyInitialized] = useState(false);
@@ -125,21 +125,20 @@ export default function OndeAportarPage() {
       setReserveStrategy(initialStrategy);
       setStrategyInitialized(true);
 
-      let initialAmount = 1000;
+      // Só roda simulação automática se o usuário veio clicando em "Aportar Sobra" do Orçamento
       if (typeof window !== 'undefined') {
         const sp = new URLSearchParams(window.location.search);
         const fromBudget = Number(sp.get('budgetAmount') || 0);
         if (Number.isFinite(fromBudget) && fromBudget > 0) {
-          initialAmount = roundCurrency(fromBudget);
+          const initialAmount = roundCurrency(fromBudget);
           setAmountInput(initialAmount.toFixed(2).replace('.', ','));
+          void executeSimulation({
+            amountBrl: initialAmount,
+            targetNumAssets: 3,
+            targetStrategy: initialStrategy
+          });
         }
       }
-
-      void executeSimulation({
-        amountBrl: initialAmount,
-        targetNumAssets: 3,
-        targetStrategy: initialStrategy
-      });
     }
   }, [data, strategyInitialized]);
 

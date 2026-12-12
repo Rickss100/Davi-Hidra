@@ -101,8 +101,9 @@ export default function RadarAtivosPage() {
     }
   }, []);
 
-  const { data, isLoading, refetch } = useQuery<{
+  const { data, isLoading, isError, refetch } = useQuery<{
     totalCatalog: number;
+    totalMatched?: number;
     items: ComprehensiveRadarItem[];
   }>({
     queryKey: ['radar-assets-full', typeFilter, search],
@@ -112,7 +113,10 @@ export default function RadarAtivosPage() {
         q: search,
         limit: '1500'
       });
-      const res = await fetch(`/api/radar?${params.toString()}`);
+      const res = await fetch(`/api/radar?${params.toString()}`, { credentials: 'include' });
+      if (!res.ok) {
+        throw new Error('Falha ao carregar catálogo do Radar');
+      }
       return res.json();
     }
   });
@@ -527,7 +531,7 @@ export default function RadarAtivosPage() {
         <div className="hidden shrink-0 lg:block">
           <DaviSidebarFilters
             category={typeFilter}
-            totalAssets={data?.items.length ?? 0}
+            totalAssets={data?.totalCatalog ?? 0}
             filteredCount={filteredItems.length}
             onApplyFilters={(f) => setDaviFilters(f)}
             onClearFilters={() => setDaviFilters({})}
@@ -547,7 +551,7 @@ export default function RadarAtivosPage() {
               </button>
               <DaviSidebarFilters
                 category={typeFilter}
-                totalAssets={data?.items.length ?? 0}
+                totalAssets={data?.totalCatalog ?? 0}
                 filteredCount={filteredItems.length}
                 onApplyFilters={(f) => {
                   setDaviFilters(f);
@@ -564,7 +568,19 @@ export default function RadarAtivosPage() {
 
         {/* Box da Tabela de Ativos — Ocupa 100% da Largura Livre */}
         <div className="min-w-0 flex-1 w-full">
-          {isLoading || !data ? (
+          {isError ? (
+            <Card className="space-y-3 border-rose-500/40 bg-rose-500/10 p-8 text-center">
+              <p className="text-sm font-extrabold text-white">
+                Falha ao carregar o catálogo fundamentalista do Radar
+              </p>
+              <p className="text-xs text-rose-200">
+                Verifique sua conexão e tente atualizar a listagem.
+              </p>
+              <Button type="button" variant="outline" size="sm" onClick={() => refetch()}>
+                Tentar Novamente
+              </Button>
+            </Card>
+          ) : isLoading || !data ? (
             <Skeleton className="h-96 w-full" />
           ) : (
             <Card className="p-0 overflow-hidden w-full border border-slate-800 shadow-xl">
@@ -979,7 +995,17 @@ export default function RadarAtivosPage() {
 
                 {sortedItems.length === 0 && (
                   <div className="p-8 text-center text-xs text-slate-300 sm:text-sm">
-                    Nenhum ativo passou pelos critérios atuais do filtro MFS. Relaxe algum indicador na barra lateral ou clique em <strong className="text-gold-300">Limpar</strong>.
+                    {data.totalCatalog === 0 ? (
+                      <span>
+                        Nenhum ativo cadastrado no catálogo no momento. Clique em{' '}
+                        <strong className="text-gold-300">Atualizar Cotações</strong> no topo para sincronizar a base.
+                      </span>
+                    ) : (
+                      <span>
+                        Nenhum dos <strong className="text-white">{data.totalCatalog}</strong> ativos do catálogo passou pelos critérios atuais do filtro MFS. Relaxe algum indicador na barra lateral ou clique em{' '}
+                        <strong className="text-gold-300">Limpar</strong>.
+                      </span>
+                    )}
                   </div>
                 )}
               </div>

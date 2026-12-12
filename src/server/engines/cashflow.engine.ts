@@ -51,6 +51,7 @@ export interface CategoryBreakdownRowDTO {
 }
 
 export interface LeakImpactSimulationDTO {
+  hasExpenseEntries: boolean;
   hasLeaks: boolean;
   totalLeakMonthlyBrl: number;
   redirected50PercentMonthlyBrl: number;
@@ -174,14 +175,17 @@ export function calculateMonthlyCashflowSummary(params: {
     .slice(0, 3)
     .map((c) => ({ label: c.label, amountBrl: c.amountBrl }));
 
+  const hasExpenseEntries = totalExpensesDec.greaterThan(0);
   const hasLeaks = leakDec.greaterThan(0);
   const redirectedBrl = roundCurrency(redirectedDec);
   const projected10yBrl = roundCurrency(fv10yDec);
   const passive10yBrl = roundCurrency(passive10yMonthlyDec);
 
-  const educationalMessage = hasLeaks
-    ? `Você identificou R$ ${roundCurrency(leakDec).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} em ralos financeiros neste mês. Enxugando apenas metade disso (R$ ${redirectedBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/mês) para aportar com constância, o efeito bola de neve pode acumular cerca de R$ ${projected10yBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} em 10 anos (~R$ ${passive10yBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/mês de renda passiva estimada).`
-    : 'Parabéns! Nenhum gasto classificado como ralo financeiro neste mês. Todo excedente do seu orçamento está livre para acelerar seus aportes.';
+  const educationalMessage = !hasExpenseEntries
+    ? 'Nenhum lançamento neste mês — registre suas despesas fixas ou gastos do dia a dia para ativar o Detector Antifrágil de Ralos Financeiros.'
+    : hasLeaks
+      ? `Você identificou R$ ${roundCurrency(leakDec).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} em ralos financeiros neste mês. Enxugando apenas metade disso (R$ ${redirectedBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/mês) para aportar com constância, o efeito bola de neve pode acumular cerca de R$ ${projected10yBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} em 10 anos (~R$ ${passive10yBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/mês de renda passiva estimada).`
+      : 'Parabéns! Com suas despesas do mês registradas, nenhum gasto foi classificado como ralo financeiro. Todo excedente do seu orçamento está livre para acelerar seus aportes.';
 
   return {
     referenceMonth: params.referenceMonth,
@@ -197,6 +201,7 @@ export function calculateMonthlyCashflowSummary(params: {
     savingsRatePercent: roundPercent(savingsRateDec, 1),
     categoryBreakdown,
     leakSimulation: {
+      hasExpenseEntries,
       hasLeaks,
       totalLeakMonthlyBrl: roundCurrency(leakDec),
       redirected50PercentMonthlyBrl: redirectedBrl,

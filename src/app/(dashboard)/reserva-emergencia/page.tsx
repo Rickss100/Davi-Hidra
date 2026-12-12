@@ -40,7 +40,7 @@ export default function ReservaEmergenciaPage() {
   const { data: cashflowData } = useCashflowData();
 
   const [form, setForm] = useState<EmergencyReserveConfig>({
-    monthlyExpense: 3000,
+    monthlyExpense: 0,
     monthsTarget: 6,
     manualReserveBalance: 0,
     strategyMode: 'hybrid_70_30'
@@ -235,6 +235,24 @@ export default function ReservaEmergenciaPage() {
         </div>
       )}
 
+      {cashflowData && cashflowData.averageEssentialLivingCost3mBrl === 0 && form.monthlyExpense === 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold-500/40 bg-gold-500/10 px-4 py-3.5">
+          <p className="text-xs leading-relaxed text-gold-100 sm:text-sm">
+            🧭 <strong>Informe seu Custo de Vida Real:</strong> Digite abaixo quanto custa manter sua família por mês (ou cadastre suas contas essenciais em{' '}
+            <Link href="/orcamento" className="font-bold text-white underline-offset-4 hover:underline">
+              Meu Caixa &amp; Orçamento
+            </Link>{' '}
+            para que o sistema calcule automaticamente).
+          </p>
+          <Link
+            href="/orcamento"
+            className="inline-flex h-8 items-center rounded-lg border border-gold-400/50 bg-gold-500/20 px-3 text-xs font-extrabold text-gold-200 hover:bg-gold-500/30"
+          >
+            Ir ao Orçamento ➔
+          </Link>
+        </div>
+      )}
+
       {cashflowData &&
         cashflowData.averageEssentialLivingCost3mBrl > 0 &&
         Math.abs(cashflowData.averageEssentialLivingCost3mBrl - form.monthlyExpense) >= 1 && (
@@ -275,7 +293,10 @@ export default function ReservaEmergenciaPage() {
 
       {/* 2. Trilha Passo a Passo para o Investidor Iniciante */}
       <ReserveRoadmapCard
-        hasGoalConfigured={snapshot.objectives.hasCustomObjectives || form.monthlyExpense > 0}
+        hasGoalConfigured={
+          snapshot.objectives.hasCustomObjectives &&
+          snapshot.objectives.emergencyConfig.monthlyExpense > 0
+        }
         hasAnyBalance={totalCurrentDec.greaterThan(0)}
         isFullyShielded={liveStatus === 'blindada'}
         onOpenNewAporte={() => setModalMode('aporte')}
@@ -289,10 +310,14 @@ export default function ReservaEmergenciaPage() {
             <DollarSign className="h-5 w-5 text-emerald-400" />
           </div>
           <p className="money-value text-2xl font-extrabold text-white sm:text-3xl">
-            {formatBRL(roundCurrency(targetDec))}
+            {form.monthlyExpense > 0
+              ? formatBRL(roundCurrency(targetDec))
+              : 'Informe seu custo'}
           </p>
           <p className="text-xs text-slate-200 sm:text-sm">
-            {form.monthsTarget} meses de custo essencial ({formatBRL(form.monthlyExpense)}/mês)
+            {form.monthlyExpense > 0
+              ? `${form.monthsTarget} meses de custo essencial (${formatBRL(form.monthlyExpense)}/mês)`
+              : 'Preencha seu custo de vida abaixo para calcular a meta'}
           </p>
         </Card>
 
@@ -333,7 +358,7 @@ export default function ReservaEmergenciaPage() {
           </div>
           <p className="money-value text-2xl font-extrabold text-gold-300 sm:text-3xl">
             {selicRate.toFixed(2)}%{' '}
-            <span className="text-sm font-bold text-slate-200">a.a. (Selic/CDI)</span>
+            <span className="text-sm font-bold text-slate-200">Selic a.a.</span>
           </p>
           <p className="text-xs text-slate-200 sm:text-sm">
             Rendimento atual: ~{formatBRL(monthlyYieldCurrent)}/mês

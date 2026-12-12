@@ -13,6 +13,7 @@ import {
 } from '@/db/schema';
 import { calculateCustodyPosition, convertToBRL, d, roundCurrency, roundPercent } from '@/lib/money';
 import { resolveAssetDisplayName, resolveAssetSector } from '@/lib/asset-names';
+import { getMonthlyLivingCostBrl } from '@/server/dal/cashflow-dal';
 import {
   calculateAssetDistancesByCategory,
   calculateCategoryDistances,
@@ -92,7 +93,7 @@ export interface PortfolioSnapshotDTO {
 }
 
 const DEFAULT_EMERGENCY_CONFIG: EmergencyReserveConfig = {
-  monthlyExpense: 3000,
+  monthlyExpense: 0,
   monthsTarget: 6,
   manualReserveBalance: 0,
   strategyMode: 'hybrid_70_30'
@@ -134,7 +135,7 @@ function formatMonthLabel(ym: string): string {
 export async function buildPortfolioSnapshot(userId: number): Promise<PortfolioSnapshotDTO> {
   const db = await getDb();
 
-  const [userTxRows, allAssets, allFunds, allPrices, econRows, objRows] = await Promise.all([
+  const [userTxRows, allAssets, allFunds, allPrices, econRows, objRows, budgetLivingCost] = await Promise.all([
     db
       .select()
       .from(transactions)
@@ -144,7 +145,8 @@ export async function buildPortfolioSnapshot(userId: number): Promise<PortfolioS
     db.select().from(fundamentals),
     db.select().from(cachedPrices),
     db.select().from(economicIndicators),
-    db.select().from(userObjectives).where(eq(userObjectives.userId, userId)).limit(1)
+    db.select().from(userObjectives).where(eq(userObjectives.userId, userId)).limit(1),
+    getMonthlyLivingCostBrl(userId).catch(() => null)
   ]);
 
   // Indicadores Macro
@@ -326,7 +328,17 @@ export async function buildPortfolioSnapshot(userId: number): Promise<PortfolioS
   const savedObj = objRows[0];
   const macroAllocation = savedObj?.macroAllocation ?? MACRO_MODEL_BRASIL;
   const assetTargets = savedObj?.assetTargets ?? EMPTY_ASSET_TARGETS;
-  const emergencyConfig = savedObj?.emergencyConfig ?? DEFAULT_EMERGENCY_CONFIG;
+  const rawEmergency = savedObj?.emergencyConfig ?? DEFAULT_EMERGENCY_CONFIG;
+  const resolvedMonthlyExpense =
+    rawEmergency.monthlyExpense > 0
+      ? rawEmergency.monthlyExpense
+      : budgetLivingCost !== null && budgetLivingCost > 0
+        ? budgetLivingCost
+        : 0;
+  const emergencyConfig: EmergencyReserveConfig = {
+    ...rawEmergency,
+    monthlyExpense: resolvedMonthlyExpense
+  };
 
   const totalProfitDec = totalEquityDec.minus(totalInvestedDec);
   const totalProfitPct = totalInvestedDec.greaterThan(0)

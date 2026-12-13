@@ -525,10 +525,14 @@ export default function OndeAportarPage() {
             suggestions.length < requestedCount && (
               <div className="rounded-xl border border-amber-400/50 bg-[#191407] p-4 text-sm leading-relaxed text-slate-100">
                 <strong className="text-amber-300">
-                  ℹ️ {suggestions.length} de {requestedCount} indicações exibidas:
+                  ℹ️{' '}
+                  {suggestions.length === 1
+                    ? `1 indicação exibida (de ${requestedCount} solicitadas):`
+                    : `${suggestions.length} de ${requestedCount} indicações exibidas:`}
                 </strong>{' '}
-                Apenas {suggestions.length} ativo(s) da sua meta estão atualmente abaixo do
-                percentual objetivo ou comportam cota com o valor informado.
+                {suggestions.length === 1
+                  ? 'Apenas 1 ativo da sua meta está atualmente abaixo do percentual objetivo ou comporta cota com o valor informado.'
+                  : `Apenas ${suggestions.length} ativos da sua meta estão atualmente abaixo do percentual objetivo ou comportam cota com o valor informado.`}
               </div>
             )}
 

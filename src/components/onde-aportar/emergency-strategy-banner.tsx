@@ -58,7 +58,9 @@ export function EmergencyStrategyBanner({
             <h3 className="text-base font-extrabold text-white sm:text-lg">
               {isShielded
                 ? '🛡️ Reserva de Emergência Blindada (100%)'
-                : `⚠️ Reserva de Emergência em Construção (${formatPercent(reserve.reserveCompletionPercent)})`}
+                : reserve.targetReserveAmount <= 0
+                  ? '⚠️ Reserva de Emergência (Custo de vida não informado)'
+                  : `⚠️ Reserva de Emergência em Construção (${formatPercent(reserve.reserveCompletionPercent)})`}
             </h3>
             <Link
               href="/reserva-emergencia"
@@ -78,6 +80,12 @@ export function EmergencyStrategyBanner({
                 </strong>{' '}
                 ({reserve.reserveMonthsCovered.toFixed(1)} meses cobertos). Novos aportes estão
                 100% liberados para a carteira.
+              </>
+            ) : reserve.targetReserveAmount <= 0 ? (
+              <>
+                Informe seu custo de vida em{' '}
+                <strong className="text-white">Reserva de Emergência</strong> para definirmos sua
+                meta de proteção e ativar a divisão automática dos aportes.
               </>
             ) : (
               <>

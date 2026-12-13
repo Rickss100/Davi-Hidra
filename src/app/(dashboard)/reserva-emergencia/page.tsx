@@ -379,8 +379,10 @@ export default function ReservaEmergenciaPage() {
               Progresso da Blindagem Financeira
             </h2>
           </div>
-          <Badge tone={statusMeta.tone} className="px-3.5 py-1 text-xs font-extrabold sm:text-sm">
-            {statusMeta.label} ({formatPercent(completionPct, 1)})
+          <Badge tone={form.monthlyExpense <= 0 ? 'gold' : statusMeta.tone} className="px-3.5 py-1 text-xs font-extrabold sm:text-sm">
+            {form.monthlyExpense <= 0
+              ? 'Aguardando custo de vida'
+              : `${statusMeta.label} (${formatPercent(completionPct, 1)})`}
           </Badge>
         </div>
 
@@ -476,7 +478,13 @@ export default function ReservaEmergenciaPage() {
               : 'border-amber-400/55 bg-[#191407] text-slate-100'
           )}
         >
-          {liveStatus === 'blindada' ? (
+          {form.monthlyExpense <= 0 ? (
+            <>
+              🧭 <strong className="text-amber-300">Orientação Antifrágil MANTFRAI:</strong> Informe
+              seu custo de vida mensal essencial abaixo para definirmos sua meta de reserva e a
+              divisão automática dos seus aportes.
+            </>
+          ) : liveStatus === 'blindada' ? (
             <>
               ✅ <strong className="text-emerald-300">Excelente trabalho!</strong> Sua reserva de
               emergência está 100% constituída. Seu patrimônio está blindado contra imprevistos e a

@@ -345,9 +345,13 @@ export default function ReservaEmergenciaPage() {
             <span className="text-base font-bold text-sky-200">meses</span>
           </p>
           <p className="text-xs text-slate-200 sm:text-sm">
-            {missingDec.greaterThan(0)
-              ? `Faltam ${formatBRL(roundCurrency(missingDec))} (${missingMonths.toFixed(1)} meses)`
-              : '100% Protegido contra imprevistos!'}
+
+
+            {form.monthlyExpense <= 0
+              ? 'Informe seu custo de vida para calcular sua proteção'
+              : missingDec.greaterThan(0)
+                ? `Faltam ${formatBRL(roundCurrency(missingDec))} (${missingMonths.toFixed(1)} meses)`
+                : '100% Protegido contra imprevistos!'}
           </p>
         </Card>
 
@@ -662,12 +666,23 @@ export default function ReservaEmergenciaPage() {
             <div className="divide-y divide-slate-800 rounded-xl border border-slate-700/80 bg-obsidian-950 p-4 text-sm">
               <div className="flex items-center justify-between gap-3 py-2.5">
                 <span className="text-slate-200">Tempo estimado para blindar a reserva:</span>
-                <strong className="money-value text-base font-extrabold text-emerald-400">
-                  {missingDec.lessThanOrEqualTo(0)
-                    ? 'Concluída! 🎉'
-                    : monthlySimulationBrl > 0
-                      ? `${monthsToFinish} ${monthsToFinish === 1 ? 'mês' : 'meses'}`
-                      : 'Informe um aporte'}
+
+
+                <strong
+                  className={`money-value text-base font-extrabold ${
+                    form.monthlyExpense <= 0 ? 'text-gold-300' : 'text-emerald-400'
+                  }`}
+                >
+                  {form.monthlyExpense <= 0
+                    ? 'Informe seu custo de vida'
+                    : missingDec.lessThanOrEqualTo(0)
+                      ? 'Concluída! 🎉'
+                      : monthlySimulationBrl > 0
+                        ? `${monthsToFinish} ${monthsToFinish === 1 ? 'mês' : 'meses'}`
+                        : 'Informe um aporte'}
+
+
+
                 </strong>
               </div>
 

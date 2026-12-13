@@ -12,6 +12,7 @@ import {
   Building2
 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/primitives';
+import { TOTAL_LESSONS } from '@/data/academy/curriculum';
 import { TutorialHeader } from '@/components/tutorial/TutorialHeader';
 import { AcademyTab } from '@/components/tutorial/AcademyTab';
 import { TutorialMethodTab } from '@/components/tutorial/TutorialMethodTab';
@@ -64,7 +65,7 @@ function TutorialContent() {
           }`}
         >
           <GraduationCap className="h-4 w-4 text-emerald-400" />
-          <span>🎓 Academia MANTFRAI (30 Aulas)</span>
+          <span>🎓 Academia MANTFRAI ({TOTAL_LESSONS} Aulas)</span>
         </button>
 
         <button

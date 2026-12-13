@@ -561,6 +561,19 @@ export default function OndeAportarPage() {
           {/* Tabela Institucional de Ordens Sugeridas com Tipografia Ampla */}
           {suggestions.length > 0 && (
             <div className="space-y-4">
+              {snapshot.emergencyReserve.targetReserveAmount <= 0 && reserveStrategy !== 'free' && (
+                <div className="rounded-xl border border-amber-400/50 bg-[#191407] px-4 py-3 text-xs leading-relaxed text-amber-100 sm:text-sm">
+                  <strong className="text-amber-300">ℹ️ Meta da Reserva ainda não definida:</strong>{' '}
+                  como seu custo de vida ainda não foi informado, o valor inteiro foi direcionado para Renda Fixa/Reserva.{' '}
+                  <Link
+                    href="/reserva-emergencia"
+                    className="font-extrabold text-gold-300 underline-offset-4 hover:underline"
+                  >
+                    Defina seu custo de vida na Reserva de Emergência
+                  </Link>{' '}
+                  para ativar a divisão 70/30.
+                </div>
+              )}
               {(() => {
                 const plannedBrl = parseNumericAmount(amountInput);
                 const residualBrl = roundCurrency(

@@ -3,6 +3,7 @@
 import React from 'react';
 import { X, Check, Sparkles, MessageCircle, ShieldCheck, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/primitives';
+import { TOTAL_LESSONS } from '@/data/academy/curriculum';
 
 interface PlansModalProps {
   onClose: () => void;
@@ -36,7 +37,7 @@ const PLANS: PlanOption[] = [
       'Acesso completo ao Motor RDM (Rebalanceamento por Distância da Meta)',
       'Radar de Ativos com Filtro MFS',
       'Mapa Anual de Proventos',
-      'Academia com 30 Aulas e Simulador'
+      `Academia com ${TOTAL_LESSONS} Aulas e Simulador`
     ]
   },
   {
@@ -71,7 +72,7 @@ const PLANS: PlanOption[] = [
       'Acesso completo ao Motor RDM',
       'Radar de Ativos Fundamentalista MFS',
       'Mapa Anual de Proventos',
-      'Academia com 30 Aulas e Simulador'
+      `Academia com ${TOTAL_LESSONS} Aulas e Simulador`
     ]
   }
 ];

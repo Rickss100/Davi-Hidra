@@ -23,8 +23,6 @@ export function OnboardingChecklistCard({ snapshot }: { snapshot: PortfolioSnaps
 
   if (step1Done && step2Done && step3Done) return null;
 
-  const completedCount = [step1Done, step2Done, step3Done].filter(Boolean).length;
-
   const steps = [
     {
       done: step1Done,
@@ -52,6 +50,8 @@ export function OnboardingChecklistCard({ snapshot }: { snapshot: PortfolioSnaps
     }
   ];
 
+  const completedCount = steps.filter((s) => s.done).length;
+
   return (
     <Card className="space-y-4 border-gold-500/40 bg-gradient-to-r from-obsidian-900 to-[#141107] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -59,7 +59,7 @@ export function OnboardingChecklistCard({ snapshot }: { snapshot: PortfolioSnaps
           <Sparkles className="h-5 w-5 text-gold-400" />
           <div>
             <h2 className="text-base font-extrabold text-white">
-              Primeiros Passos na MANTFRAI ({completedCount}/3 etapas base concluídas)
+              Primeiros Passos na MANTFRAI ({completedCount}/{steps.length} etapas concluídas)
             </h2>
             <p className="text-xs text-slate-300">
               Complete sua configuração inicial para destravar diagnósticos 100% calibrados à sua realidade.

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Card, Badge, Button } from '@/components/ui/primitives';
 import { BrandLogo } from '@/components/ui/brand-logo';
+import { TOTAL_LESSONS } from '@/data/academy/curriculum';
 
 export const metadata = {
   title: 'Termos de Uso, Adesão & Aviso Regulatório CVM | MANTFRAI',
@@ -63,7 +64,7 @@ export default function TermosPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span><strong>Não Substitui Especialista Certificado:</strong> O uso do sistema e as 30 aulas pedagógicas não substituem o aconselhamento de um profissional habilitado (CFP, CNPI, CEA, AAI).</span>
+                  <span><strong>Não Substitui Especialista Certificado:</strong> O uso do sistema e as {TOTAL_LESSONS} aulas pedagógicas não substituem o aconselhamento de um profissional habilitado (CFP, CNPI, CEA, AAI).</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />

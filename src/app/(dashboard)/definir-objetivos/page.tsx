@@ -253,6 +253,13 @@ export default function DefinirObjetivosPage() {
         </div>
       )}
 
+      {!data.snapshot.objectives.hasCustomObjectives && (
+        <div className="rounded-xl border border-gold-500/45 bg-gold-500/10 px-4 py-3.5 text-xs leading-relaxed text-gold-100 sm:text-sm">
+          🧭 <strong>Sugestão inicial do MANTFRAI (Modelo 100% Brasil):</strong> os percentuais exibidos abaixo (51% Ações / 34% FIIs / 15% Renda Fixa) são apenas um ponto de partida. Ajuste a régua ou escolha um perfil e clique em{' '}
+          <strong className="text-white">Salvar Minha Régua</strong> para definir a sua meta própria.
+        </div>
+      )}
+
       {/* PASSO 1: DIVISÃO MACRO ESTRATÉGICA (APENAS PORCENTAGENS ENTRE CLASSES) */}
       <Card className="space-y-5 border-gold-500/30 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">

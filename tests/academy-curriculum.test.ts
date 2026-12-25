@@ -1,10 +1,20 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   ACADEMY_CURRICULUM,
   TOTAL_LESSONS,
   getLessonById,
   getModuleById,
 } from '../src/data/academy/curriculum';
+
+const ALLOWED_EDITORIAL_STATUSES = [
+  'pendente_revisao',
+  'correcoes_pendentes',
+  'aprovada_para_video',
+  'video_produzido',
+  'video_publicado',
+] as const;
 
 describe('Academia MANTFRAI — Currículo & Aulas do Método Antifrágil de Investimento', () => {
   it('deve conter exatamente 9 módulos estruturados', () => {
@@ -64,5 +74,45 @@ describe('Academia MANTFRAI — Currículo & Aulas do Método Antifrágil de Inv
     expect(mod9).toBeDefined();
     expect(mod9?.titulo).toContain('Valuation & Preço Teto');
     expect(mod9?.aulas).toHaveLength(5);
+  });
+
+  it('deve validar docs/muse-bridge/video-registry.json com 35 aulas, enum fechado de status e schema v1.1', () => {
+    const registryPath = path.resolve(process.cwd(), 'docs/muse-bridge/video-registry.json');
+    const raw = fs.readFileSync(registryPath, 'utf-8');
+    const parsed = JSON.parse(raw) as {
+      schemaVersion: string;
+      totalLessons: number;
+      allowedStatuses: string[];
+      lessons: Array<{
+        lessonId: string;
+        numeroAula: string;
+        titulo: string;
+        editorialStatus: string;
+        videoUrl: string | null;
+        instagramReelUrl: string | null;
+        publishedAt: string | null;
+        scriptVersion: string | null;
+        notes: string;
+      }>;
+    };
+
+    expect(parsed.totalLessons).toBe(TOTAL_LESSONS);
+    expect(parsed.lessons).toHaveLength(TOTAL_LESSONS);
+    expect(parsed.allowedStatuses).toEqual([...ALLOWED_EDITORIAL_STATUSES]);
+
+    const curriculumIds = new Set(
+      ACADEMY_CURRICULUM.flatMap((m) => m.aulas.map((a) => a.id))
+    );
+
+    parsed.lessons.forEach((entry) => {
+      expect(curriculumIds.has(entry.lessonId)).toBe(true);
+      expect(ALLOWED_EDITORIAL_STATUSES).toContain(entry.editorialStatus);
+      expect('publishedAt' in entry).toBe(true);
+      expect('scriptVersion' in entry).toBe(true);
+      if (entry.editorialStatus === 'video_publicado') {
+        expect(entry.instagramReelUrl || entry.videoUrl).toBeTruthy();
+        expect(entry.publishedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
+    });
   });
 });

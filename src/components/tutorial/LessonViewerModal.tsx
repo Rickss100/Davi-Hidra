@@ -11,10 +11,10 @@ import {
   Copy,
   Check,
   Clock,
-  Sparkles,
   BookOpen
 } from 'lucide-react';
 import type { AcademyLesson } from '@/data/academy/curriculum';
+import { LessonMarkdownContent } from './LessonMarkdownContent';
 
 interface LessonViewerModalProps {
   lesson: AcademyLesson | null;
@@ -57,184 +57,6 @@ export function LessonViewerModal({
     setTimeout(() => setCopiedPrompt(false), 3000);
   };
 
-  // Renderizador simplificado de Markdown nativo
-  const renderContent = (content: string) => {
-    const lines = content.split('\n');
-    const elements: React.ReactNode[] = [];
-    let inCodeBlock = false;
-    let codeLines: string[] = [];
-    let inTable = false;
-    let tableRows: string[][] = [];
-
-    const flushTable = (key: string) => {
-      if (tableRows.length > 0) {
-        const header = tableRows[0] || [];
-        const body = tableRows.slice(1).filter((r) => !r.every((c) => c.includes('---')));
-        elements.push(
-          <div key={key} className="my-6 overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60 p-1">
-            <table className="w-full text-left text-xs text-slate-300">
-              {header.length > 0 && (
-                <thead className="border-b border-slate-800 bg-slate-950/60 text-emerald-400 font-bold">
-                  <tr>
-                    {header.map((col, idx) => (
-                      <th key={idx} className="p-3">
-                        {col.trim()}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-              )}
-              <tbody className="divide-y divide-slate-800/60">
-                {body.map((row, rIdx) => (
-                  <tr key={rIdx} className="hover:bg-slate-800/30 transition-colors">
-                    {row.map((cell, cIdx) => (
-                      <td key={cIdx} className="p-3">
-                        {cell.trim()}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        );
-        tableRows = [];
-      }
-      inTable = false;
-    };
-
-    lines.forEach((line, idx) => {
-      const trimmed = line.trim();
-
-      // Bloco de código
-      if (trimmed.startsWith('```')) {
-        if (inCodeBlock) {
-          elements.push(
-            <div
-              key={`code-${idx}`}
-              className="my-5 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 font-mono text-xs text-emerald-300"
-            >
-              <pre>{codeLines.join('\n')}</pre>
-            </div>
-          );
-          codeLines = [];
-          inCodeBlock = false;
-        } else {
-          flushTable(`table-before-code-${idx}`);
-          inCodeBlock = true;
-        }
-        return;
-      }
-
-      if (inCodeBlock) {
-        codeLines.push(line);
-        return;
-      }
-
-      // Tabela Markdown
-      if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
-        inTable = true;
-        const cols = trimmed
-          .slice(1, -1)
-          .split('|')
-          .map((c) => c.trim());
-        tableRows.push(cols);
-        return;
-      } else if (inTable) {
-        flushTable(`table-${idx}`);
-      }
-
-      // Separador horizontal
-      if (trimmed === '---') {
-        elements.push(<hr key={`hr-${idx}`} className="my-6 border-slate-800/80" />);
-        return;
-      }
-
-      // Títulos
-      if (trimmed.startsWith('# ')) {
-        elements.push(
-          <h1 key={`h1-${idx}`} className="mt-2 mb-4 text-xl sm:text-2xl font-black text-white tracking-tight">
-            {trimmed.replace('# ', '')}
-          </h1>
-        );
-        return;
-      }
-      if (trimmed.startsWith('## ')) {
-        elements.push(
-          <h2 key={`h2-${idx}`} className="mt-8 mb-3 text-lg font-bold text-emerald-400 flex items-center gap-2">
-            {trimmed.replace('## ', '')}
-          </h2>
-        );
-        return;
-      }
-      if (trimmed.startsWith('### ')) {
-        elements.push(
-          <h3 key={`h3-${idx}`} className="mt-5 mb-2 text-sm font-semibold text-teal-300">
-            {trimmed.replace('### ', '')}
-          </h3>
-        );
-        return;
-      }
-
-      // Citação ou Alerta (Blockquote)
-      if (trimmed.startsWith('>')) {
-        const quoteText = trimmed.replace(/^>\s*/, '');
-        const isHighlight =
-          quoteText.includes('💡') ||
-          quoteText.includes('💎') ||
-          quoteText.includes('🛡️') ||
-          quoteText.includes('👑');
-        const isAlert = quoteText.includes('🚫') || quoteText.includes('⚠️') || quoteText.includes('🚨');
-
-        elements.push(
-          <div
-            key={`quote-${idx}`}
-            className={`my-4 rounded-xl border p-4 text-xs sm:text-sm leading-relaxed ${
-              isHighlight
-                ? 'border-emerald-500/40 bg-emerald-950/20 text-emerald-200'
-                : isAlert
-                ? 'border-rose-500/40 bg-rose-950/20 text-rose-200'
-                : 'border-slate-800 bg-slate-900/60 text-slate-300'
-            }`}
-          >
-            {quoteText}
-          </div>
-        );
-        return;
-      }
-
-      // Listas
-      if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-        elements.push(
-          <li key={`li-${idx}`} className="ml-5 my-1 text-xs sm:text-sm text-slate-300 list-disc leading-relaxed">
-            {trimmed.replace(/^[-*]\s*/, '')}
-          </li>
-        );
-        return;
-      }
-      if (/^\d+\.\s/.test(trimmed)) {
-        elements.push(
-          <li key={`oli-${idx}`} className="ml-5 my-1 text-xs sm:text-sm text-slate-300 list-decimal leading-relaxed">
-            {trimmed.replace(/^\d+\.\s*/, '')}
-          </li>
-        );
-        return;
-      }
-
-      // Parágrafo comum
-      if (trimmed.length > 0) {
-        elements.push(
-          <p key={`p-${idx}`} className="my-3 text-xs sm:text-sm leading-relaxed text-slate-300">
-            {trimmed}
-          </p>
-        );
-      }
-    });
-
-    flushTable('table-end');
-    return elements;
-  };
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative flex flex-col w-full max-w-4xl max-h-[92vh] rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl overflow-hidden">
@@ -270,7 +92,7 @@ export function LessonViewerModal({
 
         {/* Corpo da Aula com Scroll Suave */}
         <div className="flex-1 overflow-y-auto px-5 sm:px-8 py-6 space-y-2 text-slate-200">
-          {renderContent(lesson.content)}
+          <LessonMarkdownContent content={lesson.content} />
 
           {/* Card Especial de Áudio / NotebookLM */}
           {lesson.promptNotebookLM && (

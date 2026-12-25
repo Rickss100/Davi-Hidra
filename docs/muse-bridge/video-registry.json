@@ -1,89 +1,114 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "instagramHandle": "@mantfrainvest",
   "updatedAt": "2026-12-25",
   "totalLessons": 35,
+  "allowedStatuses": [
+    "pendente_revisao",
+    "correcoes_pendentes",
+    "aprovada_para_video",
+    "video_produzido",
+    "video_publicado"
+  ],
   "lessons": [
     {
       "lessonId": "mod-1-aula-1",
       "numeroAula": "1.1",
       "titulo": "O que é Investimento Real: O Tripé Patrimonial & A Geração de Renda",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhHZq7EPDKF/",
+      "publishedAt": "2026-12-19",
+      "scriptVersion": "23a4331",
+      "notes": "Reel publicado em 2026-12-19. Renderização Markdown e Mermaid corrigida no app em 2026-12-25."
     },
     {
       "lessonId": "mod-1-aula-2",
       "numeroAula": "1.2",
       "titulo": "A Base Inegociável: O Estudo de 20 Anos que Revela o Poder dos Proventos",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhHgHVHvvAW/",
+      "publishedAt": "2026-12-19",
+      "scriptVersion": "23a4331",
+      "notes": "Reel publicado em 2026-12-19."
     },
     {
       "lessonId": "mod-1-aula-3",
       "numeroAula": "1.3",
       "titulo": "A Construção da Riqueza: Constância vs Timing (DCA, Estudos Científicos e a Metáfora do Pomar)",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhIbH3TzuJg/",
+      "publishedAt": "2026-12-19",
+      "scriptVersion": "23a4331",
+      "notes": "Reel publicado em 2026-12-19."
     },
     {
       "lessonId": "mod-2-aula-1",
       "numeroAula": "2.1",
       "titulo": "Autonomia Real vs A Armadilha dos Intermediários: O Custo Invisível dos Fundos",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhNQWCIM11C/",
+      "publishedAt": "2026-12-21",
+      "scriptVersion": "23a4331",
+      "notes": "Reel publicado em 2026-12-21. Texto do app sincronizado em 2026-12-25 (Terry Smith 1965–2009, 2/20, come-cotas)."
     },
     {
       "lessonId": "mod-2-aula-2",
       "numeroAula": "2.2",
       "titulo": "O Segredo dos Melhores Ativos & O Efeito Lindy: Por que o Tempo é o Melhor Filtro",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhO93eZv5Ti/",
+      "publishedAt": "2026-12-21",
+      "scriptVersion": "23a4331",
+      "notes": "Reel publicado em 2026-12-21. Texto do app sincronizado em 2026-12-25 (hiperinflação 1990, FIIs, blindagem CVM)."
     },
     {
       "lessonId": "mod-2-aula-3",
       "numeroAula": "2.3",
       "titulo": "O Maior Desafio do Investidor: O Domínio da Volatilidade & A Psicologia das Crises",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhRMJvBPPP5/",
+      "publishedAt": "2026-12-22",
+      "scriptVersion": "23a4331",
+      "notes": "Reel publicado em 2026-12-22. Texto do app sincronizado em 2026-12-25 (tempo reduz risco sem apagar; carteiras amplas)."
     },
     {
       "lessonId": "mod-2-aula-4",
       "numeroAula": "2.4",
       "titulo": "A Única Proteção Real: A Carteira Antifrágil & A Diversificação Antifrágil",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhT_5cnOV7q/",
+      "publishedAt": "2026-12-23",
+      "scriptVersion": "23a4331",
+      "notes": "Reel publicado em 2026-12-23. Texto do app sincronizado em 2026-12-25 (realismo em crise global + modelos reais do app)."
     },
     {
       "lessonId": "mod-3-aula-1",
       "numeroAula": "3.1",
       "titulo": "A Fundação Inegociável: Reserva de Emergência e os Tipos de Renda Fixa",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhV-qiNzkiN/",
+      "publishedAt": "2026-12-24",
+      "scriptVersion": "23a4331",
+      "notes": "Reel publicado em 2026-12-24. Texto do app sincronizado em 2026-12-25 (perfis 3-4/6/12m, modos 100%/70-30/50-50, FGC, liquidez, IOF/IR)."
     },
     {
       "lessonId": "mod-3-aula-2",
       "numeroAula": "3.2",
       "titulo": "Estrutura Operacional: Escolha de Corretoras, Custódia B3 & Segurança Institucional",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhYI32zhkAK/",
+      "publishedAt": "2026-12-25",
+      "scriptVersion": "23a4331",
+      "notes": "Reel publicado em 2026-12-25. Texto do app sincronizado em 2026-12-25 (custódia vs saldo parado, MRP B3/BSM, taxa B3 0,20%, sem marcas, ordens)."
     },
     {
       "lessonId": "mod-3-aula-3",
@@ -92,7 +117,9 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
-      "notes": ""
+      "publishedAt": null,
+      "scriptVersion": null,
+      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
     },
     {
       "lessonId": "mod-4-aula-1",
@@ -101,6 +128,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -110,6 +139,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -119,6 +150,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -128,6 +161,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -137,6 +172,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -146,6 +183,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -155,6 +194,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -164,6 +205,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -173,6 +216,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -182,6 +227,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -191,6 +238,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -200,6 +249,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -209,6 +260,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -218,6 +271,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -227,6 +282,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -236,6 +293,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -245,6 +304,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -254,6 +315,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -263,6 +326,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -272,6 +337,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -281,6 +348,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -290,6 +359,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -299,6 +370,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -308,6 +381,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     },
     {
@@ -317,6 +392,8 @@
       "editorialStatus": "pendente_revisao",
       "videoUrl": null,
       "instagramReelUrl": null,
+      "publishedAt": null,
+      "scriptVersion": null,
       "notes": ""
     }
   ]

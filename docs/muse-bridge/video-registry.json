@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "1.0",
+  "instagramHandle": "@mantfrainvest",
+  "updatedAt": "2026-12-25",
+  "totalLessons": 35,
+  "lessons": [
+    {
+      "lessonId": "mod-1-aula-1",
+      "numeroAula": "1.1",
+      "titulo": "O que é Investimento Real: O Tripé Patrimonial & A Geração de Renda",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-1-aula-2",
+      "numeroAula": "1.2",
+      "titulo": "A Base Inegociável: O Estudo de 20 Anos que Revela o Poder dos Proventos",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-1-aula-3",
+      "numeroAula": "1.3",
+      "titulo": "A Construção da Riqueza: Constância vs Timing (DCA, Estudos Científicos e a Metáfora do Pomar)",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-2-aula-1",
+      "numeroAula": "2.1",
+      "titulo": "Autonomia Real vs A Armadilha dos Intermediários: O Custo Invisível dos Fundos",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-2-aula-2",
+      "numeroAula": "2.2",
+      "titulo": "O Segredo dos Melhores Ativos & O Efeito Lindy: Por que o Tempo é o Melhor Filtro",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-2-aula-3",
+      "numeroAula": "2.3",
+      "titulo": "O Maior Desafio do Investidor: O Domínio da Volatilidade & A Psicologia das Crises",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-2-aula-4",
+      "numeroAula": "2.4",
+      "titulo": "A Única Proteção Real: A Carteira Antifrágil & A Diversificação Antifrágil",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-3-aula-1",
+      "numeroAula": "3.1",
+      "titulo": "A Fundação Inegociável: Reserva de Emergência e os Tipos de Renda Fixa",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-3-aula-2",
+      "numeroAula": "3.2",
+      "titulo": "Estrutura Operacional: Escolha de Corretoras, Custódia B3 & Segurança Institucional",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-3-aula-3",
+      "numeroAula": "3.3",
+      "titulo": "Faxina Financeira: O que Fazer com Investimentos Ruins e Heranças do Passado",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-4-aula-1",
+      "numeroAula": "4.1",
+      "titulo": "O que São e Como Funcionam as Ações: A Mentalidade de Sócio vs Especulador",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-4-aula-2",
+      "numeroAula": "4.2",
+      "titulo": "Fundamentos das Ações I: Sociedade, Governança & Tag Along (O Filtro de Integridade)",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-4-aula-3",
+      "numeroAula": "4.3",
+      "titulo": "Fundamentos das Ações II: Lucro Consistente, Margem & ROE (O Oxigênio do Negócio)",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-4-aula-4",
+      "numeroAula": "4.4",
+      "titulo": "Fundamentos das Ações III: Setores Perenes (BEST) & Dívida Sob Controle",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-4-aula-5",
+      "numeroAula": "4.5",
+      "titulo": "O Filtro MFS na Prática: A Escultura de Michelangelo & A Eliminação de Ruídos",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-4-aula-6",
+      "numeroAula": "4.6",
+      "titulo": "Análise Individual de Ações: O Checklist Definitivo & Montagem da Carteira",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-5-aula-1",
+      "numeroAula": "5.1",
+      "titulo": "O que São e Como Funcionam os FIIs: Aluguéis Mensais Isentos de IR",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-5-aula-2",
+      "numeroAula": "5.2",
+      "titulo": "Fundamentos dos FIIs I: Tijolo vs Papel & Múltiplos P/VP e Dividend Yield",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-5-aula-3",
+      "numeroAula": "5.3",
+      "titulo": "Fundamentos dos FIIs II: Os Imóveis, Localização, Vacância & Contratos",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-5-aula-4",
+      "numeroAula": "5.4",
+      "titulo": "Fundamentos dos FIIs III: A Gestão, Alinhamento & As Grandes Administradoras",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-5-aula-5",
+      "numeroAula": "5.5",
+      "titulo": "O Filtro MFS para FIIs: Filtro Completo, Carteira Blindada & Renda Perpétua",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-6-aula-1",
+      "numeroAula": "6.1",
+      "titulo": "Por que Investir no Exterior: Risco-Brasil, Proteção Cambial e Poder de Compra Global",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-6-aula-2",
+      "numeroAula": "6.2",
+      "titulo": "Os Melhores Veículos no Exterior: A Elegância dos ETFs Globais vs Stocks e REITs",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-6-aula-3",
+      "numeroAula": "6.3",
+      "titulo": "Operando no Exterior na Prática: Corretoras, Câmbio Instantâneo & Blindagem SIPC",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-7-aula-1",
+      "numeroAula": "7.1",
+      "titulo": "A Arquitetura da Carteira Antifrágil: Da Teoria ao Ecossistema Integrado",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-7-aula-2",
+      "numeroAula": "7.2",
+      "titulo": "O Algoritmo Motor RDM Explicado: Como Comprar na Baixa sem Tentar Adivinhar o Futuro",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-7-aula-3",
+      "numeroAula": "7.3",
+      "titulo": "A Rotina Mensal do Investidor: Os 15 Minutos que Constroem o Seu Império",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-7-aula-4",
+      "numeroAula": "7.4",
+      "titulo": "Acompanhamento de Proventos: O Efeito Bola de Neve & A Chegada ao Ponto Mágico",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-8-aula-1",
+      "numeroAula": "8.1",
+      "titulo": "Imposto de Renda Descomplicado: Quem é Obrigado, Isenções e Regras da B3",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-8-aula-2",
+      "numeroAula": "8.2",
+      "titulo": "O Guia Passo a Passo da Declaração: Bens e Direitos, Dividendos Isentos & Exterior",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-9-aula-1",
+      "numeroAula": "9.1",
+      "titulo": "O Dilema de Quando Comprar: Preço Justo vs Preço Teto & Risco Soberano",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-9-aula-2",
+      "numeroAula": "9.2",
+      "titulo": "O Modelo de Desconto de Dividendos (Gordon / DDM): A Métrica de Ouro para Bancos e Setores BEST",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-9-aula-3",
+      "numeroAula": "9.3",
+      "titulo": "Fluxo de Caixa Livre da Firma (FCFF Damodaran & WACC): O Valuation dos Grandes Negócios Industriais",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-9-aula-4",
+      "numeroAula": "9.4",
+      "titulo": "O Semáforo de Decisão: Cenários 1, 2 e 3 e a Chave 'Pular Ativos Caros'",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    },
+    {
+      "lessonId": "mod-9-aula-5",
+      "numeroAula": "9.5",
+      "titulo": "Ciência vs Especulação: Matriz de Sensibilidade 3x3 e o Comparativo das 4 Réguas",
+      "editorialStatus": "pendente_revisao",
+      "videoUrl": null,
+      "instagramReelUrl": null,
+      "notes": ""
+    }
+  ]
+}

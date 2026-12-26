@@ -114,12 +114,12 @@
       "lessonId": "mod-3-aula-3",
       "numeroAula": "3.3",
       "titulo": "Faxina Financeira: O que Fazer com Investimentos Ruins e Heranças do Passado",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "publishedAt": null,
-      "scriptVersion": null,
-      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
+      "instagramReelUrl": "https://www.instagram.com/reel/DhZEenkzGU5/",
+      "publishedAt": "2026-12-25",
+      "scriptVersion": "45c6ec7",
+      "notes": "Reel publicado em 2026-12-25 (já incorporando as 8 correções do relatório 3.3). Texto do app sincronizado em 2026-12-25."
     },
     {
       "lessonId": "mod-4-aula-1",
@@ -130,7 +130,7 @@
       "instagramReelUrl": null,
       "publishedAt": null,
       "scriptVersion": null,
-      "notes": ""
+      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
     },
     {
       "lessonId": "mod-4-aula-2",

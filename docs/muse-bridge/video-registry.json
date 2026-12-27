@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "instagramHandle": "@mantfrainvest",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-27",
   "totalLessons": 35,
   "allowedStatuses": [
     "pendente_revisao",
@@ -125,12 +125,12 @@
       "lessonId": "mod-4-aula-1",
       "numeroAula": "4.1",
       "titulo": "O que São e Como Funcionam as Ações: A Mentalidade de Sócio vs Especulador",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "publishedAt": null,
-      "scriptVersion": null,
-      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
+      "instagramReelUrl": "https://www.instagram.com/reel/DhaZd6SsR7h/",
+      "publishedAt": "2026-12-26",
+      "scriptVersion": "b13263c",
+      "notes": "Reel publicado em 2026-12-26 (já com regras tributárias 2026: Lei 15.270/2025 e LC 224/2025). Texto do app sincronizado em 2026-12-27."
     },
     {
       "lessonId": "mod-4-aula-2",
@@ -141,7 +141,7 @@
       "instagramReelUrl": null,
       "publishedAt": null,
       "scriptVersion": null,
-      "notes": ""
+      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
     },
     {
       "lessonId": "mod-4-aula-3",

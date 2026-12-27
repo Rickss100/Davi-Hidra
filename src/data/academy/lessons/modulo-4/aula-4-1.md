@@ -1,59 +1,48 @@
----
-id: "mod-4-aula-1"
-moduloId: "modulo-4"
-moduloTitulo: "Módulo 4: Selecionando as Melhores Ações — O Filtro MFS"
-numeroAula: "4.1"
-titulo: "O que São e Como Funcionam as Ações: A Mentalidade de Sócio vs Especulador"
-duracaoLeitura: "5 min"
-arquivoOrigem: "public/Curso IDV/4. Selecionando as melhores Ações/Transcrição - Aula 4.1.pdf"
-status: "ready"
----
-
 # Aula 4.1 — O que São e Como Funcionam as Ações
 
-Bem-vindo ao coração do Método MANTFRAI. A partir deste módulo, você aprenderá a técnica refinada para garimpar as empresas mais lucrativas e resilientes do país.
+Bem-vindo ao coração do Método MANTFRAI. A partir deste módulo, você aprenderá a técnica estruturada para avaliar empresas lucrativas e resilientes na Bolsa.
 
-Para a maioria das pessoas que assiste aos jornais sensacionalistas, uma "ação" é vista como uma linha que sobe e desce na tela, uma aposta de cassino onde você tenta comprar por 10 para revender por 12 na semana que vem.
+Para a maioria das pessoas que acompanha manchetes sensacionalistas, uma "ação" é vista como uma linha que sobe e desce na tela — uma aposta de curto prazo em que se tenta comprar por 10 para revender por 12 na semana seguinte.
 
-Essa mentalidade de especulador de curto prazo é a causa de 95% dos prejuízos na Bolsa de Valores. Nesta aula, vamos resgatar a verdadeira essência do mercado de capitais: **a mentalidade de sócio de grandes impérios empresariais**.
+Essa mentalidade especulativa é uma das principais causas de prejuízo na Bolsa de Valores. Nesta aula, vamos resgatar a verdadeira essência do mercado de capitais: **a mentalidade de sócio de negócios reais**.
 
 ---
 
 ## 🏭 1. Ação é um Pedaço de uma Empresa Real
 
-Quando você compra uma ação (por exemplo, `WEGE3`, `ITUB4` ou `EGIE3`), você não está comprando um papel ou um código alfanumérico. 
+Quando você compra uma ação na Bolsa de Valores, você não está comprando um papel abstrato ou um código alfanumérico na tela.
 
 Você está adquirindo **uma fração patrimonial e jurídica de um negócio real**:
-- Com fábricas físicas, escritórios, frotas, patentes e computadores.
+- Com fábricas físicas, escritórios, equipamentos, sistemas e patentes.
 - Com milhares de colaboradores trabalhando todos os dias para desenvolver produtos e atender clientes.
-- Com contratos comerciais assinados e faturamento diário caindo no caixa.
+- Com contratos comerciais assinados e faturamento recorrente entrando no caixa.
 
-Se a empresa vende mais motores elétricos, abre novas agências ou gera mais energia hidrelétrica e apura um lucro bilionário no trimestre, **você, como acionista e sócio, é o dono legítimo de uma fatia proporcional desse lucro**.
+Se a empresa vende mais produtos, amplia sua base de clientes ou gera mais energia e apura lucro líquido no trimestre, **você, como acionista e sócio, tem direito a uma fatia proporcional dos resultados distribuídos**.
 
 ---
 
-## 🎟️ 2. Ações ON (Ordinárias) vs Ações PN (Preferenciais)
+## 🎟️ 2. Ações ON (Ordinárias), PN (Preferenciais) e Units
 
-Ao navegar pelo mercado acionário brasileiro, você notará números no final dos códigos das ações:
+Ao navegar pelo mercado acionário brasileiro, você notará números no final dos códigos negociados na B3:
 
-| Tipo | Código Típico | Características Principais | Recomendação MANTFRAI |
+| Tipo | Código Típico | Características Principais | Critério Educacional MANTFRAI |
 | :--- | :--- | :--- | :--- |
-| **ON (Ordinária)** | Final **3** (Ex: `WEGE3`, `VALE3`) | Dá direito a voto nas assembleias e garante **alinhamento total com o controlador**. Se o controlador vender a empresa, você tem direito ao mesmo tratamento. | ✅ **Preferência Absoluta** (Padrão Novo Mercado). |
-| **PN (Preferencial)** | Final **4** (Ex: `ITUB4`, `PETR4`) | Não dá direito a voto, mas dá prioridade no recebimento de dividendos. | Aceitável em empresas históricas com excelente governança e liquidez. |
-| **Units** | Final **11** (Ex: `SAPR11`, `KLBN11`) | Pacote combinado contendo ações ON e PN juntas. | Aceitável dependendo da governança do ativo. |
+| **ON (Ordinária)** | Final **3** (Ex: `XXXX3`) | Dá direito a voto nas assembleias. Em caso de venda do controle, a lei garante oferta mínima de **80%** do preço pago ao controlador; o **Tag Along de 100%** é garantido nos segmentos **Novo Mercado** e **Nível 2** (veremos em detalhes na Aula 4.2). | ✅ **Preferência no Método** (especialmente no Novo Mercado). |
+| **PN (Preferencial)** | Final **4** (Ex: `XXXX4`) | Não dá direito a voto, mas oferece **preferência** no recebimento de dividendos conforme o estatuto da companhia. *(Atenção: preferência **não é garantia** — sem lucro distribuível, ninguém recebe.)* | Aceitável em companhias históricas com boa governança e liquidez. |
+| **Units** | Final **11** (Ex: `XXXX11`) | Pacote combinado de ações ON e PN. *(Atenção: na B3, o final **11** não é exclusivo de Units — **FIIs** e **ETFs** também terminam em 11.)* | Avaliado conforme a governança e o estatuto do ativo. |
 
-> 🛡️ **O Padrão MANTFRAI:** Sempre que possível, priorizamos ações **Ordinárias (ON - final 3)** ou empresas listadas no **Novo Mercado**, garantindo que estejamos sentados exatamente no mesmo barco dos donos controladores.
+> 🛡️ **O Padrão Educacional MANTFRAI:** Sempre que possível, priorizamos ações **Ordinárias (ON — final 3)** ou empresas listadas no **Novo Mercado**, buscando maior alinhamento societário com os controladores.
 
 ---
 
-## 💰 3. As Duas Formas de Lucrar com Ações
+## 💰 3. As Duas Formas de Retorno em Ações (Com Regras Tributárias 2026)
 
-Ao se tornar sócio de negócios lucrativos, o retorno retorna para o seu bolso através de:
+Ao se tornar sócio de negócios lucrativos, o retorno pode vir por duas vias:
 
 1. **Proventos em Dinheiro:**
-   - **Dividendos:** Distribuição direta do lucro líquido isenta de imposto de renda para a pessoa física.
-   - **Juros sobre Capital Próprio (JCP):** Remuneração aos acionistas com retenção na fonte de 15%, caindo líquido na sua conta da corretora.
-2. **Valorização Patrimonial:** À medida que a empresa reinveste parte dos lucros para construir novas fábricas e aumentar seu faturamento, o valor intrínseco do negócio cresce, empurrando as cotações para cima no longo prazo.
+   - **Dividendos:** Distribuição do lucro líquido aos acionistas. A partir de **janeiro de 2026 (Lei 15.270/2025)**, dividendos recebidos por pessoa física permanecem **sem retenção na regra geral**, mas caso os dividendos pagos por uma **mesma empresa ultrapassem R$ 50 mil no mês**, incide **retenção de 10% sobre o total recebido daquela empresa no mês**.
+   - **Juros sobre Capital Próprio (JCP):** Remuneração aos acionistas com **retenção de 17,5% de IR na fonte** a partir de **janeiro de 2026 (LC 224/2025)**, caindo já líquido na conta da corretora.
+2. **Valorização Patrimonial:** À medida que a empresa reinveste parte dos lucros para expandir suas operações e aumentar a geração de caixa, o valor intrínseco do negócio tende a crescer, refletindo-se nas cotações no longo prazo.
 
 ---
 
@@ -61,8 +50,8 @@ Ao se tornar sócio de negócios lucrativos, o retorno retorna para o seu bolso 
 
 No **MANTFRAI Enterprise**, você acompanha suas ações com foco nos fundamentos:
 1. Acesse o **Radar de Ativos** (`/radar`) e selecione a aba **Ações**.
-2. Note que cada ativo exibe o setor perene, a governança corporativa e os indicadores fundamentais de retorno.
-3. No menu **Renda Passiva** (`/renda-passiva`), veja o calendário estimado e a previsão de proventos que suas empresas depositarão na sua conta.
+2. Observe o setor, a governança corporativa e os indicadores fundamentais de retorno de cada companhia.
+3. No menu **Renda Passiva** (`/renda-passiva`), acompanhe o histórico e a previsão de proventos da sua carteira.
 
 ---
 
@@ -70,7 +59,7 @@ No **MANTFRAI Enterprise**, você acompanha suas ações com foco nos fundamento
 
 > 🚫 **O Erro:** Ficar acompanhando o "home broker" minuto a minuto, comemorando quando a ação sobe 2% e sofrendo quando cai 2%.
 > 
-> 🛡️ **A Postura MANTFRAI:** Donos de empresas não fecham e abrem seu comércio de cinco em cinco minutos para ver quanto ele vale. Nós olhamos balanços trimestrais e anuais. Se os lucros continuam crescendo, o trabalho do investidor inteligente é apenas continuar comprando mais participações pelo algoritmo Motor RDM.
+> 🛡️ **A Postura MANTFRAI:** Donos de empresas não avaliam seu negócio de cinco em cinco minutos para ver quanto ele vale. Acompanhamos balanços trimestrais e anuais. Se os fundamentos e lucros continuam consistentes, o investidor disciplinado segue o plano de aportes pelo algoritmo Motor RDM.
 
 ---
 
@@ -78,9 +67,9 @@ No **MANTFRAI Enterprise**, você acompanha suas ações com foco nos fundamento
 
 ```mermaid
 flowchart LR
-    A["Investidor Inteligente"] -->|Aporte Mensal| B["Compra Ações ON<br/>(Fração de Negócio Real)"]
+    A["Investidor Inteligente"] -->|Aporte Mensal| B["Compra Ações<br/>(Fração de Negócio Real)"]
     B --> C["A Empresa Produz, Vende & Lucra"]
-    C -->|Distribuição Trimestral| D["Dividendos & JCP no Bolso 💰"]
+    C -->|Distribuição Periódica| D["Dividendos & JCP na Conta 💰"]
     C -->|Reinvestimento| E["Empresa Cresce & Se Valoriza 📈"]
     D -->|Algoritmo Motor RDM| B
 ```
@@ -94,4 +83,4 @@ flowchart LR
 > 2. Cole como nova fonte em [notebooklm.google.com](https://notebooklm.google.com/).
 > 3. No campo de personalização do *Audio Overview*, cole a instrução abaixo e clique em **Generate**:
 > 
-> *"Apresentem uma aula empolgante e desmistificadora sobre o que significa de verdade possuir ações na Bolsa de Valores. Contrastem com humor e perspicácia a loucura do especulador que olha gráficos o dia inteiro com a serenidade do sócio que investe na economia real. Expliquem a diferença entre ações ON e PN e reforcem por que o MANTFRAI prioriza o alinhamento societário e o fluxo de dividendos."*
+> *"Apresentem uma aula clara e educativa sobre o que significa possuir ações na Bolsa de Valores, contrastando a ansiedade do especulador de curto prazo com a serenidade do sócio que investe em negócios reais. Expliquem a diferença entre ON (final 3, oferta legal mínima de 80% na venda de controle e 100% no Novo Mercado/Nível 2), PN (final 4, preferência estatutária sem garantia de lucro) e Units (final 11, lembrando que FIIs e ETFs também terminam em 11), sem citar recomendações de empresas. Incluam a regra tributária vigente desde janeiro de 2026: dividendos PF sem retenção na regra geral, mas com 10% retidos sobre o total do mês acima de R$ 50 mil da mesma empresa (Lei 15.270/2025), e JCP com 17,5% de IR na fonte (LC 224/2025)."*

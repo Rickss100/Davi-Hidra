@@ -11,9 +11,12 @@ import {
   Copy,
   Check,
   Clock,
-  BookOpen
+  BookOpen,
+  PlayCircle,
+  ExternalLink
 } from 'lucide-react';
-import type { AcademyLesson } from '@/data/academy/curriculum';
+import { TOTAL_LESSONS, type AcademyLesson } from '@/data/academy/curriculum';
+import { getLessonVideo } from '@/data/academy/video-registry';
 import { LessonMarkdownContent } from './LessonMarkdownContent';
 
 interface LessonViewerModalProps {
@@ -49,6 +52,9 @@ export function LessonViewerModal({
   }, [isOpen, onClose]);
 
   if (!isOpen || !lesson) return null;
+
+  const lessonVideo = getLessonVideo(lesson.id);
+  const lessonWeightPercent = (100 / TOTAL_LESSONS).toFixed(1);
 
   const handleCopyPrompt = () => {
     if (!lesson.promptNotebookLM) return;
@@ -92,6 +98,50 @@ export function LessonViewerModal({
 
         {/* Corpo da Aula com Scroll Suave */}
         <div className="flex-1 overflow-y-auto px-5 sm:px-8 py-6 space-y-2 text-slate-200">
+          {lessonVideo && (
+            <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-4">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+                  <PlayCircle className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-emerald-300">
+                    Vídeo-Aula disponível com o Davi
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    Assista ao resumo animado desta aula antes ou depois da leitura completa.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {lessonVideo.videoUrl && (
+                  <a
+                    href={lessonVideo.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+                  >
+                    <PlayCircle className="h-3.5 w-3.5" />
+                    <span>Assistir no YouTube</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+                {lessonVideo.instagramReelUrl && (
+                  <a
+                    href={lessonVideo.instagramReelUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                  >
+                    <PlayCircle className="h-3.5 w-3.5" />
+                    <span>Assistir Reel (@mantfrainvest)</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+
           <LessonMarkdownContent content={lesson.content} />
 
           {/* Card Especial de Áudio / NotebookLM */}
@@ -147,7 +197,7 @@ export function LessonViewerModal({
               ) : (
                 <>
                   <Circle className="h-4 w-4" />
-                  <span>Marcar como Concluída (+3.3%)</span>
+                  <span>Marcar como Concluída (+{lessonWeightPercent}%)</span>
                 </>
               )}
             </button>

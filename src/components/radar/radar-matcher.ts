@@ -50,24 +50,26 @@ export interface ComprehensiveRadarItem {
 }
 
 /**
- * Identifica se a ação atende aos critérios de Governança & Tag Along (Aulas 4.2 e 4.5).
- * Prioriza empresas no Novo Mercado, ações Ordinárias (ON - final 3) e companhias
- * históricas consolidadas com alinhamento de controle.
+ * Verifica se o ativo possui confirmação explícita de segmento Novo Mercado (dado oficial B3).
+ * Nunca deduz Novo Mercado nem Tag Along 100% apenas pelo final do código (ações ON fora do
+ * Novo Mercado/Nível 2 têm apenas o mínimo legal de 80% do art. 254-A da Lei das S/A).
  */
-export function isNovoMercadoAsset(assetOrCode: ComprehensiveRadarItem | string, category?: string): boolean {
+export function isNovoMercadoAsset(assetOrCode: ComprehensiveRadarItem | string, _category?: string): boolean {
+  if (typeof assetOrCode === 'object' && assetOrCode !== null) {
+    return assetOrCode.isNovoMercado === true;
+  }
+  return false;
+}
+
+/**
+ * Identifica se o ativo é uma ação Ordinária (ON — final 3 na B3).
+ * Nota: ON garante direito a voto e mínimo legal de 80% de Tag Along (não implica Novo Mercado).
+ */
+export function isOrdinaryShareAsset(assetOrCode: ComprehensiveRadarItem | string, category?: string): boolean {
   const code = typeof assetOrCode === 'string' ? assetOrCode : assetOrCode.code;
   const cat = typeof assetOrCode === 'string' ? (category || '') : assetOrCode.category;
   if (cat !== 'acoes') return false;
-  const c = code.toUpperCase();
-
-  // Ações Ordinárias terminadas em 3 possuem 100% de Tag Along no padrão B3
-  if (/^[A-Z]{4}3$/.test(c)) return true;
-
-  // Grandes holdings e companhias com governança Nível 2 / Units com Tag Along assegurado
-  const accreditedGovernance = [
-    'ITUB4', 'BBDC4', 'TAEE11', 'ALUP11', 'SAPR11', 'KLBN11', 'BPAC11', 'SANB11'
-  ];
-  return accreditedGovernance.includes(c);
+  return /^[A-Z]{4}3$/.test(code.toUpperCase());
 }
 
 /**
@@ -202,7 +204,15 @@ export function matchesDaviFilterMap(
 
   // 1. Filtros Especiais da Metodologia MANTFRAI (Filtro MFS & Motor RDM)
   if (isFilterActive(filters.only_novo_mercado)) {
-    if (isAcao && !isNovoMercadoAsset(item)) return false;
+    if (isAcao) {
+      // Se o catálogo trouxer dado oficial B3 de Novo Mercado, respeita-o;
+      // caso contrário, filtra honestamente apenas ações Ordinárias (ON - final 3).
+      if (typeof item.isNovoMercado === 'boolean') {
+        if (!item.isNovoMercado) return false;
+      } else if (!isOrdinaryShareAsset(item)) {
+        return false;
+      }
+    }
   }
 
   if (isFilterActive(filters.only_best_sectors)) {

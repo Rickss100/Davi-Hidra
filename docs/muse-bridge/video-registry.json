@@ -136,12 +136,12 @@
       "lessonId": "mod-4-aula-2",
       "numeroAula": "4.2",
       "titulo": "Fundamentos das Ações I: Sociedade, Governança & Tag Along (O Filtro de Integridade)",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "publishedAt": null,
-      "scriptVersion": null,
-      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
+      "instagramReelUrl": "https://www.instagram.com/reel/Dhc-CCMOByz/",
+      "publishedAt": "2026-12-27",
+      "scriptVersion": "91c2add",
+      "notes": "Reel publicado em 2026-12-27. Selo NM incorreto removido do Radar e texto da aula sincronizado em 2026-12-27."
     },
     {
       "lessonId": "mod-4-aula-3",
@@ -152,7 +152,7 @@
       "instagramReelUrl": null,
       "publishedAt": null,
       "scriptVersion": null,
-      "notes": ""
+      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
     },
     {
       "lessonId": "mod-4-aula-4",

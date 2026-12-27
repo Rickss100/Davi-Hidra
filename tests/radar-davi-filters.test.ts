@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { matchesDaviFilterMap, ComprehensiveRadarItem } from '../src/components/radar/radar-matcher';
+import {
+  matchesDaviFilterMap,
+  isNovoMercadoAsset,
+  ComprehensiveRadarItem,
+} from '../src/components/radar/radar-matcher';
 import { PRESETS } from '../src/components/radar/davi-sidebar-filters';
 
 describe('Radar DAVI Filters Matcher', () => {
@@ -98,13 +102,26 @@ describe('Radar DAVI Filters Matcher', () => {
     expect(matchesDaviFilterMap(unratedAcao, starFilter)).toBe(false);
   });
 
-  describe('Novos Filtros do Método DAVI (Alinhados às 30 Aulas da Academia)', () => {
-    it('deve aprovar ações Novo Mercado (Tag Along 100%) e reprovar PN sem tag along', () => {
-      const filterNM = { only_novo_mercado: true };
-      expect(matchesDaviFilterMap(sampleAcao, filterNM)).toBe(true); // BBAS3 é Novo Mercado
+  describe('Novos Filtros do Método DAVI (Alinhados às 35 Aulas da Academia)', () => {
+    it('não deve carimbar NM por dedução de ticker; filtro ON aceita final 3 e respeita dado B3 explícito', () => {
+      // Sem dado oficial B3 (isNovoMercado), não afirma Novo Mercado só pelo final 3 ou por PN/Unit
+      expect(isNovoMercadoAsset({ ...sampleAcao, code: 'PETR3' })).toBe(false);
+      expect(isNovoMercadoAsset({ ...sampleAcao, code: 'ITUB4' })).toBe(false);
+      expect(isNovoMercadoAsset({ ...sampleAcao, code: 'BBAS3', isNovoMercado: true })).toBe(true);
+
+      // Filtro only_novo_mercado (Ações ON / B3): sem flag B3, filtra honestamente ações ON (final 3)
+      const filterON = { only_novo_mercado: true };
+      expect(matchesDaviFilterMap(sampleAcao, filterON)).toBe(true); // BBAS3 (ON final 3)
 
       const acaoPN = { ...sampleAcao, code: 'PETR4', name: 'Petrobras PN' };
-      expect(matchesDaviFilterMap(acaoPN, filterNM)).toBe(false);
+      expect(matchesDaviFilterMap(acaoPN, filterON)).toBe(false);
+
+      const itubPN = { ...sampleAcao, code: 'ITUB4', name: 'Itaú Unibanco PN' };
+      expect(matchesDaviFilterMap(itubPN, filterON)).toBe(false);
+
+      // Quando o dado B3 vier explícito como false, reprova mesmo sendo final 3
+      const onForaNM = { ...sampleAcao, code: 'PETR3', isNovoMercado: false };
+      expect(matchesDaviFilterMap(onForaNM, filterON)).toBe(false);
     });
 
     it('deve filtrar setores perenes BEST (Bancos, Energia, Saneamento, Telecom, Seguros)', () => {

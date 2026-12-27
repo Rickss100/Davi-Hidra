@@ -146,7 +146,7 @@ export const PRESETS: Record<
 export const FILTER_GROUPS: Record<string, Record<string, FilterDefinition[]>> = {
   acoes: {
     '🏛️ Governança & Setor (Filtro MFS)': [
-      { key: 'only_novo_mercado', label: '🛡️ Novo Mercado / Tag Along 100%', type: 'boolean' },
+      { key: 'only_novo_mercado', label: '🗳️ Apenas Ações ON (Final 3)', type: 'boolean' },
       { key: 'only_best_sectors', label: '⚡ Setores Perenes (BEST)', type: 'boolean' }
     ],
     Valuation: [

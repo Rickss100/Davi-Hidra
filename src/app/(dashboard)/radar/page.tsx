@@ -438,9 +438,9 @@ export default function RadarAtivosPage() {
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-sm'
                 : 'border border-slate-800 bg-obsidian-900/60 text-slate-400 hover:border-emerald-400/40 hover:text-slate-200'
             )}
-            title="Aula 4.1: Filtra apenas empresas com Tag Along 100% e Governança Novo Mercado"
+            title="Aula 4.2: Filtra ações Ordinárias (final 3, direito a voto e mínimo legal de 80% de Tag Along). Confira o segmento oficial (Novo Mercado / Nível 2) no site da B3."
           >
-            🛡️ Novo Mercado
+            🗳️ Ações ON (3)
           </button>
 
           <button

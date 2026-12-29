@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "instagramHandle": "@mantfrainvest",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-29",
   "totalLessons": 35,
   "allowedStatuses": [
     "pendente_revisao",
@@ -147,34 +147,34 @@
       "lessonId": "mod-4-aula-3",
       "numeroAula": "4.3",
       "titulo": "Fundamentos das Ações II: Lucro Consistente, Margem & ROE (O Oxigênio do Negócio)",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "publishedAt": null,
-      "scriptVersion": null,
-      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
+      "instagramReelUrl": "https://www.instagram.com/reel/Dhd11K-Tjo3/",
+      "publishedAt": "2026-12-27",
+      "scriptVersion": "f39b11a",
+      "notes": "Reel publicado em 2026-12-27 (1ª aula no motor novo de animação). Texto sincronizado em 2026-12-29 (lucro passado não garante futuro, ROE com dívida, margem por setor, presets reais)."
     },
     {
       "lessonId": "mod-4-aula-4",
       "numeroAula": "4.4",
       "titulo": "Fundamentos das Ações III: Setores Perenes (BEST) & Dívida Sob Controle",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "publishedAt": null,
-      "scriptVersion": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhfoXkQOHWH/",
+      "publishedAt": "2026-12-28",
+      "scriptVersion": "f39b11a",
+      "notes": "Reel publicado em 2026-12-28. Texto sincronizado em 2026-12-29 (perene ≠ imune, Dívida/EBITDA aproximação, Basileia fora do Radar, curadoria BEST documentada)."
     },
     {
       "lessonId": "mod-4-aula-5",
       "numeroAula": "4.5",
       "titulo": "O Filtro MFS na Prática: A Escultura de Michelangelo & A Eliminação de Ruídos",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "publishedAt": null,
-      "scriptVersion": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/DhiIZRPOSN4/",
+      "publishedAt": "2026-12-29",
+      "scriptVersion": "f39b11a",
+      "notes": "Reel publicado em 2026-12-29. Texto sincronizado em 2026-12-29 (funil conceitual sem cascata fixa, dívida alinhada com 4.4, sem ON < 80%, sem promessas/tickers)."
     },
     {
       "lessonId": "mod-4-aula-6",
@@ -185,7 +185,7 @@
       "instagramReelUrl": null,
       "publishedAt": null,
       "scriptVersion": null,
-      "notes": ""
+      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE (ver mapa proativo de coerência no outbox 2026-12-29)."
     },
     {
       "lessonId": "mod-5-aula-1",

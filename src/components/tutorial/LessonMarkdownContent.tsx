@@ -97,6 +97,49 @@ function MermaidDiagramCard({ code }: { code: string }) {
     .filter(Boolean);
   const firstLine = lines[0] ?? '';
 
+  // 0) Pie Chart (ex: Aulas 4.6 e 5.5)
+  if (/^pie\b/i.test(firstLine)) {
+    const titleMatch = firstLine.match(/^pie\s+title\s+(.+)$/i);
+    const title = titleMatch?.[1]?.trim() || 'Distribuição Ilustrativa';
+    const slices: Array<{ label: string; value: number }> = [];
+
+    for (const line of lines.slice(1)) {
+      const m = line.match(/^"([^"]+)"\s*:\s*([0-9]+(?:\.[0-9]+)?)$/);
+      if (m && m[1] && m[2]) {
+        slices.push({ label: m[1].trim(), value: Number(m[2]) });
+      }
+    }
+
+    const total = slices.reduce((acc, s) => acc + s.value, 0) || 100;
+    return (
+      <div className="my-6 rounded-2xl border border-emerald-500/25 bg-slate-900/80 p-4 sm:p-5">
+        <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+          <GitBranch className="h-3.5 w-3.5" />
+          <span>{title}</span>
+        </div>
+        <div className="space-y-2.5">
+          {slices.map((slice, idx) => {
+            const pct = Math.round((slice.value / total) * 1000) / 10;
+            return (
+              <div key={idx} className="space-y-1">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-slate-200">{slice.label}</span>
+                  <span className="font-bold text-emerald-300">{pct}%</span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400"
+                    style={{ width: `${Math.min(100, pct)}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
   // 1) Sequence Diagram
   if (firstLine.startsWith('sequenceDiagram')) {
     const aliases = new Map<string, string>();

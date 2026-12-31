@@ -227,7 +227,7 @@ export function matchesDaviFilterMap(
     if ((isStock || isAcao) && !isEtfGlobalAsset(item)) return false;
   }
 
-  // 2. Régua Inteligente de P/VP para FIIs (Aula 5.2):
+  // 2. Régua Inteligente de P/VP para FIIs (Aula 5.2 — Papel ≤ 1,02 · Tijolo ≤ 1,05):
   if (isFilterActive(filters.smart_fii_pvp)) {
     if (isFii) {
       const pvp = item.pVpa ?? item.pbRatio;
@@ -235,7 +235,7 @@ export function matchesDaviFilterMap(
         if (isPaperFii(item)) {
           if (pvp > 1.02) return false;
         } else {
-          if (pvp > 1.08) return false;
+          if (pvp > 1.05) return false;
         }
       }
     }

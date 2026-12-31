@@ -476,7 +476,7 @@ export default function RadarAtivosPage() {
                 ? 'bg-purple-500/20 text-purple-300 border border-purple-500/50 shadow-sm'
                 : 'border border-slate-800 bg-obsidian-900/60 text-slate-400 hover:border-purple-400/40 hover:text-slate-200'
             )}
-            title="Aula 5.2: FII de Papel com P/VP ≤ 1,02 e Tijolo ≤ 1,08"
+            title="Aula 5.2: Exclui FIIs acima do teto — Papel P/VP ≤ 1,02 e Tijolo P/VP ≤ 1,05"
           >
             🎯 P/VP Inteligente
           </button>
@@ -533,6 +533,7 @@ export default function RadarAtivosPage() {
             category={typeFilter}
             totalAssets={data?.totalCatalog ?? 0}
             filteredCount={filteredItems.length}
+            externalFilters={daviFilters}
             onApplyFilters={(f) => setDaviFilters(f)}
             onClearFilters={() => setDaviFilters({})}
           />
@@ -553,6 +554,7 @@ export default function RadarAtivosPage() {
                 category={typeFilter}
                 totalAssets={data?.totalCatalog ?? 0}
                 filteredCount={filteredItems.length}
+                externalFilters={daviFilters}
                 onApplyFilters={(f) => {
                   setDaviFilters(f);
                   setIsMobileFiltersOpen(false);

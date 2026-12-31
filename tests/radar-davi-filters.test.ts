@@ -158,10 +158,10 @@ describe('Radar DAVI Filters Matcher', () => {
       expect(matchesDaviFilterMap(fiiMonoativo, filterMulti)).toBe(false);
     });
 
-    it('deve aplicar régua inteligente de P/VP: papel máximo 1.02 e tijolo até 1.08', () => {
+    it('deve aplicar régua inteligente de P/VP: papel máximo 1.02 e tijolo até 1.05', () => {
       const filterSmartPvp = { smart_fii_pvp: true };
 
-      // FII de Papel com P/VP 1.05 -> DEVE REPROVAR (Aula 5.2: risco de pagar ágio sobre dívida)
+      // FII de Papel com P/VP 1.05 -> DEVE REPROVAR (Aula 5.2: papel máximo 1.02)
       const fiiPapelCaro: ComprehensiveRadarItem = {
         ...sampleAcao,
         code: 'KNCR11',
@@ -180,17 +180,24 @@ describe('Radar DAVI Filters Matcher', () => {
       };
       expect(matchesDaviFilterMap(fiiPapelJusto, filterSmartPvp)).toBe(true);
 
-      // FII de Tijolo com P/VP 1.06 -> DEVE APROVAR (tijolo aceita até 1.08 pela qualidade do imóvel)
-      const fiiTijolo: ComprehensiveRadarItem = {
+      // FII de Tijolo com P/VP 1.05 -> DEVE APROVAR (decisão Aula 5.2: tijolo até 1.05)
+      const fiiTijoloJusto: ComprehensiveRadarItem = {
         ...sampleAcao,
         code: 'HGLG11',
         name: 'CSHG Logística',
         type: 'fiis',
         category: 'fiis',
         sector: 'Logística',
+        pVpa: 1.05
+      };
+      expect(matchesDaviFilterMap(fiiTijoloJusto, filterSmartPvp)).toBe(true);
+
+      // FII de Tijolo com P/VP 1.06 -> DEVE REPROVAR (acima da régua 1.05)
+      const fiiTijoloCaro: ComprehensiveRadarItem = {
+        ...fiiTijoloJusto,
         pVpa: 1.06
       };
-      expect(matchesDaviFilterMap(fiiTijolo, filterSmartPvp)).toBe(true);
+      expect(matchesDaviFilterMap(fiiTijoloCaro, filterSmartPvp)).toBe(false);
     });
 
     it('deve filtrar ETFs Globais e reprovar ações pontuais', () => {

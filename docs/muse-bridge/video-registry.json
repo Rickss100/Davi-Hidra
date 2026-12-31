@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "instagramHandle": "@mantfrainvest",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-31",
   "totalLessons": 35,
   "allowedStatuses": [
     "pendente_revisao",
@@ -180,34 +180,34 @@
       "lessonId": "mod-4-aula-6",
       "numeroAula": "4.6",
       "titulo": "Análise Individual de Ações: O Checklist Definitivo & Montagem da Carteira",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "publishedAt": null,
-      "scriptVersion": null,
-      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE (ver mapa proativo de coerência no outbox 2026-12-29)."
+      "instagramReelUrl": "https://www.instagram.com/reel/DhiflBLOpp5/",
+      "publishedAt": "2026-12-29",
+      "scriptVersion": "d83f9db",
+      "notes": "Reel publicado em 2026-12-29 (Módulo 4 completo). Texto sincronizado em 2026-12-31 (Basileia fora do Radar, dívida 2,5x/3,5x, botão Adicionar à Meta)."
     },
     {
       "lessonId": "mod-5-aula-1",
       "numeroAula": "5.1",
       "titulo": "O que São e Como Funcionam os FIIs: Aluguéis Mensais Isentos de IR",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "publishedAt": null,
-      "scriptVersion": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/Dhm6mErvQbu/",
+      "publishedAt": "2026-12-31",
+      "scriptVersion": "d83f9db",
+      "notes": "Reel republicado em 2026-12-31 com aba FIIs BR (substituiu DhkafJKOhvK). Texto sincronizado em 2026-12-31 (isenção condicional PF, 20% na venda, Lei 15.588/2026, 95% lucro caixa semestral)."
     },
     {
       "lessonId": "mod-5-aula-2",
       "numeroAula": "5.2",
       "titulo": "Fundamentos dos FIIs I: Tijolo vs Papel & Múltiplos P/VP e Dividend Yield",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "publishedAt": null,
-      "scriptVersion": null,
-      "notes": ""
+      "instagramReelUrl": "https://www.instagram.com/reel/Dhm5YDkPNKv/",
+      "publishedAt": "2026-12-31",
+      "scriptVersion": "d83f9db",
+      "notes": "Reel republicado em 2026-12-31 com aba FIIs BR + filtro P/VP Inteligente (substituiu Dhm3NROPQpS). Radar alinhado para tijolo <= 1,05 + bug de sincronia da sidebar corrigido em 2026-12-31."
     },
     {
       "lessonId": "mod-5-aula-3",
@@ -218,7 +218,7 @@
       "instagramReelUrl": null,
       "publishedAt": null,
       "scriptVersion": null,
-      "notes": ""
+      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
     },
     {
       "lessonId": "mod-5-aula-4",

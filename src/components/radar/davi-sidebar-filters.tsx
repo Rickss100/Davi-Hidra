@@ -63,7 +63,7 @@ export const PRESETS: Record<
       fiis: {
         only_multi_property: { min: 1, max: 1 },
         smart_fii_pvp: { min: 1, max: 1 },
-        p_vpa: { min: 0.80, max: 1.08 },
+        p_vpa: { min: 0.80, max: 1.05 },
         dividend_yield: { min: 7.5 },
         vacancy_rate: { max: 10 }
       },
@@ -96,7 +96,7 @@ export const PRESETS: Record<
       },
       fiis: {
         smart_fii_pvp: { min: 1, max: 1 },
-        p_vpa: { min: 0.75, max: 1.15 },
+        p_vpa: { min: 0.75, max: 1.05 },
         dividend_yield: { min: 6.0 },
         vacancy_rate: { max: 12 }
       },
@@ -183,7 +183,7 @@ export const FILTER_GROUPS: Record<string, Record<string, FilterDefinition[]>> =
   fiis: {
     '🏢 Governança & Imóveis': [
       { key: 'only_multi_property', label: '🏢 Apenas Multiativo (> 5 Imóveis)', type: 'boolean' },
-      { key: 'smart_fii_pvp', label: '🎯 P/VP Inteligente (Papel máx 1,02)', type: 'boolean' }
+      { key: 'smart_fii_pvp', label: '🎯 P/VP Inteligente (Papel ≤ 1,02 · Tijolo ≤ 1,05)', type: 'boolean' }
     ],
     Valuation: [{ key: 'p_vpa', label: 'P/VP', type: 'range', step: 0.05 }],
     Rentabilidade: [
@@ -265,6 +265,7 @@ export interface DaviSidebarFiltersProps {
   category: string;
   totalAssets: number;
   filteredCount: number;
+  externalFilters?: DaviFilterMap;
   onApplyFilters: (filters: DaviFilterMap) => void;
   onClearFilters: () => void;
 }
@@ -285,6 +286,7 @@ export function DaviSidebarFilters({
   category,
   totalAssets,
   filteredCount,
+  externalFilters,
   onApplyFilters,
   onClearFilters
 }: DaviSidebarFiltersProps) {
@@ -393,26 +395,62 @@ export function DaviSidebarFilters({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [category]);
 
+  // Mantém checkboxes booleanos da sidebar sincronizados quando os botões rápidos do topo são clicados
+  useEffect(() => {
+    if (!externalFilters) return;
+    const boolKeys = ['only_novo_mercado', 'only_best_sectors', 'only_multi_property', 'smart_fii_pvp', 'only_etfs'] as const;
+    setActiveCheckboxes((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const k of boolKeys) {
+        const val = externalFilters[k];
+        const isOn = val === true || (typeof val === 'object' && val !== null && (val.min === 1 || val.max === 1));
+        if (Boolean(prev[k]) !== isOn) {
+          next[k] = isOn;
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+    setFilters((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const k of boolKeys) {
+        const val = externalFilters[k];
+        const isOn = val === true || (typeof val === 'object' && val !== null && (val.min === 1 || val.max === 1));
+        const prevOn = prev[k] === true || (typeof prev[k] === 'object' && prev[k] !== null && ((prev[k] as FilterBound).min === 1 || (prev[k] as FilterBound).max === 1));
+        if (isOn !== prevOn) {
+          if (isOn) next[k] = { min: 1, max: 1 };
+          else delete next[k];
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [externalFilters]);
+
   const handleToggle = (key: string, isBoolean = false) => {
     setSelectedPreset(null);
-    setActiveCheckboxes((prev) => {
-      const nextChecked = !prev[key];
-      const next = { ...prev, [key]: nextChecked };
+    const nextChecked = !activeCheckboxes[key];
+    setActiveCheckboxes((prev) => ({ ...prev, [key]: nextChecked }));
 
-      if (isBoolean) {
-        setFilters((prevFilters) => {
-          if (nextChecked) {
-            return { ...prevFilters, [key]: { min: 1, max: 1 } };
-          } else {
-            const copy = { ...prevFilters };
-            delete copy[key];
-            return copy;
-          }
-        });
+    if (isBoolean) {
+      const nextFilters: DaviFilterMap = { ...filters };
+      if (nextChecked) {
+        nextFilters[key] = { min: 1, max: 1 };
+      } else {
+        delete nextFilters[key];
       }
-
-      return next;
-    });
+      setFilters(nextFilters);
+      const activeToApply: DaviFilterMap = {};
+      Object.entries(nextFilters).forEach(([k, v]) => {
+        const isKeyActive = k === key ? nextChecked : Boolean(activeCheckboxes[k]);
+        if (isKeyActive && v !== undefined) {
+          activeToApply[k] = v;
+        }
+      });
+      onApplyFilters(activeToApply);
+    }
   };
 
   const handleValueChange = (key: string, boundType: 'min' | 'max', valStr: string) => {

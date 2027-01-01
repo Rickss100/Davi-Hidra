@@ -767,11 +767,17 @@ export default function RadarAtivosPage() {
                               <td className="px-2 py-2 text-right font-mono text-slate-200 whitespace-nowrap">
                                 {fmtPercentOrDash(item.ffoYield)}
                               </td>
-                              <td className="px-2 py-2 text-right font-mono text-slate-300 whitespace-nowrap">
-                                {fmtPercentOrDash(item.vacancyRate)}
+                              <td
+                                className="px-2 py-2 text-right font-mono text-slate-300 whitespace-nowrap"
+                                title={isPaperFii(item) ? 'Não se aplica a FIIs de Papel (recebíveis)' : undefined}
+                              >
+                                {isPaperFii(item) ? '—' : fmtPercentOrDash(item.vacancyRate)}
                               </td>
-                              <td className="px-2 py-2 text-right font-mono text-slate-300 whitespace-nowrap">
-                                {fmtPercentOrDash(item.capRate)}
+                              <td
+                                className="px-2 py-2 text-right font-mono text-slate-300 whitespace-nowrap"
+                                title={isPaperFii(item) ? 'Não se aplica a FIIs de Papel (recebíveis)' : undefined}
+                              >
+                                {isPaperFii(item) || !item.capRate || item.capRate <= 0 ? '—' : fmtPercentOrDash(item.capRate)}
                               </td>
                               <td className="px-2 py-2 text-right font-mono text-slate-300 whitespace-nowrap">
                                 {item.propertyCount != null ? Math.round(item.propertyCount) : '—'}

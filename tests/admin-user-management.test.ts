@@ -27,8 +27,8 @@ describe('Admin User Management & Plan Expiry Rules', () => {
     // 1 Year
     const oneYear = calculateExpiryDate('1_year');
     expect(oneYear).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    const dYear = new Date(oneYear);
-    expect(dYear.getFullYear()).toBeGreaterThanOrEqual(today.getFullYear() + 1);
+    const dYear = new Date(`${oneYear}T12:00:00Z`);
+    expect(dYear.getUTCFullYear()).toBeGreaterThanOrEqual(today.getFullYear() + 1);
 
     // Lifetime
     const lifetime = calculateExpiryDate('lifetime');

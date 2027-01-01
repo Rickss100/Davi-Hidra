@@ -173,12 +173,15 @@ describe('Radar DAVI Filters Matcher', () => {
       };
       expect(matchesDaviFilterMap(fiiPapelCaro, filterSmartPvp)).toBe(false);
 
-      // FII de Papel com P/VP 0.99 -> DEVE APROVAR
+      // FII de Papel com P/VP 0.99 -> DEVE APROVAR (e ignorar filtro de vacância física mesmo com vacancyRate null)
       const fiiPapelJusto: ComprehensiveRadarItem = {
         ...fiiPapelCaro,
-        pVpa: 0.99
+        pVpa: 0.99,
+        vacancyRate: null,
+        capRate: null,
       };
       expect(matchesDaviFilterMap(fiiPapelJusto, filterSmartPvp)).toBe(true);
+      expect(matchesDaviFilterMap(fiiPapelJusto, { vacancy_rate: { max: 10 }, smart_fii_pvp: true })).toBe(true);
 
       // FII de Tijolo com P/VP 1.05 -> DEVE APROVAR (decisão Aula 5.2: tijolo até 1.05)
       const fiiTijoloJusto: ComprehensiveRadarItem = {

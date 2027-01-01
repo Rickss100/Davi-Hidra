@@ -263,6 +263,11 @@ export function matchesDaviFilterMap(
       continue;
     }
 
+    // Se o ativo for FII de Papel (recebíveis imobiliários), ignora métricas físicas de imóveis
+    if (isFii && isPaperFii(item) && ['vacancy_rate', 'cap_rate', 'property_count', 'price_per_sqm', 'rent_per_sqm'].includes(key)) {
+      continue;
+    }
+
     let val: number | null = null;
 
     switch (key) {

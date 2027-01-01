@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "instagramHandle": "@mantfrainvest",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "totalLessons": 35,
   "allowedStatuses": [
     "pendente_revisao",
@@ -213,12 +213,12 @@
       "lessonId": "mod-5-aula-3",
       "numeroAula": "5.3",
       "titulo": "Fundamentos dos FIIs II: Os Imóveis, Localização, Vacância & Contratos",
-      "editorialStatus": "pendente_revisao",
+      "editorialStatus": "video_publicado",
       "videoUrl": null,
-      "instagramReelUrl": null,
-      "publishedAt": null,
-      "scriptVersion": null,
-      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
+      "instagramReelUrl": "https://www.instagram.com/reel/Dhp9T1fO1us/",
+      "publishedAt": "2027-01-01",
+      "scriptVersion": "bac1831",
+      "notes": "Reel publicado em 2027-01-01 (teste de abertura novo). Texto sincronizado e bug de Vacância/Cap Rate 0,00% corrigido no Radar em 2027-01-01."
     },
     {
       "lessonId": "mod-5-aula-4",
@@ -229,7 +229,7 @@
       "instagramReelUrl": null,
       "publishedAt": null,
       "scriptVersion": null,
-      "notes": ""
+      "notes": "Próxima na fila de revisão pré-vídeo pelo MUSE."
     },
     {
       "lessonId": "mod-5-aula-5",

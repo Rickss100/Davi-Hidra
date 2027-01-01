@@ -5,6 +5,7 @@ import { assets, cachedPrices, fundamentals, userAssetNotes } from '@/db/schema'
 import { getAuthorizedContextOrNull } from '@/server/dal/auth-dal';
 import { resolveAssetDisplayName, resolveAssetSector } from '@/lib/asset-names';
 import { HISTORICAL_PRICES } from '@/lib/data/prices-seed';
+import { isPaperFii } from '@/components/radar/radar-matcher';
 
 function normalizeCategory(type: string, market: string, code: string): string {
   const t = type.toLowerCase();
@@ -114,13 +115,31 @@ export async function GET(request: Request) {
     const f = fundMap.get(upper);
     const n = noteMap.get(upper);
     const category = normalizeCategory(a.type, a.market, a.code);
+    const resolvedSector = resolveAssetSector(a.code, a.sector);
+    const paperFii = category === 'fiis' && isPaperFii(a.code, resolvedSector);
+    const rawPropertyCount =
+      f?.propertyCount !== null && f?.propertyCount !== undefined ? Number(f.propertyCount) : null;
+    const rawVacancy =
+      f?.vacancyRate !== null && f?.vacancyRate !== undefined ? Number(f.vacancyRate) : null;
+    const rawCapRate =
+      f?.capRate !== null && f?.capRate !== undefined ? Number(f.capRate) : null;
+
+    // Higiene de dados: FII de papel não possui imóveis físicos; em tijolo, 0 sem imóveis cadastrados é dado ausente (—)
+    const normalizedPropertyCount =
+      paperFii || (rawPropertyCount !== null && rawPropertyCount <= 0) ? null : rawPropertyCount;
+    const normalizedVacancyRate =
+      paperFii || (rawVacancy === 0 && (normalizedPropertyCount === null || normalizedPropertyCount <= 0))
+        ? null
+        : rawVacancy;
+    const normalizedCapRate = paperFii || (rawCapRate !== null && rawCapRate <= 0) ? null : rawCapRate;
+
     return {
       code: a.code,
       name: resolveAssetDisplayName(a.code, a.name),
       type: a.type,
       category,
       market: a.market,
-      sector: resolveAssetSector(a.code, a.sector),
+      sector: resolvedSector,
       price: priceMap.get(upper) ?? HISTORICAL_PRICES[upper] ?? 0,
       peRatio: f?.peRatio !== null && f?.peRatio !== undefined ? Number(f.peRatio) : null,
       pbRatio: f?.pbRatio !== null && f?.pbRatio !== undefined ? Number(f.pbRatio) : null,
@@ -138,8 +157,7 @@ export async function GET(request: Request) {
       roic: f?.roic !== null && f?.roic !== undefined ? Number(f.roic) : null,
       debtToEquity:
         f?.debtToEquity !== null && f?.debtToEquity !== undefined ? Number(f.debtToEquity) : null,
-      vacancyRate:
-        f?.vacancyRate !== null && f?.vacancyRate !== undefined ? Number(f.vacancyRate) : null,
+      vacancyRate: normalizedVacancyRate,
       evEbit: f?.evEbit !== null && f?.evEbit !== undefined ? Number(f.evEbit) : null,
       evEbitda: f?.evEbitda !== null && f?.evEbitda !== undefined ? Number(f.evEbitda) : null,
       psr: f?.psr !== null && f?.psr !== undefined ? Number(f.psr) : null,
@@ -153,10 +171,10 @@ export async function GET(request: Request) {
       earningsGrowth: f?.earningsGrowth !== null && f?.earningsGrowth !== undefined ? Number(f.earningsGrowth) : null,
       payoutRatio: f?.payoutRatio !== null && f?.payoutRatio !== undefined ? Number(f.payoutRatio) : null,
       marketCap: f?.marketCap !== null && f?.marketCap !== undefined ? Number(f.marketCap) : null,
-      capRate: f?.capRate !== null && f?.capRate !== undefined ? Number(f.capRate) : null,
+      capRate: normalizedCapRate,
       ffoYield: f?.ffoYield !== null && f?.ffoYield !== undefined ? Number(f.ffoYield) : null,
       liquidity: f?.liquidity !== null && f?.liquidity !== undefined ? Number(f.liquidity) : null,
-      propertyCount: f?.propertyCount !== null && f?.propertyCount !== undefined ? Number(f.propertyCount) : null,
+      propertyCount: normalizedPropertyCount,
       pricePerSqm: f?.pricePerSqm !== null && f?.pricePerSqm !== undefined ? Number(f.pricePerSqm) : null,
       rentPerSqm: f?.rentPerSqm !== null && f?.rentPerSqm !== undefined ? Number(f.rentPerSqm) : null,
       rateDescription: f?.rateDescription ?? null,
